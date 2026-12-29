@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0f12" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Eckelbarger" />
+  <title>Eckelbarger</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='26' fill='%230d0f12'/%3E%3Crect x='6' y='6' width='116' height='116' rx='22' fill='none' stroke='%23f59e0b' stroke-width='6'/%3E%3Ctext x='64' y='88' text-anchor='middle' font-family='system-ui,sans-serif' font-size='70' font-weight='900' fill='%23f59e0b'%3EE%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='26' fill='%230d0f12'/%3E%3Crect x='6' y='6' width='116' height='116' rx='22' fill='none' stroke='%23f59e0b' stroke-width='6'/%3E%3Ctext x='64' y='88' text-anchor='middle' font-family='system-ui,sans-serif' font-size='70' font-weight='900' fill='%23f59e0b'%3EE%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Eckelbarger%22%2C%22short_name%22%3A%22Eckelbarger%22%2C%22start_url%22%3A%22.%2Feckelbarger.html%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230d0f12%22%2C%22theme_color%22%3A%22%230d0f12%22%7D" />
+  <style>
+    :root {
+      --bg: #0d0f12;
+      --surface: #16191f;
+      --surface-2: #1f242d;
+      --surface-3: #262c36;
+      --border: #2c3340;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --amber: #f59e0b;
+      --amber-text: #0d0f12;
+      --green: #22c55e;
+      --green-bg: #12291c;
+      --red: #ef4444;
+      --red-bg: #2e1517;
+      --warn-bg: #2d220e;
+      --warn-text: #fcd34d;
+      /* 100% SOLID OPAQUE sticky table backgrounds */
+      --sticky-head-bg: #1f242d;
+      --sticky-cell-bg: #16191f;
+      --sticky-group-bg: #232833;
+      --sticky-total-bg: #1b2029;
+      --sticky-shadow: 3px 0 7px -2px rgba(0, 0, 0, 0.55);
+      --radius: 14px;
+    }
+    html[data-theme="light"] {
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #eef2f6;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --amber: #d97706;
+      --amber-text: #ffffff;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      /* 100% SOLID OPAQUE sticky table backgrounds */
+      --sticky-head-bg: #e2e8f0;
+      --sticky-cell-bg: #ffffff;
+      --sticky-group-bg: #eef2f6;
+      --sticky-total-bg: #f1f5f9;
+      --sticky-shadow: 3px 0 7px -2px rgba(15, 23, 42, 0.16);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 64px;
+    }
+    .app-shell { max-width: 980px; margin: 0 auto; padding: 12px; }
+
+    header.topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 6px 2px 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .logo-e {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: #0d0f12; border: 2px solid #f59e0b; color: #f59e0b;
+      font-weight: 900; font-size: 22px; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 18px; margin: 0; font-weight: 900; letter-spacing: 0.2px; }
+    .brand p { font-size: 11px; margin: 1px 0 0; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-right { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+    .icon-btn {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 7px 10px; font-size: 12px; font-weight: 700;
+      cursor: pointer; min-height: 36px;
+    }
+    .icon-btn:hover { border-color: var(--amber); }
+
+    /* 3 clean top-level switcher tabs (ONE row, phone-friendly) */
+    nav.primary-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 5px;
+      margin-bottom: 10px;
+    }
+    .primary-tab {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 9px;
+      padding: 10px 6px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 40px;
+    }
+    .primary-tab.active {
+      background: var(--amber);
+      color: var(--amber-text);
+    }
+
+    /* Focused sub-tabs */
+    nav.sub-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    nav.sub-tabs::-webkit-scrollbar { display: none; }
+    .sub-tab {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      min-height: 34px;
+    }
+    .sub-tab.active {
+      border-color: var(--amber);
+      color: var(--amber);
+      background: var(--surface-2);
+    }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 15px; margin-bottom: 12px;
+    }
+    .card h2 {
+      margin: 0 0 10px; font-size: 16px; display: flex;
+      align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .card h3 { margin: 14px 0 8px; font-size: 13px; color: var(--amber); text-transform: uppercase; letter-spacing: 0.4px; }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px; margin-bottom: 12px;
+    }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; }
+    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.35px; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 19px; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .kpi-val.pos { color: var(--green); }
+    .kpi-val.neg { color: var(--red); }
+    .kpi-val.amber { color: var(--amber); }
+
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%; background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px;
+      font-size: 15px; font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--amber); }
+    .field { margin-bottom: 10px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; }
+
+    button.btn {
+      border: none; border-radius: 10px; padding: 10px 14px; font-size: 14px;
+      font-weight: 700; cursor: pointer; min-height: 40px; font-family: inherit;
+    }
+    .btn-primary { background: var(--amber); color: var(--amber-text); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-green { background: var(--green); color: #ffffff; }
+    .btn-danger { background: var(--red-bg); color: var(--red); border: 1px solid var(--red); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; min-height: 32px; border-radius: 8px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .banner {
+      padding: 10px 13px; border-radius: 10px; font-size: 13px;
+      font-weight: 600; margin-bottom: 10px; display: none;
+    }
+    .banner.show { display: block; }
+    .banner.ok { background: var(--green-bg); color: var(--green); border: 1px solid var(--green); }
+    .banner.err { background: var(--red-bg); color: var(--red); border: 1px solid var(--red); }
+    .banner.warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--amber); }
+
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+    }
+    .badge-active, .badge-paid { background: var(--green-bg); color: var(--green); border: 1px solid var(--green); }
+    .badge-unpaid { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--amber); }
+    .badge-archived { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+
+    /* Horizontal Matrix & Data Tables — 100% SOLID OPAQUE STICKY FIRST COLUMN */
+    .table-wrap {
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
+      position: relative;
+    }
+    table.matrix {
+      border-collapse: separate; border-spacing: 0;
+      width: max-content; min-width: 100%; font-size: 13px;
+      font-variant-numeric: tabular-nums; background: var(--surface);
+    }
+    table.matrix th, table.matrix td {
+      padding: 10px 12px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border);
+      text-align: right; white-space: nowrap;
+      background-color: var(--surface); color: var(--text);
+    }
+    table.matrix thead th {
+      position: sticky; top: 0; z-index: 20;
+      background-color: var(--sticky-head-bg); background-clip: padding-box; font-weight: 800;
+    }
+    table.matrix th:first-child, table.matrix td:first-child {
+      position: sticky; left: 0; z-index: 15;
+      text-align: left;
+      background-color: var(--sticky-cell-bg); background-clip: padding-box;
+      min-width: 150px; max-width: 210px; overflow: hidden; text-overflow: ellipsis;
+      border-right: 1px solid var(--border); box-shadow: var(--sticky-shadow);
+    }
+    table.matrix thead th:first-child {
+      z-index: 30; background-color: var(--sticky-head-bg); background-clip: padding-box;
+    }
+    table.matrix tr.group-row td {
+      background-color: var(--sticky-group-bg); font-weight: 800; font-size: 11px;
+      text-transform: uppercase; letter-spacing: 0.4px; color: var(--amber); text-align: left;
+    }
+    table.matrix tr.group-row td:first-child {
+      background-color: var(--sticky-group-bg); z-index: 16;
+    }
+    table.matrix tr.total-row td {
+      background-color: var(--sticky-total-bg); font-weight: 800;
+    }
+    table.matrix tr.total-row td:first-child {
+      background-color: var(--sticky-total-bg); z-index: 16;
+    }
+    table.matrix td.left, table.matrix th.left { text-align: left; }
+
+    /* Forecast Grid */
+    .cal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 8px; }
+    .cal-day { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 9px; }
+    .cal-day.today { box-shadow: inset 0 0 0 2px var(--amber); }
+    .cal-date { font-size: 11px; font-weight: 800; color: var(--muted); display: flex; justify-content: space-between; }
+    .cal-bal { font-size: 15px; font-weight: 800; margin-top: 5px; font-variant-numeric: tabular-nums; }
+    .cal-delta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .toggle-pill { display: inline-flex; border: 1px solid var(--border); border-radius: 9px; overflow: hidden; }
+    .toggle-pill button { border: none; background: var(--surface-2); color: var(--muted); padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .toggle-pill button.active { background: var(--amber); color: var(--amber-text); }
+
+    .list-row {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; padding: 11px 0; border-top: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .list-row:first-child { border-top: none; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .empty { text-align: center; color: var(--muted); padding: 20px 10px; font-size: 14px; }
+    .hidden { display: none !important; }
+    .code-box {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px;
+      padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px;
+      word-break: break-all; color: var(--text);
+    }
+
+    /* Sync Drawer / Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); z-index: 100;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-card {
+      width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-e">E</div>
+        <div>
+          <h1>Eckelbarger</h1>
+          <p id="syncStatusSub">Local storage — tap Sync to connect</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="icon-btn" id="btnOpenSync">Sync</button>
+        <button type="button" class="icon-btn" id="btnThemeToggle" aria-label="Toggle light or dark mode">Light</button>
+      </div>
+    </header>
+
+    <div id="statusBanner" class="banner" role="status"></div>
+
+    <!-- 3 CLEAN TOP-LEVEL SWITCHER TABS -->
+    <nav class="primary-tabs" role="tablist">
+      <button type="button" class="primary-tab active" data-section="trussted">TRUSSTED</button>
+      <button type="button" class="primary-tab" data-section="admin">Admin</button>
+      <button type="button" class="primary-tab" data-section="personal">Personal</button>
+    </nav>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 1: TRUSSTED (Field & Job Ops)                            -->
+    <!-- ================================================================ -->
+    <section id="sec-trussted">
+      <nav class="sub-tabs">
+        <button type="button" class="sub-tab active" data-sub="t-hours">1099 Hours</button>
+        <button type="button" class="sub-tab" data-sub="t-takeoff">Takeoff</button>
+        <button type="button" class="sub-tab" data-sub="t-materials">Materials</button>
+        <button type="button" class="sub-tab" data-sub="t-quotes">Quotes</button>
+      </nav>
+
+      <!-- Sub: 1099 Hours -->
+      <div id="sub-t-hours" class="sub-panel">
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">Unpaid Hours</div><div class="kpi-val amber" id="tKpiUnpaidHrs">0.00</div></div>
+          <div class="kpi"><div class="kpi-label">Running Unpaid $</div><div class="kpi-val amber" id="tKpiUnpaidAmt">$0.00</div></div>
+          <div class="kpi"><div class="kpi-label">YTD Paid (1099-NEC)</div><div class="kpi-val pos" id="tKpiYtdPaid">$0.00</div></div>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>Weekly Running Payout Totals</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnRefreshHours">Refresh</button>
+          </h2>
+          <div id="tWeeklyTotalsList">
+            <div class="empty">Tap <strong>Sync</strong> at the top to connect your Google Apps Script URL &amp; Admin PIN.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Contractors Manager</h2>
+          <div class="form-grid">
+            <div class="field"><label for="ctrName">Name</label><input id="ctrName" placeholder="Contractor name" /></div>
+            <div class="field"><label for="ctrPin">Personal PIN</label><input id="ctrPin" placeholder="Unique PIN" /></div>
+            <div class="field"><label for="ctrRate">Hourly Rate ($)</label><input id="ctrRate" type="number" step="0.25" min="0" placeholder="0.00" /></div>
+            <div class="field"><label for="ctrActive">Status</label><select id="ctrActive"><option value="true">Active</option><option value="false">Inactive</option></select></div>
+          </div>
+          <div class="field"><label for="ctrNotes">Notes (optional)</label><input id="ctrNotes" placeholder="Optional note" /></div>
+          <input type="hidden" id="ctrEditId" />
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" id="btnSaveContractor">Save Contractor</button>
+            <button type="button" class="btn btn-secondary btn-sm hidden" id="btnCancelCtr">Cancel</button>
+          </div>
+          <div id="contractorsList" style="margin-top:12px;"><div class="empty">No contractors yet.</div></div>
+        </div>
+
+        <div class="card">
+          <h2>Jobs Manager</h2>
+          <div class="form-grid">
+            <div class="field"><label for="jobNameInput">Job Name</label><input id="jobNameInput" placeholder="e.g. Smith Porch" /></div>
+            <div class="field"><label for="jobStatusInput">Status</label><select id="jobStatusInput"><option value="active">Active</option><option value="archived">Archived</option></select></div>
+          </div>
+          <input type="hidden" id="jobEditId" />
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" id="btnSaveJob">Save Job</button>
+            <button type="button" class="btn btn-secondary btn-sm hidden" id="btnCancelJob">Cancel</button>
+          </div>
+          <div id="jobsList" style="margin-top:12px;"><div class="empty">No jobs yet.</div></div>
+        </div>
+
+        <div class="card">
+          <h2>Historical Hours per Job</h2>
+          <div class="form-grid" style="margin-bottom:10px;">
+            <div class="field"><label for="filterJob">Job</label><select id="filterJob"><option value="">All Jobs</option></select></div>
+            <div class="field"><label for="filterCtr">Contractor</label><select id="filterCtr"><option value="">All Contractors</option></select></div>
+            <div class="field"><label for="filterStatus">Status</label><select id="filterStatus"><option value="">All</option><option value="unpaid">Unpaid</option><option value="paid">Paid</option></select></div>
+          </div>
+          <div id="jobSummaryWrap" class="table-wrap" style="margin-bottom:12px;"><div class="empty">No job totals yet.</div></div>
+          <div id="filteredHistoryInfo" class="muted" style="margin-bottom:8px;"></div>
+          <div id="filteredHistoryWrap" class="table-wrap"><div class="empty">No logged hours yet.</div></div>
+        </div>
+      </div>
+
+      <!-- Sub: Takeoff (Blank) -->
+      <div id="sub-t-takeoff" class="sub-panel hidden">
+        <div class="card">
+          <h2>Takeoff</h2>
+          <div class="empty">Blank ready state — add job measurements and quick estimates here.</div>
+        </div>
+      </div>
+
+      <!-- Sub: Materials (Blank) -->
+      <div id="sub-t-materials" class="sub-panel hidden">
+        <div class="card">
+          <h2>Materials List</h2>
+          <div class="form-grid">
+            <div class="field"><label for="matItem">Item</label><input id="matItem" placeholder="e.g. 2x6x12 PT Lumber" /></div>
+            <div class="field"><label for="matQty">Qty</label><input id="matQty" placeholder="e.g. 10" /></div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnAddMaterial">Add Item</button>
+          <div id="materialsList" style="margin-top:12px;"><div class="empty">No materials listed yet.</div></div>
+        </div>
+      </div>
+
+      <!-- Sub: Quotes (Blank) -->
+      <div id="sub-t-quotes" class="sub-panel hidden">
+        <div class="card">
+          <h2>Saved Quotes</h2>
+          <div class="empty">Blank ready state — no sample quotes loaded.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 2: ADMIN (TAS Hub)                                       -->
+    <!-- ================================================================ -->
+    <section id="sec-admin" class="hidden">
+      <nav class="sub-tabs">
+        <button type="button" class="sub-tab active" data-sub="a-overview">Overview</button>
+        <button type="button" class="sub-tab" data-sub="a-tasks">Tasks / Follow-ups</button>
+        <button type="button" class="sub-tab" data-sub="a-notes">Notes / Records</button>
+      </nav>
+
+      <div id="sub-a-overview" class="sub-panel">
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">Open Tasks</div><div class="kpi-val amber" id="aKpiOpenTasks">0</div></div>
+          <div class="kpi"><div class="kpi-label">Saved Notes</div><div class="kpi-val" id="aKpiNotesCount">0</div></div>
+          <div class="kpi"><div class="kpi-label">Active Jobs</div><div class="kpi-val" id="aKpiActiveJobs">0</div></div>
+        </div>
+        <div class="card">
+          <h2>Trussted Administrative Services (TAS)</h2>
+          <p class="muted" style="margin:0;">Lightweight hub for follow-ups, office tasks, and synced records inside the same <code>EckelbargerState</code> tab.</p>
+        </div>
+      </div>
+
+      <div id="sub-a-tasks" class="sub-panel hidden">
+        <div class="card">
+          <h2>Tasks / Follow-ups</h2>
+          <div class="form-grid">
+            <div class="field"><label for="taskTitle">Task</label><input id="taskTitle" placeholder="Follow-up or admin task" /></div>
+            <div class="field"><label for="taskDue">Due Date (optional)</label><input id="taskDue" type="date" /></div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnAddTask">Add Task</button>
+          <div id="tasksList" style="margin-top:12px;"><div class="empty">No tasks yet.</div></div>
+        </div>
+      </div>
+
+      <div id="sub-a-notes" class="sub-panel hidden">
+        <div class="card">
+          <h2>Notes / Records</h2>
+          <div class="field"><label for="adminNoteTitle">Title</label><input id="adminNoteTitle" placeholder="Note or record title" /></div>
+          <div class="field"><label for="adminNoteBody">Details</label><textarea id="adminNoteBody" rows="3" placeholder="Record details..."></textarea></div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnAddAdminNote">Save Note</button>
+          <div id="adminNotesList" style="margin-top:12px;"><div class="empty">No notes saved yet.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 3: PERSONAL (Balance & Cash Flow Tracker)                -->
+    <!-- ================================================================ -->
+    <section id="sec-personal" class="hidden">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">Business Total</div><div class="kpi-val" id="pKpiBiz">$0.00</div></div>
+        <div class="kpi"><div class="kpi-label">Personal Total</div><div class="kpi-val" id="pKpiPer">$0.00</div></div>
+        <div class="kpi"><div class="kpi-label">Unpaid 1099 Owed</div><div class="kpi-val amber" id="pKpiLiab">$0.00</div></div>
+        <div class="kpi"><div class="kpi-label">Net Available</div><div class="kpi-val" id="pKpiNet">$0.00</div></div>
+      </div>
+
+      <nav class="sub-tabs">
+        <button type="button" class="sub-tab active" data-sub="p-entry">Entry</button>
+        <button type="button" class="sub-tab" data-sub="p-history">History</button>
+        <button type="button" class="sub-tab" data-sub="p-accounts">Accounts</button>
+        <button type="button" class="sub-tab" data-sub="p-forecast">Forecast</button>
+      </nav>
+
+      <!-- Sub: Entry -->
+      <div id="sub-p-entry" class="sub-panel">
+        <div class="card">
+          <h2>
+            <span>Daily Snapshot</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnCopyLast">Copy Last</button>
+          </h2>
+          <div class="form-grid" style="margin-bottom:10px;">
+            <div class="field"><label for="entryDate">Date</label><input type="date" id="entryDate" /></div>
+            <div class="field"><label for="entryNote">Note (optional)</label><input type="text" id="entryNote" placeholder="e.g. Morning check" /></div>
+          </div>
+          <div id="entryAccountsWrap"></div>
+          <button type="button" class="btn btn-primary" id="btnSaveSnapshot" style="margin-top:10px;">Save Snapshot</button>
+        </div>
+      </div>
+
+      <!-- Sub: History (100% Solid Opaque Sticky First Column) -->
+      <div id="sub-p-history" class="sub-panel hidden">
+        <div class="card">
+          <h2>
+            <span>Balance History Matrix</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnExportCsv">Export CSV</button>
+          </h2>
+          <p class="muted" style="margin-top:0;">Scroll left/right — the first column stays solid and pinned in both Dark and Light mode.</p>
+          <div id="historyTableWrap" class="table-wrap"><div class="empty">No snapshots yet.</div></div>
+        </div>
+      </div>
+
+      <!-- Sub: Accounts -->
+      <div id="sub-p-accounts" class="sub-panel hidden">
+        <div class="card">
+          <h2>Add / Edit Account</h2>
+          <div class="form-grid">
+            <div class="field"><label for="acctName">Account Name</label><input id="acctName" placeholder="e.g. Business Checking" /></div>
+            <div class="field"><label for="acctGroup">Group</label><select id="acctGroup"><option value="Business">Business</option><option value="Personal">Personal</option></select></div>
+            <div class="field"><label for="acctType">Type</label><select id="acctType"><option value="asset">Asset (+)</option><option value="liability">Liability (-)</option></select></div>
+          </div>
+          <input type="hidden" id="acctEditId" />
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" id="btnSaveAccount">Save Account</button>
+            <button type="button" class="btn btn-secondary btn-sm hidden" id="btnCancelAcct">Cancel</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Accounts</h2>
+          <div id="accountsList"><div class="empty">No accounts yet.</div></div>
+        </div>
+      </div>
+
+      <!-- Sub: Forecast (w/ Unpaid 1099 Liability & One-Tap Mark Paid) -->
+      <div id="sub-p-forecast" class="sub-panel hidden">
+        <div class="card">
+          <h2>
+            <span>30-Day Cash Flow Forecast</span>
+            <div class="toggle-pill">
+              <button type="button" id="btnFcGrid" class="active">Grid</button>
+              <button type="button" id="btnFcList">List</button>
+            </div>
+          </h2>
+          <div id="forecastLiabilityStrip" style="margin-bottom:12px;"></div>
+          <div id="forecastContainer"></div>
+        </div>
+
+        <div class="card">
+          <h2>Repeating Bills / Income &amp; One-Off Items</h2>
+          <div class="form-grid">
+            <div class="field"><label for="fcTitle">Label</label><input id="fcTitle" placeholder="e.g. Insurance" /></div>
+            <div class="field"><label for="fcAmount">Amount (+ / -)</label><input id="fcAmount" type="number" step="0.01" placeholder="-125.00" /></div>
+            <div class="field"><label for="fcDate">Date</label><input id="fcDate" type="date" /></div>
+            <div class="field"><label for="fcFreq">Frequency</label><select id="fcFreq"><option value="once">One-Off</option><option value="monthly">Monthly</option><option value="biweekly">Biweekly</option><option value="weekly">Weekly</option></select></div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnAddFcItem">Add Item</button>
+          <div id="fcItemsList" style="margin-top:12px;"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SYNC & BACKUP MODAL -->
+  <div id="syncModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 style="margin:0; font-size:17px;">Sync, Share &amp; Backup</h2>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnCloseSync">Close</button>
+      </div>
+      <div class="field"><label for="syncUrl">Web App URL (/exec)</label><input type="url" id="syncUrl" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" /></div>
+      <div class="field"><label for="syncAdminPin">Admin PIN</label><input type="password" id="syncAdminPin" placeholder="Private ADMIN_PIN" autocomplete="off" /></div>
+      <div class="btn-row" style="margin-bottom:14px;">
+        <button type="button" class="btn btn-primary btn-sm" id="btnSaveSync">Save &amp; Pull</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnPushCloud">Push to Cloud</button>
+      </div>
+
+      <h3>1-Tap Contractor Link</h3>
+      <div class="code-box" id="shareLinkBox">Save your Web App URL above to generate the shareable contractor link.</div>
+      <div class="btn-row" style="margin:8px 0 14px;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btnCopyShareLink">Copy Contractor Link</button>
+      </div>
+
+      <h3>JSON Backup / Restore</h3>
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary btn-sm" id="btnExportJson">Export JSON</button>
+        <label class="btn btn-secondary btn-sm" style="display:inline-flex; align-items:center; margin:0; cursor:pointer;">
+          Import JSON
+          <input type="file" id="importJsonInput" accept="application/json,.json" class="hidden" />
+        </label>
+        <button type="button" class="btn btn-danger btn-sm" id="btnResetLocal">Clear Local</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const THEME_KEY = "trussted_theme";
+    const STATE_KEY = "eckelbarger_unified_state_v1";
+    const SYNC_KEY = "trussted_admin_sync_cfg";
+
+    const DEFAULT_STATE = () => ({
+      personal: { accounts: [], snapshots: [], forecastItems: [] },
+      trussted: { materials: [] },
+      admin: { tasks: [], notes: [] },
+      updatedAt: null
+    });
+
+    let appState = DEFAULT_STATE();
+    let syncCfg = { apiUrl: "", adminPin: "" };
+    let adminData = null;
+    let forecastMode = "grid";
+
+    const el = (id) => document.getElementById(id);
+    const fmtMoney = (n) => {
+      const v = Number(n) || 0;
+      return (v < 0 ? "-" : "") + "$" + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    };
+    const todayLocal = () => {
+      const d = new Date();
+      return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    };
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+
+    function applyTheme(t) {
+      const mode = t === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", mode);
+      localStorage.setItem(THEME_KEY, mode);
+      el("btnThemeToggle").textContent = mode === "light" ? "Dark" : "Light";
+      el("metaThemeColor").setAttribute("content", mode === "light" ? "#f3f4f6" : "#0d0f12");
+    }
+
+    function showBanner(msg, type = "ok") {
+      const b = el("statusBanner");
+      if (!msg) { b.className = "banner"; b.textContent = ""; return; }
+      b.className = "banner show " + type;
+      b.textContent = msg;
+      if (type === "ok") setTimeout(() => { if (b.textContent === msg) b.className = "banner"; }, 4000);
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(STATE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = Object.assign(DEFAULT_STATE(), parsed);
+          appState.personal = Object.assign({ accounts: [], snapshots: [], forecastItems: [] }, parsed.personal || {});
+          appState.trussted = Object.assign({ materials: [] }, parsed.trussted || {});
+          appState.admin = Object.assign({ tasks: [], notes: [] }, parsed.admin || {});
+        }
+      } catch (_) {}
+      try {
+        const sraw = localStorage.getItem(SYNC_KEY);
+        if (sraw) syncCfg = Object.assign({ apiUrl: "", adminPin: "" }, JSON.parse(sraw));
+      } catch (_) {}
+    }
+
+    function saveLocal(autoPush = false) {
+      appState.updatedAt = new Date().toISOString();
+      try { localStorage.setItem(STATE_KEY, JSON.stringify(appState)); } catch (_) {}
+      if (autoPush && syncCfg.apiUrl && syncCfg.adminPin && navigator.onLine) {
+        pushState(true);
+      }
+    }
+
+    async function apiPost(payload) {
+      if (!syncCfg.apiUrl) throw new Error("Missing Web App URL.");
+      const res = await fetch(syncCfg.apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const data = JSON.parse(await res.text());
+      if (!data.ok) throw new Error(data.error || "Request failed.");
+      return data;
+    }
+
+    async function pullAll(quiet = false) {
+      if (!syncCfg.apiUrl || !syncCfg.adminPin) {
+        if (!quiet) showBanner("Enter Web App URL & Admin PIN in Sync.", "err");
+        return;
+      }
+      try {
+        const data = await apiPost({ action: "admin_get_all", adminPin: syncCfg.adminPin });
+        adminData = data;
+        if (data.eckelbargerState && data.eckelbargerState.stateJson) {
+          try {
+            const remote = JSON.parse(data.eckelbargerState.stateJson);
+            if (remote && typeof remote === "object") {
+              appState = Object.assign(DEFAULT_STATE(), remote);
+              appState.personal = Object.assign({ accounts: [], snapshots: [], forecastItems: [] }, remote.personal || {});
+              appState.trussted = Object.assign({ materials: [] }, remote.trussted || {});
+              appState.admin = Object.assign({ tasks: [], notes: [] }, remote.admin || {});
+              saveLocal(false);
+            }
+          } catch (_) {}
+        }
+        el("syncStatusSub").textContent = "Synced " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        renderAll();
+        if (!quiet) showBanner("Synced with Google Sheet!", "ok");
+      } catch (err) {
+        if (!quiet) showBanner(err.message || "Sync failed.", "err");
+      }
+    }
+
+    async function pushState(quiet = false) {
+      if (!syncCfg.apiUrl || !syncCfg.adminPin) {
+        if (!quiet) showBanner("Enter Web App URL & Admin PIN first.", "err");
+        return;
+      }
+      try {
+        await apiPost({
+          action: "admin_save_eckelbarger_state",
+          adminPin: syncCfg.adminPin,
+          stateJson: JSON.stringify(appState)
+        });
+        el("syncStatusSub").textContent = "Saved to cloud " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        if (!quiet) showBanner("State pushed to Google Sheet!", "ok");
+      } catch (err) {
+        if (!quiet) showBanner(err.message || "Push failed.", "err");
+      }
+    }
+
+    function updateShareLink() {
+      const box = el("shareLinkBox");
+      if (!syncCfg.apiUrl) {
+        box.textContent = "Save your Web App URL above to generate the shareable contractor link.";
+        return;
+      }
+      const base = window.location.href.replace(/[^/]*(\?.*)?$/, "") + "contractor-hours.html";
+      box.textContent = `${base}?api=${encodeURIComponent(syncCfg.apiUrl)}`;
+    }
+
+    // ---- RENDER TRUSSTED ----
+    function renderTrussted() {
+      const sum = (adminData && adminData.summary) || { unpaidHours: 0, unpaidTotal: 0, ytdPaidTotal: 0, byContractor: [], byJob: [] };
+      el("tKpiUnpaidHrs").textContent = Number(sum.unpaidHours || 0).toFixed(2);
+      el("tKpiUnpaidAmt").textContent = fmtMoney(sum.unpaidTotal || 0);
+      el("tKpiYtdPaid").textContent = fmtMoney(sum.ytdPaidTotal || 0);
+
+      const wk = el("tWeeklyTotalsList");
+      if (!adminData) {
+        wk.innerHTML = `<div class="empty">Tap <strong>Sync</strong> at the top to connect your Google Sheet.</div>`;
+      } else if (!sum.byContractor.length) {
+        wk.innerHTML = `<div class="empty">No contractors yet. Add one below.</div>`;
+      } else {
+        wk.innerHTML = sum.byContractor.map((c) => `
+          <div class="list-row">
+            <div>
+              <strong>${esc(c.name)}</strong> <span class="badge ${c.active ? "badge-active" : "badge-archived"}">${c.active ? "Active" : "Inactive"}</span>
+              <div class="muted">Rate: ${fmtMoney(c.hourlyRate)}/hr • Unpaid: ${c.unpaidHours.toFixed(2)} hrs • YTD Paid: ${fmtMoney(c.paidYtdAmount)}</div>
+            </div>
+            <div class="btn-row">
+              <strong style="color:${c.unpaidAmount > 0 ? "var(--amber)" : "var(--green)"}; font-size:16px;">${fmtMoney(c.unpaidAmount)}</strong>
+              ${c.unpaidAmount > 0 ? `<button type="button" class="btn btn-green btn-sm" data-pay-ctr="${esc(c.contractorId)}" data-pay-name="${esc(c.name)}" data-pay-amt="${c.unpaidAmount}" data-pay-hrs="${c.unpaidHours}">Mark Paid</button>` : ""}
+            </div>
+          </div>
+        `).join("");
+        bindMarkPaidButtons(wk);
+      }
+
+      // Contractors
+      const cList = el("contractorsList");
+      const ctrs = (adminData && adminData.contractors) || [];
+      cList.innerHTML = !ctrs.length ? `<div class="empty">No contractors yet.</div>` : ctrs.map((c) => `
+        <div class="list-row">
+          <div>
+            <strong>${esc(c.name)}</strong> <span class="badge ${c.active ? "badge-active" : "badge-archived"}">${c.active ? "Active" : "Inactive"}</span>
+            <div class="muted">PIN: <code>${esc(c.pin)}</code> • ${fmtMoney(c.hourlyRate)}/hr ${c.notes ? "• " + esc(c.notes) : ""}</div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" data-edit-ctr="${esc(c.contractorId)}">Edit</button>
+        </div>
+      `).join("");
+      cList.querySelectorAll("[data-edit-ctr]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const c = ctrs.find((x) => x.contractorId === btn.dataset.editCtr);
+          if (!c) return;
+          el("ctrEditId").value = c.contractorId;
+          el("ctrName").value = c.name;
+          el("ctrPin").value = c.pin;
+          el("ctrRate").value = c.hourlyRate;
+          el("ctrActive").value = c.active ? "true" : "false";
+          el("ctrNotes").value = c.notes || "";
+          el("btnCancelCtr").classList.remove("hidden");
+        });
+      });
+
+      // Jobs
+      const jList = el("jobsList");
+      const jobs = (adminData && adminData.jobs) || [];
+      jList.innerHTML = !jobs.length ? `<div class="empty">No jobs yet.</div>` : jobs.map((j) => `
+        <div class="list-row">
+          <div><strong>${esc(j.jobName)}</strong> <span class="badge ${j.status === "active" ? "badge-active" : "badge-archived"}">${esc(j.status)}</span></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary btn-sm" data-edit-job="${esc(j.jobId)}">Edit</button>
+            <button type="button" class="btn ${j.status === "active" ? "btn-danger" : "btn-secondary"} btn-sm" data-toggle-job="${esc(j.jobId)}" data-next-status="${j.status === "active" ? "archived" : "active"}">${j.status === "active" ? "Archive" : "Unarchive"}</button>
+          </div>
+        </div>
+      `).join("");
+      jList.querySelectorAll("[data-edit-job]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const j = jobs.find((x) => x.jobId === btn.dataset.editJob);
+          if (!j) return;
+          el("jobEditId").value = j.jobId;
+          el("jobNameInput").value = j.jobName;
+          el("jobStatusInput").value = j.status;
+          el("btnCancelJob").classList.remove("hidden");
+        });
+      });
+      jList.querySelectorAll("[data-toggle-job]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const j = jobs.find((x) => x.jobId === btn.dataset.toggleJob);
+          if (!j) return;
+          try {
+            await apiPost({ action: "admin_upsert_job", adminPin: syncCfg.adminPin, job: { jobId: j.jobId, jobName: j.jobName, status: btn.dataset.nextStatus } });
+            showBanner(`Job ${btn.dataset.nextStatus}.`, "ok");
+            await pullAll(true);
+          } catch (err) { showBanner(err.message, "err"); }
+        });
+      });
+
+      // Job summary & filters
+      const jWrap = el("jobSummaryWrap");
+      jWrap.innerHTML = !sum.byJob.length ? `<div class="empty">No job totals yet.</div>` : `
+        <table class="matrix">
+          <thead><tr><th>Job</th><th class="left">Status</th><th>Total Hrs</th><th>Labor $</th><th>Unpaid Hrs</th><th>Paid $</th></tr></thead>
+          <tbody>
+            ${sum.byJob.map((j) => `
+              <tr><td>${esc(j.jobName)}</td><td class="left"><span class="badge ${j.status === "active" ? "badge-active" : "badge-archived"}">${esc(j.status)}</span></td><td>${j.totalHours.toFixed(2)}</td><td>${fmtMoney(j.totalAmount)}</td><td>${j.unpaidHours.toFixed(2)}</td><td>${fmtMoney(j.paidAmount)}</td></tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+
+      const prevJ = el("filterJob").value;
+      const prevC = el("filterCtr").value;
+      el("filterJob").innerHTML = `<option value="">All Jobs</option>` + jobs.map((j) => `<option value="${esc(j.jobId)}">${esc(j.jobName)}</option>`).join("");
+      el("filterCtr").innerHTML = `<option value="">All Contractors</option>` + ctrs.map((c) => `<option value="${esc(c.contractorId)}">${esc(c.name)}</option>`).join("");
+      el("filterJob").value = prevJ;
+      el("filterCtr").value = prevC;
+      renderFilteredHours();
+
+      // Materials
+      const mList = el("materialsList");
+      mList.innerHTML = !appState.trussted.materials.length ? `<div class="empty">No materials listed yet.</div>` :
+        appState.trussted.materials.map((m) => `
+          <div class="list-row">
+            <div><strong>${esc(m.item)}</strong> <span class="muted">× ${esc(m.qty)}</span></div>
+            <button type="button" class="btn btn-danger btn-sm" data-del-mat="${esc(m.id)}">Remove</button>
+          </div>
+        `).join("");
+      mList.querySelectorAll("[data-del-mat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          appState.trussted.materials = appState.trussted.materials.filter((x) => x.id !== btn.dataset.delMat);
+          saveLocal(true); renderTrussted();
+        });
+      });
+    }
+
+    function renderFilteredHours() {
+      const fJ = el("filterJob").value, fC = el("filterCtr").value, fS = el("filterStatus").value;
+      const entries = ((adminData && adminData.hoursLog) || []).filter((e) => {
+        if (fJ && e.jobId !== fJ) return false;
+        if (fC && e.contractorId !== fC) return false;
+        if (fS && e.status !== fS) return false;
+        return true;
+      });
+      const hrs = entries.reduce((a, e) => a + (Number(e.hours) || 0), 0);
+      const amt = entries.reduce((a, e) => a + (Number(e.amount) || 0), 0);
+      el("filteredHistoryInfo").textContent = `${entries.length} entries • ${hrs.toFixed(2)} hrs • ${fmtMoney(amt)}`;
+
+      const wrap = el("filteredHistoryWrap");
+      wrap.innerHTML = !entries.length ? `<div class="empty">No matching entries.</div>` : `
+        <table class="matrix">
+          <thead><tr><th>Date</th><th class="left">Job</th><th class="left">Contractor</th><th>Hours</th><th>Amount</th><th class="left">Status</th><th class="left">Note</th><th class="left">Del</th></tr></thead>
+          <tbody>
+            ${entries.map((e) => `
+              <tr>
+                <td>${esc(e.date)}</td><td class="left">${esc(e.jobName)}</td><td class="left">${esc(e.contractorName)}</td>
+                <td>${Number(e.hours).toFixed(2)}</td><td>${fmtMoney(e.amount)}</td>
+                <td class="left"><span class="badge ${e.status === "paid" ? "badge-paid" : "badge-unpaid"}">${esc(e.status)}</span></td>
+                <td class="left">${esc(e.description)}</td>
+                <td class="left"><button type="button" class="btn btn-danger btn-sm" data-del-hr="${esc(e.entryId)}">Del</button></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+      wrap.querySelectorAll("[data-del-hr]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (!confirm("Delete this hours entry?")) return;
+          try {
+            await apiPost({ action: "admin_delete_hours", adminPin: syncCfg.adminPin, entryId: btn.dataset.delHr });
+            showBanner("Entry deleted.", "ok");
+            await pullAll(true);
+          } catch (err) { showBanner(err.message, "err"); }
+        });
+      });
+    }
+
+    // ---- RENDER ADMIN ----
+    function renderAdmin() {
+      const openTasks = appState.admin.tasks.filter((t) => !t.done).length;
+      const activeJobs = ((adminData && adminData.jobs) || []).filter((j) => j.status === "active").length;
+      el("aKpiOpenTasks").textContent = String(openTasks);
+      el("aKpiNotesCount").textContent = String(appState.admin.notes.length);
+      el("aKpiActiveJobs").textContent = String(activeJobs);
+
+      const tList = el("tasksList");
+      tList.innerHTML = !appState.admin.tasks.length ? `<div class="empty">No tasks yet.</div>` :
+        appState.admin.tasks.map((t) => `
+          <div class="list-row">
+            <div>
+              <strong style="${t.done ? "text-decoration:line-through; color:var(--muted);" : ""}">${esc(t.title)}</strong>
+              ${t.due ? `<div class="muted">Due ${esc(t.due)}</div>` : ""}
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary btn-sm" data-toggle-task="${esc(t.id)}">${t.done ? "Reopen" : "Done"}</button>
+              <button type="button" class="btn btn-danger btn-sm" data-del-task="${esc(t.id)}">Del</button>
+            </div>
+          </div>
+        `).join("");
+      tList.querySelectorAll("[data-toggle-task]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const t = appState.admin.tasks.find((x) => x.id === btn.dataset.toggleTask);
+          if (t) { t.done = !t.done; saveLocal(true); renderAdmin(); }
+        });
+      });
+      tList.querySelectorAll("[data-del-task]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          appState.admin.tasks = appState.admin.tasks.filter((x) => x.id !== btn.dataset.delTask);
+          saveLocal(true); renderAdmin();
+        });
+      });
+
+      const nList = el("adminNotesList");
+      nList.innerHTML = !appState.admin.notes.length ? `<div class="empty">No notes saved yet.</div>` :
+        appState.admin.notes.map((n) => `
+          <div class="list-row" style="align-items:flex-start;">
+            <div style="flex:1; min-width:200px;">
+              <strong>${esc(n.title)}</strong>
+              <div class="muted" style="white-space:pre-wrap; margin-top:3px;">${esc(n.body)}</div>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" data-del-note="${esc(n.id)}">Del</button>
+          </div>
+        `).join("");
+      nList.querySelectorAll("[data-del-note]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          appState.admin.notes = appState.admin.notes.filter((x) => x.id !== btn.dataset.delNote);
+          saveLocal(true); renderAdmin();
+        });
+      });
+    }
+
+    // ---- RENDER PERSONAL ----
+    function getUnpaidLiability() {
+      return (adminData && adminData.summary) ? (Number(adminData.summary.unpaidTotal) || 0) : 0;
+    }
+    function getLatestSnapshot() {
+      const snaps = appState.personal.snapshots;
+      if (!snaps.length) return null;
+      return [...snaps].sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
+    }
+    function computeTotals(snap) {
+      let biz = 0, per = 0;
+      if (snap && snap.balances) {
+        appState.personal.accounts.filter((a) => !a.archived).forEach((a) => {
+          const val = Number(snap.balances[a.id]) || 0;
+          const signed = a.type === "liability" ? -Math.abs(val) : val;
+          if (a.group === "Business") biz += signed; else per += signed;
+        });
+      }
+      return { biz, per, total: biz + per };
+    }
+
+    function renderPersonal() {
+      const { biz, per, total } = computeTotals(getLatestSnapshot());
+      const liab = getUnpaidLiability();
+      const net = total - liab;
+
+      el("pKpiBiz").textContent = fmtMoney(biz);
+      el("pKpiBiz").className = "kpi-val " + (biz < 0 ? "neg" : "pos");
+      el("pKpiPer").textContent = fmtMoney(per);
+      el("pKpiPer").className = "kpi-val " + (per < 0 ? "neg" : "pos");
+      el("pKpiLiab").textContent = fmtMoney(liab);
+      el("pKpiNet").textContent = fmtMoney(net);
+      el("pKpiNet").className = "kpi-val " + (net < 0 ? "neg" : "pos");
+
+      // Entry
+      const active = appState.personal.accounts.filter((a) => !a.archived);
+      const wrap = el("entryAccountsWrap");
+      if (!active.length) {
+        wrap.innerHTML = `<div class="empty">No accounts yet. Open <strong>Accounts</strong> to add yours (or import JSON in Sync).</div>`;
+      } else {
+        const dVal = el("entryDate").value || todayLocal();
+        const existing = appState.personal.snapshots.find((s) => s.date === dVal);
+        if (existing) el("entryNote").value = existing.note || "";
+        const grpHtml = (g) => {
+          const list = active.filter((a) => a.group === g);
+          if (!list.length) return "";
+          return `<h3>${g}</h3><div class="form-grid">${list.map((a) => `
+            <div class="field">
+              <label for="bal_${esc(a.id)}">${esc(a.name)} ${a.type === "liability" ? "(owed)" : ""}</label>
+              <input type="number" step="0.01" inputmode="decimal" id="bal_${esc(a.id)}" value="${existing && existing.balances && existing.balances[a.id] !== undefined ? esc(existing.balances[a.id]) : ""}" placeholder="0.00" />
+            </div>`).join("")}</div>`;
+        };
+        wrap.innerHTML = grpHtml("Business") + grpHtml("Personal");
+      }
+
+      // Accounts
+      const aList = el("accountsList");
+      aList.innerHTML = !appState.personal.accounts.length ? `<div class="empty">No accounts yet.</div>` :
+        appState.personal.accounts.map((a) => `
+          <div class="list-row">
+            <div><strong>${esc(a.name)}</strong><div class="muted">${esc(a.group)} • ${a.type === "liability" ? "Liability (-)" : "Asset (+)"} ${a.archived ? "• Archived" : ""}</div></div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary btn-sm" data-edit-acct="${esc(a.id)}">Edit</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-toggle-acct="${esc(a.id)}">${a.archived ? "Restore" : "Archive"}</button>
+            </div>
+          </div>
+        `).join("");
+      aList.querySelectorAll("[data-edit-acct]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const a = appState.personal.accounts.find((x) => x.id === btn.dataset.editAcct);
+          if (!a) return;
+          el("acctEditId").value = a.id; el("acctName").value = a.name;
+          el("acctGroup").value = a.group; el("acctType").value = a.type;
+          el("btnCancelAcct").classList.remove("hidden");
+        });
+      });
+      aList.querySelectorAll("[data-toggle-acct]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const a = appState.personal.accounts.find((x) => x.id === btn.dataset.toggleAcct);
+          if (a) { a.archived = !a.archived; saveLocal(true); renderPersonal(); }
+        });
+      });
+
+      // History Matrix (100% solid opaque sticky first column)
+      const hWrap = el("historyTableWrap");
+      const snaps = [...appState.personal.snapshots].sort((a, b) => String(a.date).localeCompare(String(b.date)));
+      if (!snaps.length || !active.length) {
+        hWrap.innerHTML = `<div class="empty">No snapshots saved yet.</div>`;
+      } else {
+        const bizA = active.filter((a) => a.group === "Business");
+        const perA = active.filter((a) => a.group === "Personal");
+        const rHtml = (a) => `<tr><td>${esc(a.name)}</td>${snaps.map((s) => {
+          const raw = s.balances && s.balances[a.id] !== undefined ? Number(s.balances[a.id]) : null;
+          return `<td>${raw === null ? "—" : fmtMoney(a.type === "liability" ? -Math.abs(raw) : raw)}</td>`;
+        }).join("")}</tr>`;
+        hWrap.innerHTML = `
+          <table class="matrix">
+            <thead><tr><th>Account</th>${snaps.map((s) => `<th>${esc(s.date)}</th>`).join("")}</tr></thead>
+            <tbody>
+              ${bizA.length ? `<tr class="group-row"><td>Business</td>${snaps.map(() => `<td></td>`).join("")}</tr>${bizA.map(rHtml).join("")}` : ""}
+              ${perA.length ? `<tr class="group-row"><td>Personal</td>${snaps.map(() => `<td></td>`).join("")}</tr>${perA.map(rHtml).join("")}` : ""}
+              <tr class="total-row"><td>Total Net</td>${snaps.map((s) => `<td>${fmtMoney(computeTotals(s).total)}</td>`).join("")}</tr>
+            </tbody>
+          </table>
+        `;
+      }
+
+      renderForecast();
+    }
+
+    function forecastEventsForDate(dateStr) {
+      return appState.personal.forecastItems.filter((it) => {
+        if (!it.date) return false;
+        if (it.freq === "once") return it.date === dateStr;
+        const t = new Date(dateStr + "T12:00:00");
+        const s = new Date(it.date + "T12:00:00");
+        if (t < s) return false;
+        const diff = Math.round((t - s) / 86400000);
+        if (it.freq === "weekly") return diff % 7 === 0;
+        if (it.freq === "biweekly") return diff % 14 === 0;
+        if (it.freq === "monthly") return t.getDate() === s.getDate();
+        return false;
+      });
+    }
+
+    function renderForecast() {
+      const strip = el("forecastLiabilityStrip");
+      const unpaidCtrs = ((adminData && adminData.summary && adminData.summary.byContractor) || [])
+        .filter((c) => c.unpaidAmount > 0 || c.unpaidHours > 0);
+      const liab = getUnpaidLiability();
+
+      if (unpaidCtrs.length) {
+        strip.innerHTML = `
+          <div style="border:1px solid var(--amber); background:var(--warn-bg); border-radius:10px; padding:10px 12px;">
+            <strong style="color:var(--warn-text);">Accruing 1099 Liability: ${fmtMoney(-liab)}</strong>
+            ${unpaidCtrs.map((c) => `
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap;">
+                <span style="font-size:13px;">${esc(c.name)} — ${c.unpaidHours.toFixed(2)} hrs (${fmtMoney(c.unpaidAmount)})</span>
+                <button type="button" class="btn btn-green btn-sm" data-pay-ctr="${esc(c.contractorId)}" data-pay-name="${esc(c.name)}" data-pay-amt="${c.unpaidAmount}" data-pay-hrs="${c.unpaidHours}">Mark Paid</button>
+              </div>
+            `).join("")}
+          </div>
+        `;
+        bindMarkPaidButtons(strip);
+      } else {
+        strip.innerHTML = `<div class="muted">No unpaid 1099 contractor balances accruing right now.</div>`;
+      }
+
+      let running = computeTotals(getLatestSnapshot()).total - liab;
+      const base = new Date();
+      const days = [];
+      for (let i = 0; i < 30; i++) {
+        const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+        const dateStr = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        const evts = forecastEventsForDate(dateStr);
+        const delta = evts.reduce((a, ev) => a + (Number(ev.amount) || 0), 0);
+        running += delta;
+        days.push({
+          label: d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }),
+          isToday: i === 0, delta, running, evts
+        });
+      }
+
+      el("forecastContainer").innerHTML = forecastMode === "grid"
+        ? `<div class="cal-grid">${days.map((d) => `
+            <div class="cal-day ${d.isToday ? "today" : ""}">
+              <div class="cal-date"><span>${esc(d.label)}</span>${d.isToday ? "<span>NOW</span>" : ""}</div>
+              <div class="cal-bal" style="color:${d.running < 0 ? "var(--red)" : "var(--text)"};">${fmtMoney(d.running)}</div>
+              <div class="cal-delta">${d.delta !== 0 ? (d.delta > 0 ? "+" : "") + fmtMoney(d.delta) : (d.isToday && liab > 0 ? `-${fmtMoney(liab)} 1099` : "—")}</div>
+            </div>`).join("")}</div>`
+        : days.map((d) => `
+            <div class="list-row">
+              <div><strong>${esc(d.label)}</strong><div class="muted">${d.evts.length ? d.evts.map((e) => `${esc(e.title)} (${fmtMoney(e.amount)})`).join(", ") : (d.isToday && liab > 0 ? `Unpaid 1099: ${fmtMoney(-liab)}` : "No items")}</div></div>
+              <strong style="font-variant-numeric:tabular-nums;">${fmtMoney(d.running)}</strong>
+            </div>`).join("");
+
+      const fList = el("fcItemsList");
+      fList.innerHTML = !appState.personal.forecastItems.length ? `<div class="muted">No forecast items added yet.</div>` :
+        appState.personal.forecastItems.map((it) => `
+          <div class="list-row">
+            <div><strong>${esc(it.title)}</strong><div class="muted">${esc(it.date)} • ${esc(it.freq)}</div></div>
+            <div class="btn-row">
+              <strong style="color:${it.amount < 0 ? "var(--red)" : "var(--green)"};">${fmtMoney(it.amount)}</strong>
+              <button type="button" class="btn btn-danger btn-sm" data-del-fc="${esc(it.id)}">Del</button>
+            </div>
+          </div>
+        `).join("");
+      fList.querySelectorAll("[data-del-fc]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          appState.personal.forecastItems = appState.personal.forecastItems.filter((x) => x.id !== btn.dataset.delFc);
+          saveLocal(true); renderForecast();
+        });
+      });
+    }
+
+    function bindMarkPaidButtons(root) {
+      root.querySelectorAll("[data-pay-ctr]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const { payCtr, payName, payAmt, payHrs } = btn.dataset;
+          const note = prompt(`Mark ALL unpaid hours for ${payName} as PAID?\n\n${Number(payHrs).toFixed(2)} hrs • ${fmtMoney(payAmt)}\n\nOptional payout note:`, "");
+          if (note === null) return;
+          try {
+            const res = await apiPost({ action: "admin_mark_paid", adminPin: syncCfg.adminPin, contractorId: payCtr, payoutNote: note.trim() });
+            showBanner(`Marked ${res.paidCount} entries paid for ${payName}: ${fmtMoney(res.paidAmount)}.`, "ok");
+            await pullAll(true);
+          } catch (err) { showBanner(err.message, "err"); }
+        });
+      });
+    }
+
+    function renderAll() {
+      renderTrussted();
+      renderAdmin();
+      renderPersonal();
+      updateShareLink();
+    }
+
+    // ---- Navigation ----
+    document.querySelectorAll(".primary-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".primary-tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        ["trussted", "admin", "personal"].forEach((s) => el("sec-" + s).classList.toggle("hidden", s !== btn.dataset.section));
+      });
+    });
+
+    document.querySelectorAll(".sub-tabs").forEach((nav) => {
+      nav.querySelectorAll(".sub-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          nav.querySelectorAll(".sub-tab").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const sec = nav.parentElement;
+          sec.querySelectorAll(".sub-panel").forEach((p) => p.classList.toggle("hidden", p.id !== "sub-" + btn.dataset.sub));
+        });
+      });
+    });
+
+    el("btnThemeToggle").addEventListener("click", () => applyTheme((document.documentElement.getAttribute("data-theme") || "dark") === "dark" ? "light" : "dark"));
+    el("btnOpenSync").addEventListener("click", () => el("syncModal").classList.remove("hidden"));
+    el("btnCloseSync").addEventListener("click", () => el("syncModal").classList.add("hidden"));
+    el("btnRefreshHours").addEventListener("click", () => pullAll(false));
+
+    el("btnSaveSync").addEventListener("click", async () => {
+      syncCfg.apiUrl = el("syncUrl").value.trim();
+      syncCfg.adminPin = el("syncAdminPin").value.trim();
+      localStorage.setItem(SYNC_KEY, JSON.stringify(syncCfg));
+      updateShareLink();
+      await pullAll(false);
+    });
+    el("btnPushCloud").addEventListener("click", () => pushState(false));
+
+    el("btnCopyShareLink").addEventListener("click", async () => {
+      const txt = el("shareLinkBox").textContent;
+      if (!txt || txt.startsWith("Save your")) return;
+      try { await navigator.clipboard.writeText(txt); showBanner("Contractor link copied!", "ok"); } catch (_) {}
+    });
+
+    // TRUSSTED handlers
+    el("btnSaveContractor").addEventListener("click", async () => {
+      try {
+        await apiPost({
+          action: "admin_upsert_contractor", adminPin: syncCfg.adminPin,
+          contractor: {
+            contractorId: el("ctrEditId").value.trim(), name: el("ctrName").value.trim(),
+            pin: el("ctrPin").value.trim(), hourlyRate: Number(el("ctrRate").value),
+            active: el("ctrActive").value === "true", notes: el("ctrNotes").value.trim()
+          }
+        });
+        ["ctrEditId", "ctrName", "ctrPin", "ctrRate", "ctrNotes"].forEach((id) => el(id).value = "");
+        el("btnCancelCtr").classList.add("hidden");
+        showBanner("Contractor saved.", "ok"); await pullAll(true);
+      } catch (err) { showBanner(err.message, "err"); }
+    });
+    el("btnCancelCtr").addEventListener("click", () => {
+      ["ctrEditId", "ctrName", "ctrPin", "ctrRate", "ctrNotes"].forEach((id) => el(id).value = "");
+      el("btnCancelCtr").classList.add("hidden");
+    });
+
+    el("btnSaveJob").addEventListener("click", async () => {
+      try {
+        await apiPost({
+          action: "admin_upsert_job", adminPin: syncCfg.adminPin,
+          job: { jobId: el("jobEditId").value.trim(), jobName: el("jobNameInput").value.trim(), status: el("jobStatusInput").value }
+        });
+        el("jobEditId").value = ""; el("jobNameInput").value = ""; el("btnCancelJob").classList.add("hidden");
+        showBanner("Job saved.", "ok"); await pullAll(true);
+      } catch (err) { showBanner(err.message, "err"); }
+    });
+    el("btnCancelJob").addEventListener("click", () => {
+      el("jobEditId").value = ""; el("jobNameInput").value = ""; el("btnCancelJob").classList.add("hidden");
+    });
+
+    ["filterJob", "filterCtr", "filterStatus"].forEach((id) => el(id).addEventListener("change", renderFilteredHours));
+
+    el("btnAddMaterial").addEventListener("click", () => {
+      const item = el("matItem").value.trim(), qty = el("matQty").value.trim() || "1";
+      if (!item) return;
+      appState.trussted.materials.push({ id: "MAT-" + Date.now(), item, qty });
+      el("matItem").value = ""; el("matQty").value = "";
+      saveLocal(true); renderTrussted();
+    });
+
+    // Admin handlers
+    el("btnAddTask").addEventListener("click", () => {
+      const title = el("taskTitle").value.trim();
+      if (!title) return;
+      appState.admin.tasks.push({ id: "TSK-" + Date.now(), title, due: el("taskDue").value, done: false });
+      el("taskTitle").value = ""; el("taskDue").value = "";
+      saveLocal(true); renderAdmin();
+    });
+    el("btnAddAdminNote").addEventListener("click", () => {
+      const title = el("adminNoteTitle").value.trim(), body = el("adminNoteBody").value.trim();
+      if (!title && !body) return;
+      appState.admin.notes.push({ id: "NOTE-" + Date.now(), title: title || "Note", body });
+      el("adminNoteTitle").value = ""; el("adminNoteBody").value = "";
+      saveLocal(true); renderAdmin();
+    });
+
+    // Personal handlers
+    el("entryDate").addEventListener("change", renderPersonal);
+    el("btnSaveSnapshot").addEventListener("click", () => {
+      const active = appState.personal.accounts.filter((a) => !a.archived);
+      if (!active.length) { showBanner("Add an account first.", "err"); return; }
+      const date = el("entryDate").value || todayLocal();
+      const balances = {};
+      active.forEach((a) => {
+        const inp = el("bal_" + a.id);
+        if (inp && inp.value !== "") balances[a.id] = Number(inp.value);
+      });
+      const snap = { date, note: el("entryNote").value.trim(), balances };
+      const idx = appState.personal.snapshots.findIndex((s) => s.date === date);
+      if (idx >= 0) appState.personal.snapshots[idx] = snap; else appState.personal.snapshots.push(snap);
+      saveLocal(true); renderPersonal(); showBanner(`Saved snapshot for ${date}.`, "ok");
+    });
+    el("btnCopyLast").addEventListener("click", () => {
+      const last = getLatestSnapshot();
+      if (!last || !last.balances) { showBanner("No prior snapshot.", "warn"); return; }
+      Object.keys(last.balances).forEach((id) => { const inp = el("bal_" + id); if (inp) inp.value = last.balances[id]; });
+      showBanner(`Copied from ${last.date}.`, "ok");
+    });
+    el("btnSaveAccount").addEventListener("click", () => {
+      const name = el("acctName").value.trim();
+      if (!name) { showBanner("Enter account name.", "err"); return; }
+      const editId = el("acctEditId").value;
+      if (editId) {
+        const a = appState.personal.accounts.find((x) => x.id === editId);
+        if (a) { a.name = name; a.group = el("acctGroup").value; a.type = el("acctType").value; }
+      } else {
+        appState.personal.accounts.push({ id: "ACC-" + Date.now(), name, group: el("acctGroup").value, type: el("acctType").value, archived: false });
+      }
+      el("acctEditId").value = ""; el("acctName").value = ""; el("btnCancelAcct").classList.add("hidden");
+      saveLocal(true); renderPersonal(); showBanner("Account saved.", "ok");
+    });
+    el("btnCancelAcct").addEventListener("click", () => {
+      el("acctEditId").value = ""; el("acctName").value = ""; el("btnCancelAcct").classList.add("hidden");
+    });
+    el("btnFcGrid").addEventListener("click", () => { forecastMode = "grid"; el("btnFcGrid").classList.add("active"); el("btnFcList").classList.remove("active"); renderForecast(); });
+    el("btnFcList").addEventListener("click", () => { forecastMode = "list"; el("btnFcList").classList.add("active"); el("btnFcGrid").classList.remove("active"); renderForecast(); });
+    el("btnAddFcItem").addEventListener("click", () => {
+      const title = el("fcTitle").value.trim(), amount = Number(el("fcAmount").value);
+      if (!title || !isFinite(amount)) { showBanner("Enter label and amount.", "err"); return; }
+      appState.personal.forecastItems.push({ id: "FC-" + Date.now(), title, amount, date: el("fcDate").value || todayLocal(), freq: el("fcFreq").value });
+      el("fcTitle").value = ""; el("fcAmount").value = "";
+      saveLocal(true); renderForecast();
+    });
+
+    // Export / Import
+    el("btnExportCsv").addEventListener("click", () => {
+      const snaps = [...appState.personal.snapshots].sort((a, b) => String(a.date).localeCompare(String(b.date)));
+      const active = appState.personal.accounts.filter((a) => !a.archived);
+      const csv = [["Account", "Group", ...snaps.map((s) => s.date)].join(","), ...active.map((a) => [`"${a.name}"`, a.group, ...snaps.map((s) => (s.balances && s.balances[a.id] !== undefined ? s.balances[a.id] : ""))].join(","))].join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = `eckelbarger-history-${todayLocal()}.csv`; a.click();
+    });
+    el("btnExportJson").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" }));
+      a.download = `eckelbarger-backup-${todayLocal()}.json`; a.click();
+    });
+    el("importJsonInput").addEventListener("change", (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const p = JSON.parse(String(r.result || "{}"));
+          if (p.personal) {
+            appState = Object.assign(DEFAULT_STATE(), p);
+          } else if (Array.isArray(p.accounts)) {
+            appState.personal = { accounts: p.accounts, snapshots: p.snapshots || [], forecastItems: p.forecastItems || [] };
+          } else { throw new Error("Unrecognized JSON format."); }
+          saveLocal(true); renderAll(); showBanner("JSON backup imported!", "ok");
+        } catch (err) { showBanner(err.message || "Invalid JSON.", "err"); }
+      };
+      r.readAsText(f);
+    });
+    el("btnResetLocal").addEventListener("click", () => {
+      if (!confirm("Clear local Eckelbarger data on this device? Google Sheet data stays safe.")) return;
+      appState = DEFAULT_STATE(); localStorage.removeItem(STATE_KEY); renderAll(); showBanner("Local data cleared.", "ok");
+    });
+
+    // Init
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    el("entryDate").value = todayLocal();
+    el("fcDate").value = todayLocal();
+    loadLocal();
+    el("syncUrl").value = syncCfg.apiUrl || "";
+    el("syncAdminPin").value = syncCfg.adminPin || "";
+    renderAll();
+    if (syncCfg.apiUrl && syncCfg.adminPin && navigator.onLine) pullAll(true);
+  </script>
+</body>
+</html>

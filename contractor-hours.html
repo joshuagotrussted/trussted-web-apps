@@ -1,1 +1,935 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0f12" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TRUSSTED Hours" />
+  <title>TRUSSTED LLC — Contractor Hours</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='26' fill='%230d0f12'/%3E%3Crect x='6' y='6' width='116' height='116' rx='22' fill='none' stroke='%23f59e0b' stroke-width='6'/%3E%3Cpath d='M28 52 L64 26 L100 52' fill='none' stroke='%23f59e0b' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='64' y='96' text-anchor='middle' font-family='system-ui,sans-serif' font-size='52' font-weight='800' fill='%23f59e0b'%3ET%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='26' fill='%230d0f12'/%3E%3Crect x='6' y='6' width='116' height='116' rx='22' fill='none' stroke='%23f59e0b' stroke-width='6'/%3E%3Cpath d='M28 52 L64 26 L100 52' fill='none' stroke='%23f59e0b' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='64' y='96' text-anchor='middle' font-family='system-ui,sans-serif' font-size='52' font-weight='800' fill='%23f59e0b'%3ET%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22TRUSSTED%20Contractor%20Hours%22%2C%22short_name%22%3A%22Hours%22%2C%22start_url%22%3A%22.%2Fcontractor-hours.html%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230d0f12%22%2C%22theme_color%22%3A%22%230d0f12%22%7D" />
+  <style>
+    :root {
+      --bg: #0d0f12;
+      --surface: #16191f;
+      --surface-2: #1f242d;
+      --border: #2c3340;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --amber: #f59e0b;
+      --amber-dark: #d97706;
+      --green: #22c55e;
+      --red: #ef4444;
+      --radius: 14px;
+    }
 
+    html[data-theme="light"] {
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --amber: #d97706;
+      --amber-dark: #b45309;
+      --green: #15803d;
+      --red: #b91c1c;
+    }
+    html[data-theme="light"] .btn-primary { color: #ffffff; }
+    html[data-theme="light"] .entry-desc { color: #1e293b; }
+    html[data-theme="light"] .badge-unpaid { background: #fef3c7; color: #92400e; border-color: #d97706; }
+    html[data-theme="light"] .badge-paid { background: #dcfce7; color: #166534; border-color: #16a34a; }
+    html[data-theme="light"] .badge-queued { background: #dbeafe; color: #1e40af; border-color: #2563eb; }
+    html[data-theme="light"] .banner.ok { background: #dcfce7; color: #166534; border-color: #16a34a; }
+    html[data-theme="light"] .banner.err { background: #fee2e2; color: #991b1b; border-color: #dc2626; }
+    html[data-theme="light"] .banner.warn { background: #fef3c7; color: #92400e; border-color: #d97706; }
+    
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+    header.brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 10px 4px;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 2px solid var(--amber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 22px;
+      color: var(--amber);
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: 0.4px; margin: 0; }
+    .brand-sub { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      font-size: 16px;
+      margin: 0 0 12px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 14px;
+      font-size: 16px;
+      font-family: inherit;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--amber);
+    }
+    .big-hours {
+      font-size: 26px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.5px;
+      color: var(--amber);
+    }
+    .field { margin-bottom: 14px; }
+    .row { display: flex; gap: 10px; align-items: center; }
+    .row > * { flex: 1; }
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.08s;
+      font-family: inherit;
+    }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      width: 100%;
+      background: var(--amber);
+      color: #0d0f12;
+      min-height: 54px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      min-height: 44px;
+      font-size: 14px;
+      padding: 10px 12px;
+    }
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 13px;
+      min-height: 36px;
+      border-radius: 9px;
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+    .btn-link {
+      background: transparent;
+      color: var(--amber);
+      padding: 6px 4px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: left;
+    }
+    .banner {
+      padding: 11px 14px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .banner.show { display: block; }
+    .banner.ok { background: rgba(34, 197, 94, 0.15); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .banner.err { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .banner.warn { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .badge-unpaid { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-paid { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .badge-queued { background: rgba(96, 165, 250, 0.18); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.35); }
+    .entry-item {
+      border-top: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .entry-item:first-child { border-top: none; padding-top: 4px; }
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .entry-job { font-weight: 700; font-size: 15px; }
+    .entry-meta { font-size: 13px; color: var(--muted); }
+    .entry-desc { font-size: 14px; color: #e5e7eb; margin-top: 5px; line-height: 1.4; }
+    .job-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+    }
+    .job-row:first-child { border-top: none; }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 20px 10px;
+    }
+    .hidden { display: none !important; }
+    .inline-add {
+      background: var(--surface-2);
+      border: 1px dashed var(--amber);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .pill-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 34px;
+    }
+    .pill-btn:hover { border-color: var(--amber); color: var(--amber); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="brand">
+      <div class="brand-left">
+        <div class="logo-mark">T</div>
+        <div>
+          <h1 class="brand-title">TRUSSTED LLC</h1>
+          <p class="brand-sub" id="headerSub">Contractor Hours Portal</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button class="btn-secondary btn-sm" id="btnThemeToggle" type="button" aria-label="Toggle light or dark mode">Light</button>
+        <div id="headerActions" class="hidden">
+          <button class="btn-secondary btn-sm" id="btnSignOut" type="button">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="statusBanner" class="banner" role="status"></div>
+    <div id="offlineBanner" class="banner warn"></div>
+
+    <!-- LOGIN SCREEN -->
+    <section id="loginView" class="card">
+      <h2>Sign In</h2>
+      <div class="field" id="urlFieldWrap">
+        <label for="scriptUrlInput">Backend Web App URL</label>
+        <input id="scriptUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
+        <p class="hint">Pre-filled automatically when opened with a link from Josh. Paste once if blank.</p>
+      </div>
+      <div class="field">
+        <label for="pinInput">Your Personal PIN</label>
+        <input id="pinInput" type="password" inputmode="numeric" placeholder="Enter your PIN" autocomplete="one-time-code" />
+      </div>
+      <button id="btnLogin" class="btn-primary" type="button">Continue</button>
+      <p class="hint" style="text-align:center; margin-top:12px;">
+        Private hours-only link. Shows your submitted hours and job status only.
+      </p>
+    </section>
+
+    <!-- MAIN CONTRACTOR PORTAL -->
+    <main id="mainView" class="hidden">
+      <section class="card">
+        <h2>
+          <span>Log Hours</span>
+          <span class="badge badge-unpaid" id="contractorBadge">Ready</span>
+        </h2>
+
+        <div class="field">
+          <label for="dateInput">Date</label>
+          <input id="dateInput" type="date" />
+        </div>
+
+        <div class="field">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <label for="jobSelect" style="margin:0;">Job</label>
+            <button type="button" class="btn-link" id="btnToggleManageJobs">Archive / Manage Jobs</button>
+          </div>
+          <select id="jobSelect">
+            <option value="">Select a job...</option>
+          </select>
+
+          <div id="inlineAddJobBox" class="inline-add hidden">
+            <label for="newJobNameInput">New Job Name</label>
+            <input id="newJobNameInput" type="text" placeholder="e.g. Smith Porch" />
+            <div class="row" style="margin-top:10px;">
+              <button type="button" class="btn-secondary btn-sm" id="btnCancelNewJob">Cancel</button>
+              <button type="button" class="btn-primary btn-sm" style="min-height:40px; font-size:14px;" id="btnSaveNewJob">Add Job</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="manageJobsCard" class="inline-add hidden" style="margin-bottom:14px; border-style:solid; border-color:var(--border);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="font-size:14px;">Manage Jobs</strong>
+            <button type="button" class="btn-secondary btn-sm" id="btnCloseManageJobs">Done</button>
+          </div>
+          <div id="manageJobsList"></div>
+        </div>
+
+        <div class="field">
+          <label for="hoursInput">Hours Worked</label>
+          <input id="hoursInput" class="big-hours" type="number" step="0.25" min="0.25" max="24" inputmode="decimal" placeholder="0.00" />
+          <div class="pill-row">
+            <button type="button" class="pill-btn" data-add-hrs="0.5">+0.5</button>
+            <button type="button" class="pill-btn" data-add-hrs="1">+1</button>
+            <button type="button" class="pill-btn" data-set-hrs="4">4 hrs</button>
+            <button type="button" class="pill-btn" data-set-hrs="8">8 hrs</button>
+            <button type="button" class="pill-btn" data-set-hrs="10">10 hrs</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="descInput">What I Did Today</label>
+          <textarea id="descInput" rows="3" placeholder="Brief description of work completed..."></textarea>
+        </div>
+
+        <button id="btnSubmitHours" class="btn-primary" type="button">Submit Hours</button>
+      </section>
+
+      <section class="card hidden" id="queueCard">
+        <h2>
+          <span>Waiting to Upload (Offline Queue)</span>
+          <button type="button" class="btn-secondary btn-sm" id="btnFlushQueue">Retry Now</button>
+        </h2>
+        <div id="queueList"></div>
+      </section>
+
+      <section class="card">
+        <h2>
+          <span>My Recent Hours</span>
+          <button type="button" class="btn-secondary btn-sm" id="btnRefresh">Refresh</button>
+        </h2>
+        <div id="hoursList">
+          <div class="empty">No hours logged yet.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Optional one-line default Web App URL. Leave blank to pass ?api=<URL> or paste once on login.
+    const SCRIPT_URL = "";
+
+    const STORAGE_KEYS = {
+      url: "trussted_contractor_api_url",
+      pin: "trussted_contractor_pin",
+      cache: "trussted_contractor_cache",
+      queue: "trussted_contractor_offline_queue"
+    };
+
+    const state = {
+      apiUrl: "",
+      pin: "",
+      contractor: null,
+      activeJobs: [],
+      allJobs: [],
+      hours: [],
+      queue: []
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    function showBanner(msg, type = "ok") {
+      const b = el("statusBanner");
+      if (!msg) { b.className = "banner"; b.textContent = ""; return; }
+      b.className = "banner show " + type;
+      b.textContent = msg;
+      if (type === "ok") {
+        setTimeout(() => {
+          if (b.textContent === msg) b.className = "banner";
+        }, 4200);
+      }
+    }
+
+    function updateOfflineBanner() {
+      const b = el("offlineBanner");
+      const qLen = state.queue.length;
+      if (!navigator.onLine) {
+        b.className = "banner show warn";
+        b.textContent = qLen > 0
+          ? `No signal — ${qLen} entry(s) saved safely on your phone. Will auto-send when back online.`
+          : "No signal — new hours you submit will save locally and auto-send when online.";
+      } else if (qLen > 0) {
+        b.className = "banner show warn";
+        b.textContent = `${qLen} queued entry(s) ready to sync.`;
+      } else {
+        b.className = "banner";
+        b.textContent = "";
+      }
+    }
+
+    function todayLocal() {
+      const d = new Date();
+      const tz = d.getTimezoneOffset() * 60000;
+      return new Date(d.getTime() - tz).toISOString().slice(0, 10);
+    }
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function saveJson(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+    }
+
+    function resolveInitialUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const fromQuery = (params.get("api") || "").trim();
+      if (fromQuery) {
+        localStorage.setItem(STORAGE_KEYS.url, fromQuery);
+        return fromQuery;
+      }
+      if (SCRIPT_URL && SCRIPT_URL.trim()) return SCRIPT_URL.trim();
+      return (localStorage.getItem(STORAGE_KEYS.url) || "").trim();
+    }
+
+    async function apiPost(payload) {
+      if (!state.apiUrl) throw new Error("Missing Backend Web App URL.");
+      const res = await fetch(state.apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const text = await res.text();
+      let data;
+      try { data = JSON.parse(text); } catch (_) {
+        throw new Error("Unexpected response from server. Check your Web App URL.");
+      }
+      if (!data.ok) throw new Error(data.error || "Request failed.");
+      return data;
+    }
+
+    function saveCache() {
+      saveJson(STORAGE_KEYS.cache, {
+        contractor: state.contractor,
+        activeJobs: state.activeJobs,
+        allJobs: state.allJobs,
+        hours: state.hours
+      });
+    }
+
+    function renderJobsDropdown(selectJobId = "") {
+      const sel = el("jobSelect");
+      const current = selectJobId || sel.value;
+      sel.innerHTML = "";
+
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = state.activeJobs.length
+        ? "Select an active job..."
+        : "No active jobs yet — add one below";
+      sel.appendChild(placeholder);
+
+      state.activeJobs.forEach((j) => {
+        const opt = document.createElement("option");
+        opt.value = j.jobId;
+        opt.textContent = j.jobName;
+        sel.appendChild(opt);
+      });
+
+      const addOpt = document.createElement("option");
+      addOpt.value = "__NEW_JOB__";
+      addOpt.textContent = "+ Add New Job";
+      sel.appendChild(addOpt);
+
+      if (current && current !== "__NEW_JOB__" && state.activeJobs.some((j) => j.jobId === current)) {
+        sel.value = current;
+      }
+    }
+
+    function renderManageJobs() {
+      const list = el("manageJobsList");
+      if (!state.allJobs.length) {
+        list.innerHTML = `<div class="empty">No jobs added yet.</div>`;
+        return;
+      }
+      list.innerHTML = "";
+      state.allJobs.forEach((job) => {
+        const row = document.createElement("div");
+        row.className = "job-row";
+
+        const info = document.createElement("div");
+        const title = document.createElement("div");
+        title.style.fontWeight = "700";
+        title.textContent = job.jobName;
+        const meta = document.createElement("div");
+        meta.className = "entry-meta";
+        meta.textContent = job.status === "archived" ? "Archived (hidden from dropdown)" : "Active";
+        info.appendChild(title);
+        info.appendChild(meta);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = job.status === "archived" ? "btn-secondary btn-sm" : "btn-danger btn-sm";
+        btn.textContent = job.status === "archived" ? "Restore" : "Archive";
+        btn.addEventListener("click", () => toggleArchiveJob(job.jobId, job.status === "archived" ? "active" : "archived"));
+
+        row.appendChild(info);
+        row.appendChild(btn);
+        list.appendChild(row);
+      });
+    }
+
+    function renderQueue() {
+      const card = el("queueCard");
+      const list = el("queueList");
+      if (!state.queue.length) {
+        card.classList.add("hidden");
+        return;
+      }
+      card.classList.remove("hidden");
+      list.innerHTML = "";
+      state.queue.forEach((q) => {
+        const div = document.createElement("div");
+        div.className = "entry-item";
+        div.innerHTML = `
+          <div class="entry-top">
+            <span class="entry-job">${escapeHtml(q.jobName || "Pending job")}</span>
+            <span class="badge badge-queued">Queued</span>
+          </div>
+          <div class="entry-meta">${escapeHtml(q.date)} • ${Number(q.hours).toFixed(2)} hrs</div>
+          <div class="entry-desc">${escapeHtml(q.description)}</div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function renderHours() {
+      const list = el("hoursList");
+      if (!state.hours.length) {
+        list.innerHTML = `<div class="empty">No hours logged yet. Submit your first shift above.</div>`;
+        return;
+      }
+      list.innerHTML = "";
+      state.hours.forEach((h) => {
+        const isPaid = String(h.status).toLowerCase() === "paid";
+        const div = document.createElement("div");
+        div.className = "entry-item";
+        div.innerHTML = `
+          <div class="entry-top">
+            <span class="entry-job">${escapeHtml(h.jobName || "Job")}</span>
+            <span class="badge ${isPaid ? "badge-paid" : "badge-unpaid"}">${isPaid ? "Paid" : "Unpaid"}</span>
+          </div>
+          <div class="entry-meta">${escapeHtml(h.date)} • <strong>${Number(h.hours).toFixed(2)} hrs</strong></div>
+          <div class="entry-desc">${escapeHtml(h.description || "")}</div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function renderPortal() {
+      el("loginView").classList.add("hidden");
+      el("mainView").classList.remove("hidden");
+      el("headerActions").classList.remove("hidden");
+      el("headerSub").textContent = state.contractor ? `Signed in as ${state.contractor.name}` : "Contractor Hours Portal";
+      el("contractorBadge").textContent = state.contractor ? state.contractor.name : "Active";
+      renderJobsDropdown();
+      renderManageJobs();
+      renderQueue();
+      renderHours();
+      updateOfflineBanner();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    async function signIn(silent = false) {
+      const urlVal = el("scriptUrlInput").value.trim() || state.apiUrl;
+      const pinVal = el("pinInput").value.trim() || state.pin;
+      if (!urlVal) {
+        if (!silent) showBanner("Please paste the Backend Web App URL.", "err");
+        return;
+      }
+      if (!pinVal) {
+        if (!silent) showBanner("Please enter your Personal PIN.", "err");
+        return;
+      }
+
+      state.apiUrl = urlVal;
+      state.pin = pinVal;
+      el("btnLogin").disabled = true;
+      if (!silent) showBanner("Signing in...", "warn");
+
+      try {
+        const data = await apiPost({ action: "contractor_login", pin: state.pin });
+        state.contractor = data.contractor;
+        state.activeJobs = data.activeJobs || [];
+        state.allJobs = data.allJobs || data.activeJobs || [];
+        state.hours = data.hours || [];
+        localStorage.setItem(STORAGE_KEYS.url, state.apiUrl);
+        localStorage.setItem(STORAGE_KEYS.pin, state.pin);
+        saveCache();
+        renderPortal();
+        if (!silent) showBanner(`Welcome, ${state.contractor.name}.`, "ok");
+        if (state.queue.length && navigator.onLine) flushQueue(true);
+      } catch (err) {
+        const cached = loadJson(STORAGE_KEYS.cache, null);
+        if (silent && cached && cached.contractor) {
+          state.contractor = cached.contractor;
+          state.activeJobs = cached.activeJobs || [];
+          state.allJobs = cached.allJobs || [];
+          state.hours = cached.hours || [];
+          renderPortal();
+          updateOfflineBanner();
+        } else {
+          showBanner(err.message || "Could not sign in.", "err");
+        }
+      } finally {
+        el("btnLogin").disabled = false;
+      }
+    }
+
+    async function refreshData(quiet = false) {
+      if (!state.apiUrl || !state.pin) return;
+      if (!navigator.onLine) { updateOfflineBanner(); return; }
+      try {
+        const data = await apiPost({ action: "contractor_get_data", pin: state.pin });
+        state.contractor = data.contractor;
+        state.activeJobs = data.activeJobs || [];
+        state.allJobs = data.allJobs || data.activeJobs || [];
+        state.hours = data.hours || [];
+        saveCache();
+        renderPortal();
+        if (!quiet) showBanner("Hours refreshed.", "ok");
+      } catch (err) {
+        if (!quiet) showBanner(err.message || "Refresh failed.", "err");
+      }
+    }
+
+    async function addNewJob() {
+      const name = el("newJobNameInput").value.trim();
+      if (!name) { showBanner("Enter a job name first.", "err"); return; }
+      el("btnSaveNewJob").disabled = true;
+      try {
+        const data = await apiPost({
+          action: "contractor_add_job",
+          pin: state.pin,
+          jobName: name
+        });
+        state.activeJobs = data.activeJobs || state.activeJobs;
+        state.allJobs = data.allJobs || state.allJobs;
+        saveCache();
+        el("newJobNameInput").value = "";
+        el("inlineAddJobBox").classList.add("hidden");
+        renderJobsDropdown(data.job ? data.job.jobId : "");
+        renderManageJobs();
+        showBanner(`Added job: ${name}`, "ok");
+      } catch (err) {
+        showBanner(err.message || "Could not add job (check signal).", "err");
+      } finally {
+        el("btnSaveNewJob").disabled = false;
+      }
+    }
+
+    async function toggleArchiveJob(jobId, targetStatus) {
+      try {
+        const data = await apiPost({
+          action: "contractor_archive_job",
+          pin: state.pin,
+          jobId: jobId,
+          status: targetStatus
+        });
+        state.activeJobs = data.activeJobs || [];
+        state.allJobs = data.allJobs || [];
+        saveCache();
+        renderJobsDropdown();
+        renderManageJobs();
+        showBanner(targetStatus === "archived" ? "Job archived." : "Job restored.", "ok");
+      } catch (err) {
+        showBanner(err.message || "Could not update job.", "err");
+      }
+    }
+
+    function makeClientId() {
+      return "HR-Q-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+    }
+
+    async function submitHours() {
+      const date = el("dateInput").value || todayLocal();
+      const jobSelect = el("jobSelect");
+      const jobId = jobSelect.value;
+      const hours = Number(el("hoursInput").value);
+      const description = el("descInput").value.trim();
+
+      if (!jobId || jobId === "__NEW_JOB__") {
+        showBanner("Please select a job (or add a new job first).", "err");
+        return;
+      }
+      if (!isFinite(hours) || hours <= 0 || hours > 24) {
+        showBanner("Enter hours between 0.25 and 24.", "err");
+        return;
+      }
+      if (!description) {
+        showBanner("Please write a short note on what you did today.", "err");
+        return;
+      }
+
+      const jobObj = state.activeJobs.find((j) => j.jobId === jobId) || { jobName: "" };
+      const entry = {
+        clientId: makeClientId(),
+        date,
+        jobId,
+        jobName: jobObj.jobName,
+        hours,
+        description
+      };
+
+      el("btnSubmitHours").disabled = true;
+
+      if (!navigator.onLine) {
+        state.queue.push(entry);
+        saveJson(STORAGE_KEYS.queue, state.queue);
+        el("hoursInput").value = "";
+        el("descInput").value = "";
+        renderQueue();
+        updateOfflineBanner();
+        showBanner("Saved offline! It will send automatically when signal returns.", "warn");
+        el("btnSubmitHours").disabled = false;
+        return;
+      }
+
+      try {
+        await apiPost({
+          action: "contractor_submit_hours",
+          pin: state.pin,
+          clientId: entry.clientId,
+          date: entry.date,
+          jobId: entry.jobId,
+          jobName: entry.jobName,
+          hours: entry.hours,
+          description: entry.description
+        });
+        el("hoursInput").value = "";
+        el("descInput").value = "";
+        showBanner("Hours submitted!", "ok");
+        await refreshData(true);
+      } catch (err) {
+        // Queue locally if network fails mid-submit
+        state.queue.push(entry);
+        saveJson(STORAGE_KEYS.queue, state.queue);
+        renderQueue();
+        updateOfflineBanner();
+        showBanner("Couldn't reach server — saved to your offline queue.", "warn");
+      } finally {
+        el("btnSubmitHours").disabled = false;
+      }
+    }
+
+    async function flushQueue(silent = false) {
+      if (!state.queue.length || !navigator.onLine || !state.apiUrl || !state.pin) return;
+      const remaining = [];
+      let sent = 0;
+
+      for (const item of state.queue) {
+        try {
+          await apiPost({
+            action: "contractor_submit_hours",
+            pin: state.pin,
+            clientId: item.clientId,
+            date: item.date,
+            jobId: item.jobId,
+            jobName: item.jobName,
+            hours: item.hours,
+            description: item.description
+          });
+          sent += 1;
+        } catch (_) {
+          remaining.push(item);
+        }
+      }
+
+      state.queue = remaining;
+      saveJson(STORAGE_KEYS.queue, state.queue);
+      renderQueue();
+      updateOfflineBanner();
+      if (sent > 0) {
+        if (!silent) showBanner(`Uploaded ${sent} queued entry(s).`, "ok");
+        await refreshData(true);
+      } else if (!silent && remaining.length > 0) {
+        showBanner("Still couldn't reach server. Will retry when online.", "warn");
+      }
+    }
+
+    function signOut() {
+      localStorage.removeItem(STORAGE_KEYS.pin);
+      localStorage.removeItem(STORAGE_KEYS.cache);
+      state.pin = "";
+      state.contractor = null;
+      state.activeJobs = [];
+      state.allJobs = [];
+      state.hours = [];
+      el("pinInput").value = "";
+      el("mainView").classList.add("hidden");
+      el("headerActions").classList.add("hidden");
+      el("loginView").classList.remove("hidden");
+      el("headerSub").textContent = "Contractor Hours Portal";
+      showBanner("");
+    }
+
+    // Bind events
+    el("btnLogin").addEventListener("click", () => signIn(false));
+    el("pinInput").addEventListener("keydown", (e) => { if (e.key === "Enter") signIn(false); });
+    el("btnSignOut").addEventListener("click", signOut);
+    el("btnRefresh").addEventListener("click", () => refreshData(false));
+    el("btnFlushQueue").addEventListener("click", () => flushQueue(false));
+    el("btnSubmitHours").addEventListener("click", submitHours);
+
+    el("jobSelect").addEventListener("change", () => {
+      if (el("jobSelect").value === "__NEW_JOB__") {
+        el("inlineAddJobBox").classList.remove("hidden");
+        el("newJobNameInput").focus();
+      } else {
+        el("inlineAddJobBox").classList.add("hidden");
+      }
+    });
+    el("btnCancelNewJob").addEventListener("click", () => {
+      el("inlineAddJobBox").classList.add("hidden");
+      el("jobSelect").value = "";
+    });
+    el("btnSaveNewJob").addEventListener("click", addNewJob);
+    el("newJobNameInput").addEventListener("keydown", (e) => { if (e.key === "Enter") addNewJob(); });
+
+    el("btnToggleManageJobs").addEventListener("click", () => {
+      renderManageJobs();
+      el("manageJobsCard").classList.toggle("hidden");
+    });
+    el("btnCloseManageJobs").addEventListener("click", () => {
+      el("manageJobsCard").classList.add("hidden");
+    });
+
+    document.querySelectorAll("[data-add-hrs]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cur = Number(el("hoursInput").value) || 0;
+        const add = Number(btn.getAttribute("data-add-hrs"));
+        el("hoursInput").value = Math.min(24, Math.round((cur + add) * 100) / 100);
+      });
+    });
+    document.querySelectorAll("[data-set-hrs]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        el("hoursInput").value = btn.getAttribute("data-set-hrs");
+      });
+    });
+
+    window.addEventListener("online", () => {
+      updateOfflineBanner();
+      if (state.contractor) flushQueue(false);
+    });
+    window.addEventListener("offline", updateOfflineBanner);
+
+
+    const THEME_KEY = "trussted_theme";
+    function applyTheme(theme) {
+      const t = theme === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
+      const btn = el("btnThemeToggle");
+      if (btn) btn.textContent = t === "light" ? "Dark" : "Light";
+      const meta = el("metaThemeColor");
+      if (meta) meta.setAttribute("content", t === "light" ? "#f3f4f6" : "#0d0f12");
+    }
+    el("btnThemeToggle").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(cur === "dark" ? "light" : "dark");
+    });
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    
+    // Init
+    el("dateInput").value = todayLocal();
+    state.apiUrl = resolveInitialUrl();
+    state.pin = (localStorage.getItem(STORAGE_KEYS.pin) || "").trim();
+    state.queue = loadJson(STORAGE_KEYS.queue, []);
+
+    el("scriptUrlInput").value = state.apiUrl;
+    if (state.apiUrl && (new URLSearchParams(window.location.search).get("api") || SCRIPT_URL)) {
+      el("urlFieldWrap").classList.add("hidden");
+    }
+
+    updateOfflineBanner();
+    if (state.apiUrl && state.pin) {
+      signIn(true);
+    }
+  </script>
+</body>
+</html>
