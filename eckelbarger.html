@@ -284,6 +284,140 @@
       width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
     }
+  
+    /* Upgraded Forecast Calendar (exact Balance Tracker layout) */
+    .fc-kpi-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:12px; }
+    @media (min-width:640px) { .fc-kpi-grid { grid-template-columns:repeat(4,1fr); } }
+    .fc-kpi-card { background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:10px 12px; }
+    .fc-kpi-card.danger { border-color:var(--red); background:var(--red-bg); }
+    .fc-kpi-card.warn { border-color:var(--amber); background:var(--warn-bg); }
+    .fc-kpi-lbl { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
+    .fc-kpi-val { font-size:18px; font-weight:800; margin-top:2px; }
+    .fc-kpi-sub { font-size:11px; color:var(--muted); margin-top:2px; }
+    .bal-pos { color:var(--green); }
+    .bal-low { color:var(--amber); }
+    .bal-neg { color:var(--red); }
+
+    .cal-weekdays { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-bottom:4px; }
+    .cal-wd { text-align:center; font-size:10px; font-weight:800; color:var(--muted); text-transform:uppercase; }
+    .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
+    .cal-pad { min-height:54px; }
+    .cal-cell {
+      background:var(--surface-2); border:1px solid var(--border); border-radius:9px;
+      padding:4px 3px; min-height:56px; cursor:pointer; display:flex; flex-direction:column;
+      justify-content:space-between; text-align:center; color:var(--text);
+    }
+    .cal-cell:hover, .cal-cell.selected { border-color:var(--amber); box-shadow:0 0 0 1px var(--amber); }
+    .cal-cell.pos { border-top:3px solid var(--green); }
+    .cal-cell.low { border-top:3px solid var(--amber); }
+    .cal-cell.neg { border-top:3px solid var(--red); background:var(--red-bg); }
+    .cal-cell.anchor { background:var(--warn-bg); }
+    .cal-day-num { font-size:10px; font-weight:700; color:var(--muted); }
+    .cal-amt { font-size:11px; font-weight:800; word-break:break-word; }
+    .cal-dots { display:flex; gap:3px; justify-content:center; margin-top:2px; min-height:6px; }
+    .cal-dot { width:6px; height:6px; border-radius:99px; display:inline-block; }
+    .cal-dot.bill { background:var(--red); }
+    .cal-dot.inc { background:var(--green); }
+    .cal-dot.labor { background:var(--amber); }
+    .fc-day-list { display:flex; flex-direction:column; gap:6px; }
+    .fc-list-row {
+      display:flex; justify-content:space-between; align-items:center; gap:8px;
+      background:var(--surface-2); border:1px solid var(--border); border-radius:10px;
+      padding:8px 10px; cursor:pointer;
+    }
+    .fc-list-row.selected { border-color:var(--amber); }
+    .day-detail {
+      background:var(--surface-2); border:1px solid var(--border); border-radius:12px;
+      padding:12px; margin-top:10px;
+    }
+    .preset-row { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0 10px; }
+    .preset-chip {
+      background:var(--surface-2); color:var(--text); border:1px solid var(--border);
+      border-radius:999px; padding:5px 10px; font-size:11px; font-weight:700; cursor:pointer;
+    }
+    .preset-chip:hover { border-color:var(--amber); }
+
+    /* Takeoff / Catalog / Slider */
+    .tk-cat-card { background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:10px; margin-bottom:10px; }
+    .tk-cat-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap; }
+    .tk-item-row {
+      display:grid; grid-template-columns:1fr 90px 80px; gap:8px; align-items:center;
+      padding:8px 0; border-top:1px solid var(--border);
+    }
+    @media (max-width:520px) { .tk-item-row { grid-template-columns:1fr 84px; } .tk-item-total { grid-column:1 / -1; text-align:right; } }
+    .tk-item-name { font-weight:700; font-size:13px; }
+    .tk-item-meta { font-size:11px; color:var(--muted); margin-top:2px; }
+    .tk-item-total { font-weight:800; font-size:13px; text-align:right; color:var(--amber); }
+    .slider-row { display:flex; align-items:center; gap:10px; margin:8px 0; }
+    .slider-row input[type="range"] { flex:1; accent-color:var(--amber); }
+
+    /* TAS cards */
+    .tas-summary-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(170px,1fr)); gap:8px; margin-bottom:12px; }
+    .tas-card { background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:10px; }
+    .tas-card-name { font-weight:800; font-size:14px; }
+    .tas-card-bal { font-size:19px; font-weight:800; margin-top:2px; }
+    .tas-card-sub { font-size:11px; color:var(--muted); margin-top:2px; }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; }
+    .badge-amber { background:var(--warn-bg); color:var(--warn-text); }
+    .badge-green { background:var(--green-bg); color:var(--green); }
+    .badge-red { background:var(--red-bg); color:var(--red); }
+    .list-item {
+      display:flex; justify-content:space-between; align-items:flex-start; gap:10px;
+      padding:10px; border-top:1px solid var(--border);
+    }
+    .list-item:first-child { border-top:none; }
+    .list-item-actions { display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+  
+    /* === LIVE UI FIX: Unmistakable Active States + Fixed Top Toast === */
+    button.primary-tab.active,
+    .primary-tab.active {
+      background: var(--amber) !important;
+      color: var(--amber-text) !important;
+      border-color: var(--amber) !important;
+      box-shadow: 0 0 0 2px var(--amber) inset, 0 2px 10px rgba(245, 158, 11, 0.30);
+    }
+    button.sub-tab.active,
+    .sub-tab.active {
+      background: var(--amber) !important;
+      color: var(--amber-text) !important;
+      border-color: var(--amber) !important;
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.25);
+    }
+    button.icon-btn.active,
+    .icon-btn.active,
+    button.btn.active,
+    .btn.active,
+    .toggle-pill button.active {
+      background: var(--amber) !important;
+      color: var(--amber-text) !important;
+      border-color: var(--amber) !important;
+      font-weight: 800;
+    }
+    .banner {
+      position: fixed !important;
+      z-index: 99999 !important;
+      top: max(12px, env(safe-area-inset-top)) !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      width: min(94vw, 560px) !important;
+      margin: 0 !important;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55) !important;
+      pointer-events: auto;
+    }
+    .modal-inline-banner {
+      display: none;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .modal-inline-banner.show { display: block; }
+    .modal-inline-banner.ok { background: var(--green-bg); color: var(--green); border: 1px solid var(--green); }
+    .modal-inline-banner.err { background: var(--red-bg); color: var(--red); border: 1px solid var(--red); }
+    .modal-inline-banner.warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--amber); }
+
   </style>
 </head>
 <body>
@@ -384,32 +518,76 @@
         </div>
       </div>
 
-      <!-- Sub: Takeoff (Blank) -->
+      <!-- Sub: Takeoff (Exact 19-Item Price Sheet + Markup Slider + Custom Categories) -->
       <div id="sub-t-takeoff" class="sub-panel hidden">
         <div class="card">
-          <h2>Takeoff</h2>
-          <div class="empty">Blank ready state — add job measurements and quick estimates here.</div>
+          <h2>
+            <span>Takeoff &amp; Bid Calculator</span>
+            <div class="btn-row" style="margin:0;">
+              <button type="button" class="btn btn-secondary btn-sm" id="btnClearTakeoff">Reset Qty</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnResetCatalog">Reset 19 Items</button>
+            </div>
+          </h2>
+          <div class="form-grid">
+            <div class="field"><label for="tkProject">Project / Job</label><input id="tkProject" placeholder="Project name" /></div>
+            <div class="field"><label for="tkClient">Client / Builder</label><input id="tkClient" placeholder="Client name" /></div>
+            <div class="field"><label for="tkAddress">Address</label><input id="tkAddress" placeholder="Jobsite address" /></div>
+            <div class="field"><label for="tkNotes">Quote Notes</label><input id="tkNotes" placeholder="Scope notes, exclusions..." /></div>
+          </div>
+          <div class="slider-row">
+            <label for="tkMarkupSlider" style="font-size:12px;font-weight:800;white-space:nowrap;">Markup %</label>
+            <input id="tkMarkupSlider" type="range" min="0" max="60" step="0.5" value="20" />
+            <strong id="tkMarkupVal" style="min-width:48px;text-align:right;color:var(--amber);">20.0%</strong>
+          </div>
+          <div class="kpi-grid" style="margin-top:8px;">
+            <div class="kpi"><div class="kpi-label">Subtotal</div><div class="kpi-val" id="tkSubtotal">$0.00</div></div>
+            <div class="kpi"><div class="kpi-label">Markup</div><div class="kpi-val" id="tkMarkupAmt">$0.00</div></div>
+            <div class="kpi"><div class="kpi-label">Grand Total</div><div class="kpi-val amber" id="tkGrandTotal">$0.00</div></div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" id="btnSaveQuote">Save Quote</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnToggleCatalogMgr">Customize Categories &amp; Items</button>
+          </div>
         </div>
+
+        <div class="card hidden" id="tkCatalogMgr">
+          <h2>Add Category or Custom Line Item</h2>
+          <div class="form-grid">
+            <div class="field"><label for="tkNewCat">New Category Name</label><input id="tkNewCat" placeholder="e.g. Decks &amp; Porches" /></div>
+            <div class="field" style="display:flex;align-items:flex-end;"><button type="button" class="btn btn-secondary btn-sm" id="btnAddTkCategory">+ Add Category</button></div>
+          </div>
+          <div class="form-grid" style="margin-top:8px;">
+            <div class="field"><label for="tkItemCat">Category</label><select id="tkItemCat"></select></div>
+            <div class="field"><label for="tkItemName">Line Item Name</label><input id="tkItemName" placeholder="Item name" /></div>
+            <div class="field"><label for="tkItemUnit">Unit</label><input id="tkItemUnit" placeholder="ea / ft / lin ft / sq ft" /></div>
+            <div class="field"><label for="tkItemPrice">Unit Price ($)</label><input id="tkItemPrice" type="number" step="0.01" min="0" placeholder="0.00" /></div>
+          </div>
+          <div class="field"><label for="tkItemDesc">Description (optional)</label><input id="tkItemDesc" placeholder="Scope / included work" /></div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnAddTkItem">+ Add Line Item</button>
+        </div>
+
+        <div id="tkCatalogContainer"></div>
       </div>
 
-      <!-- Sub: Materials (Blank) -->
+      <!-- Sub: Materials (Structured Material Lists + Quick Items) -->
       <div id="sub-t-materials" class="sub-panel hidden">
         <div class="card">
-          <h2>Materials List</h2>
+          <h2>Material Lists</h2>
           <div class="form-grid">
-            <div class="field"><label for="matItem">Item</label><input id="matItem" placeholder="e.g. 2x6x12 PT Lumber" /></div>
-            <div class="field"><label for="matQty">Qty</label><input id="matQty" placeholder="e.g. 10" /></div>
+            <div class="field"><label for="matListName">List Name</label><input id="matListName" placeholder="e.g. Front Porch Order" /></div>
+            <div class="field"><label for="matListProject">Job / Project</label><input id="matListProject" placeholder="Project name" /></div>
+            <div class="field"><label for="matListSupplier">Supplier</label><input id="matListSupplier" placeholder="Menards / Home Depot / etc." /></div>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" id="btnAddMaterial">Add Item</button>
-          <div id="materialsList" style="margin-top:12px;"><div class="empty">No materials listed yet.</div></div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnAddMatList">+ Create Material List</button>
+          <div id="matListsContainer" style="margin-top:12px;"><div class="empty">No material lists yet.</div></div>
         </div>
       </div>
 
-      <!-- Sub: Quotes (Blank) -->
+      <!-- Sub: Quotes (Saved Quotes) -->
       <div id="sub-t-quotes" class="sub-panel hidden">
         <div class="card">
           <h2>Saved Quotes</h2>
-          <div class="empty">Blank ready state — no sample quotes loaded.</div>
+          <div id="savedQuotesList"><div class="empty">No saved quotes yet. Build a takeoff and tap Save Quote.</div></div>
         </div>
       </div>
     </section>
@@ -419,12 +597,74 @@
     <!-- ================================================================ -->
     <section id="sec-admin" class="hidden">
       <nav class="sub-tabs">
-        <button type="button" class="sub-tab active" data-sub="a-overview">Overview</button>
+        <button type="button" class="sub-tab active" data-sub="a-tas">TAS Hours</button>
+        <button type="button" class="sub-tab" data-sub="a-overview">Overview</button>
         <button type="button" class="sub-tab" data-sub="a-tasks">Tasks / Follow-ups</button>
         <button type="button" class="sub-tab" data-sub="a-notes">Notes / Records</button>
       </nav>
 
-      <div id="sub-a-overview" class="sub-panel">
+      <!-- Sub: Full TAS (Kids' Hours / Credits / Debits Ledger) -->
+      <div id="sub-a-tas" class="sub-panel">
+        <div class="tas-summary-grid" id="tasSummaryGrid"></div>
+
+        <div class="card">
+          <h2>
+            <span>TAS Entry (Hours / Debit / Credit)</span>
+            <div class="toggle-pill">
+              <button type="button" id="btnTasFmtHm" class="active">H:MM</button>
+              <button type="button" id="btnTasFmtDec">Dec</button>
+            </div>
+          </h2>
+          <div class="form-grid">
+            <div class="field"><label for="tasEntryPerson">Person</label><select id="tasEntryPerson"></select></div>
+            <div class="field"><label for="tasEntryDate">Date</label><input id="tasEntryDate" type="date" /></div>
+            <div class="field"><label for="tasEntryMode">Mode</label>
+              <select id="tasEntryMode">
+                <option value="hours">Hours Worked</option>
+                <option value="credit">Credit (+ I owe)</option>
+                <option value="debit">Debit (- Owes me / Paid)</option>
+              </select>
+            </div>
+            <div class="field" id="tasHrsWrap"><label for="tasEntryHours">Hours (e.g. 1:30 or 1.5)</label><input id="tasEntryHours" placeholder="1.5" /></div>
+            <div class="field" id="tasRateWrap"><label for="tasEntryRate">Hourly Rate ($)</label><input id="tasEntryRate" type="number" step="0.01" min="0" placeholder="0.00 (blank = default)" /></div>
+            <div class="field hidden" id="tasAmtWrap"><label for="tasEntryAmt">Dollar Amount ($)</label><input id="tasEntryAmt" type="number" step="0.01" min="0" placeholder="0.00" /></div>
+          </div>
+          <div class="field"><label for="tasEntryDesc">Description</label><input id="tasEntryDesc" placeholder="What was done or paid" /></div>
+          <label style="display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:10px;cursor:pointer;">
+            <input type="checkbox" id="tasEntryPaid" /> Mark as Paid
+          </label>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" id="btnAddTasEntry">Save TAS Entry</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Manage TAS Accounts</h2>
+          <div class="form-grid">
+            <div class="field"><label for="tasNewName">Name</label><input id="tasNewName" placeholder="Add person name" /></div>
+            <div class="field"><label for="tasNewRate">Default Rate ($/hr, optional)</label><input id="tasNewRate" type="number" step="0.01" min="0" placeholder="0.00" /></div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnAddTasAccount">+ Add Person</button>
+          <div id="tasAccountsList" style="margin-top:10px;"></div>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>TAS Ledger</span>
+            <div class="btn-row" style="margin:0;">
+              <select id="tasFilterPerson" style="padding:4px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:12px;"><option value="ALL">All People</option></select>
+              <select id="tasFilterStatus" style="padding:4px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:12px;">
+                <option value="all">All</option>
+                <option value="unpaid">Unpaid</option>
+                <option value="paid">Paid</option>
+              </select>
+            </div>
+          </h2>
+          <div id="tasLedgerList"><div class="empty">No TAS entries yet.</div></div>
+        </div>
+      </div>
+
+      <div id="sub-a-overview" class="sub-panel hidden">
         <div class="kpi-grid">
           <div class="kpi"><div class="kpi-label">Open Tasks</div><div class="kpi-val amber" id="aKpiOpenTasks">0</div></div>
           <div class="kpi"><div class="kpi-label">Saved Notes</div><div class="kpi-val" id="aKpiNotesCount">0</div></div>
@@ -526,27 +766,97 @@
         </div>
       </div>
 
-      <!-- Sub: Forecast (w/ Unpaid 1099 Liability & One-Tap Mark Paid) -->
+      <!-- Sub: Forecast (Exact Balance Tracker 30-Day Calendar + Unpaid 1099 Liability) -->
       <div id="sub-p-forecast" class="sub-panel hidden">
         <div class="card">
           <h2>
             <span>30-Day Cash Flow Forecast</span>
-            <div class="toggle-pill">
-              <button type="button" id="btnFcGrid" class="active">Grid</button>
-              <button type="button" id="btnFcList">List</button>
+            <div class="toggle-pill" id="fcModeToggle">
+              <button type="button" data-fc-mode="nw" class="active">Net Worth</button>
+              <button type="button" data-fc-mode="biz">TRUSSTED</button>
+              <button type="button" data-fc-mode="pers">Personal</button>
             </div>
           </h2>
+          <div class="field" style="margin-bottom:10px;">
+            <label for="fcAnchorSelect">Anchor Snapshot</label>
+            <select id="fcAnchorSelect"></select>
+          </div>
+          <div class="fc-kpi-grid">
+            <div class="fc-kpi-card">
+              <div class="fc-kpi-lbl">Starting Balance</div>
+              <div class="fc-kpi-val" id="fcStartBal">$0.00</div>
+              <div class="fc-kpi-sub" id="fcStartSub">Anchor date</div>
+            </div>
+            <div class="fc-kpi-card">
+              <div class="fc-kpi-lbl">30-Day Ending</div>
+              <div class="fc-kpi-val" id="fcEndBal">$0.00</div>
+              <div class="fc-kpi-sub" id="fcEndSub">Net change</div>
+            </div>
+            <div class="fc-kpi-card" id="fcLowCard">
+              <div class="fc-kpi-lbl">Lowest Projected</div>
+              <div class="fc-kpi-val" id="fcLowBal">$0.00</div>
+              <div class="fc-kpi-sub" id="fcLowSub">—</div>
+            </div>
+            <div class="fc-kpi-card">
+              <div class="fc-kpi-lbl">Bills vs. Income</div>
+              <div class="fc-kpi-val" id="fcNetFlow" style="font-size:15px;">$0 / $0</div>
+              <div class="fc-kpi-sub">Next 30 days</div>
+            </div>
+          </div>
+
           <div id="forecastLiabilityStrip" style="margin-bottom:12px;"></div>
-          <div id="forecastContainer"></div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <div class="muted" style="font-size:11px;">Green &ge;$500 &middot; Amber &lt;$500 &middot; Red &lt;$0 &middot; Tap any day for exact cents</div>
+            <div style="display:flex;gap:10px;align-items:center;">
+              <div style="display:flex;gap:6px;font-size:11px;color:var(--muted);align-items:center;">
+                <span><span class="cal-dot bill"></span> Bill</span>
+                <span><span class="cal-dot inc"></span> Deposit</span>
+              </div>
+              <div class="toggle-pill">
+                <button type="button" id="btnFcGrid" class="active">Grid</button>
+                <button type="button" id="btnFcList">List</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="fcGridWrap">
+            <div class="cal-weekdays">
+              <div class="cal-wd">Sun</div><div class="cal-wd">Mon</div><div class="cal-wd">Tue</div>
+              <div class="cal-wd">Wed</div><div class="cal-wd">Thu</div><div class="cal-wd">Fri</div><div class="cal-wd">Sat</div>
+            </div>
+            <div class="cal-grid" id="fcCalGrid"></div>
+          </div>
+          <div id="fcListWrap" class="fc-day-list hidden"></div>
+          <div class="day-detail hidden" id="fcDayDetail"></div>
         </div>
 
         <div class="card">
-          <h2>Repeating Bills / Income &amp; One-Off Items</h2>
+          <h2>Repeating Bills &amp; Scheduled Items</h2>
+          <div class="preset-row">
+            <button type="button" class="preset-chip" data-preset="electric">+ Electric</button>
+            <button type="button" class="preset-chip" data-preset="payroll">+ Payroll</button>
+            <button type="button" class="preset-chip" data-preset="card">+ Credit Card</button>
+            <button type="button" class="preset-chip" data-preset="deposit">+ Deposit</button>
+          </div>
           <div class="form-grid">
             <div class="field"><label for="fcTitle">Label</label><input id="fcTitle" placeholder="e.g. Insurance" /></div>
             <div class="field"><label for="fcAmount">Amount (+ / -)</label><input id="fcAmount" type="number" step="0.01" placeholder="-125.00" /></div>
-            <div class="field"><label for="fcDate">Date</label><input id="fcDate" type="date" /></div>
-            <div class="field"><label for="fcFreq">Frequency</label><select id="fcFreq"><option value="once">One-Off</option><option value="monthly">Monthly</option><option value="biweekly">Biweekly</option><option value="weekly">Weekly</option></select></div>
+            <div class="field"><label for="fcDate">Start / Due Date</label><input id="fcDate" type="date" /></div>
+            <div class="field"><label for="fcFreq">Frequency</label>
+              <select id="fcFreq">
+                <option value="once">One-Off</option>
+                <option value="monthly">Monthly</option>
+                <option value="biweekly">Biweekly</option>
+                <option value="weekly">Weekly</option>
+              </select>
+            </div>
+            <div class="field"><label for="fcGroup">Group</label>
+              <select id="fcGroup">
+                <option value="personal">Personal</option>
+                <option value="business">TRUSSTED</option>
+              </select>
+            </div>
           </div>
           <button type="button" class="btn btn-primary btn-sm" id="btnAddFcItem">Add Item</button>
           <div id="fcItemsList" style="margin-top:12px;"></div>
@@ -562,6 +872,7 @@
         <h2 style="margin:0; font-size:17px;">Sync, Share &amp; Backup</h2>
         <button type="button" class="btn btn-secondary btn-sm" id="btnCloseSync">Close</button>
       </div>
+      <div id="syncInlineBanner" class="modal-inline-banner" role="status" aria-live="polite"></div>
       <div class="field"><label for="syncUrl">Web App URL (/exec)</label><input type="url" id="syncUrl" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" /></div>
       <div class="field"><label for="syncAdminPin">Admin PIN</label><input type="password" id="syncAdminPin" placeholder="Private ADMIN_PIN" autocomplete="off" /></div>
       <div class="btn-row" style="margin-bottom:14px;">
@@ -575,11 +886,12 @@
         <button type="button" class="btn btn-secondary btn-sm" id="btnCopyShareLink">Copy Contractor Link</button>
       </div>
 
-      <h3>JSON Backup / Restore</h3>
+      <h3>JSON Backup / Dual Import</h3>
+      <p class="muted" style="font-size:12px;margin:0 0 8px;">Auto-detects and merges <strong>old Balance Tracker JSON</strong>, <strong>old Field Hub JSON</strong> (TAS, Quotes, Materials), or <strong>Unified Eckelbarger JSON</strong> without wiping unrelated tabs.</p>
       <div class="btn-row">
-        <button type="button" class="btn btn-secondary btn-sm" id="btnExportJson">Export JSON</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnExportJson">Export Unified JSON</button>
         <label class="btn btn-secondary btn-sm" style="display:inline-flex; align-items:center; margin:0; cursor:pointer;">
-          Import JSON
+          Import JSON (Any Format)
           <input type="file" id="importJsonInput" accept="application/json,.json" class="hidden" />
         </label>
         <button type="button" class="btn btn-danger btn-sm" id="btnResetLocal">Clear Local</button>
@@ -627,10 +939,22 @@
 
     function showBanner(msg, type = "ok") {
       const b = el("statusBanner");
-      if (!msg) { b.className = "banner"; b.textContent = ""; return; }
+      const mb = el("syncInlineBanner");
+      if (!msg) {
+        b.className = "banner"; b.textContent = "";
+        if (mb) { mb.className = "modal-inline-banner"; mb.textContent = ""; }
+        return;
+      }
       b.className = "banner show " + type;
       b.textContent = msg;
-      if (type === "ok") setTimeout(() => { if (b.textContent === msg) b.className = "banner"; }, 4000);
+      if (mb && el("syncModal") && !el("syncModal").classList.contains("hidden")) {
+        mb.className = "modal-inline-banner show " + type;
+        mb.textContent = msg;
+      }
+      if (type === "ok") setTimeout(() => {
+        if (b.textContent === msg) b.className = "banner";
+        if (mb && mb.textContent === msg) mb.className = "modal-inline-banner";
+      }, 4500);
     }
 
     function loadLocal() {
@@ -1357,6 +1681,1008 @@
     el("syncAdminPin").value = syncCfg.adminPin || "";
     renderAll();
     if (syncCfg.apiUrl && syncCfg.adminPin && navigator.onLine) pullAll(true);
+  
+    // === UPGRADE MODULE: Exact 19-Item Takeoff Catalog ===
+    const DEFAULT_TAKEOFF_ITEMS = [
+      { id: 'item-1', category: 'Built-Ins & Millwork', name: 'Basic Cubby per lin ft', unit: 'lin ft', price: 150.00, description: 'Basic bench, dividers under bench, panel back with coat hooks, upper dividers and crown molding on top.' },
+      { id: 'item-2', category: 'Built-Ins & Millwork', name: 'Build and Install Three Sided Beam per ft', unit: 'ft', price: 15.00, description: 'Paint grade.' },
+      { id: 'item-3', category: 'Built-Ins & Millwork', name: 'Build and Install Three Sided Box Beam per ft', unit: 'ft', price: 25.00, description: 'Stain grade.' },
+      { id: 'item-4', category: 'Built-Ins & Millwork', name: 'Install closet shelving, cleats, and hanger rod per foot', unit: 'ft', price: 20.00, description: '' },
+      { id: 'item-5', category: 'Doors & Windows', name: 'Case Window or Door - One Side', unit: 'ea', price: 45.00, description: 'Standard 3 piece casing on door, 4 piece casing on window.' },
+      { id: 'item-6', category: 'Doors & Windows', name: 'Extension Jam Door or Window', unit: 'ea', price: 50.00, description: 'Build and install extension jamb per window/door.' },
+      { id: 'item-7', category: 'Doors & Windows', name: 'Interior Door Install Std Size', unit: 'ea', price: 75.00, description: 'Hollow core door install with standard three piece casing and hardware.' },
+      { id: 'item-8', category: 'Doors & Windows', name: 'Pocket Door Install', unit: 'ea', price: 200.00, description: 'Hang pocket door slab, trim, and install hardware.' },
+      { id: 'item-9', category: 'Doors & Windows', name: 'Window Sill and Apron', unit: 'ea', price: 25.00, description: '' },
+      { id: 'item-10', category: 'General, Fees & Labor', name: 'Trip Charge', unit: 'trip', price: 250.00, description: 'Price subject to change up/down depending on distance, disruption to schedule, etc.' },
+      { id: 'item-11', category: 'Stairs & Railing', name: 'Handrail Install Per Foot', unit: 'ft', price: 5.00, description: '' },
+      { id: 'item-12', category: 'Stairs & Railing', name: 'Tread Install Closed Both Ends', unit: 'ea', price: 60.00, description: 'Glue/nail finished tread (not carpet), includes risers.' },
+      { id: 'item-13', category: 'Stairs & Railing', name: 'Tread Install Return Both Ends', unit: 'ea', price: 95.00, description: 'Glue/nail finished tread (not carpet), includes risers.' },
+      { id: 'item-14', category: 'Stairs & Railing', name: 'Tread Install Return One End', unit: 'ea', price: 75.00, description: 'Glue/nail finished tread (not carpet), includes riser and skirt board.' },
+      { id: 'item-15', category: 'Stairs & Railing', name: 'Tread-Carpet Tread Install', unit: 'ea', price: 50.00, description: 'Glue and nail or screw flake board or similar, includes risers and skirt board.' },
+      { id: 'item-16', category: 'Stairs & Railing', name: 'Wrought Iron Railing System Per Linear Foot', unit: 'lin ft', price: 90.00, description: "Mounting newel posts ~every 8', rosettes, railing, drilling railing and cap for spindles, installing spindles, epoxy/hot glue, tightening boots." },
+      { id: 'item-17', category: 'Trim, Molding & Posts', name: 'Basic Trim Per Square Foot', unit: 'sq ft', price: 1.15, description: 'Baseboard, door stops, fillins.' },
+      { id: 'item-18', category: 'Trim, Molding & Posts', name: 'Crown per Lin ft.', unit: 'lin ft', price: 4.00, description: 'Paint grade.' },
+      { id: 'item-19', category: 'Trim, Molding & Posts', name: 'Wrap post w/1X', unit: 'ea', price: 60.00, description: "Wrap post with 1X (up to 10' tall)." }
+    ];
+
+    function ensureUpgradedState() {
+      appState.personal = appState.personal || { accounts: [], snapshots: [], forecastItems: [] };
+      appState.trussted = appState.trussted || {};
+      if (!Array.isArray(appState.trussted.takeoffCatalog) || !appState.trussted.takeoffCatalog.length) {
+        appState.trussted.takeoffCatalog = DEFAULT_TAKEOFF_ITEMS.map(x => ({ ...x }));
+      }
+      if (!Array.isArray(appState.trussted.takeoffCategories) || !appState.trussted.takeoffCategories.length) {
+        appState.trussted.takeoffCategories = [...new Set(appState.trussted.takeoffCatalog.map(x => x.category))];
+      }
+      appState.trussted.activeBid = appState.trussted.activeBid || { project: '', client: '', address: '', notes: '', markupPct: 20, quantities: {} };
+      appState.trussted.savedQuotes = Array.isArray(appState.trussted.savedQuotes) ? appState.trussted.savedQuotes : [];
+      appState.trussted.materialLists = Array.isArray(appState.trussted.materialLists) ? appState.trussted.materialLists : [];
+      appState.trussted.materials = Array.isArray(appState.trussted.materials) ? appState.trussted.materials : [];
+      appState.admin = appState.admin || { tasks: [], notes: [] };
+      appState.admin.tasAccounts = Array.isArray(appState.admin.tasAccounts) ? appState.admin.tasAccounts : [];
+      appState.admin.tasLedger = Array.isArray(appState.admin.tasLedger) ? appState.admin.tasLedger : [];
+    }
+
+    let fcViewMode = "nw";
+    let fcAnchorDate = "";
+    let fcSelectedDate = "";
+    let tasHrFmt = "hm";
+
+    // ----- Takeoff Calculator + Custom Categories -----
+    function calcTakeoffTotals() {
+      ensureUpgradedState();
+      const bid = appState.trussted.activeBid;
+      const qtyMap = bid.quantities || {};
+      let subtotal = 0;
+      appState.trussted.takeoffCatalog.forEach(it => {
+        const q = Number(qtyMap[it.id]) || 0;
+        if (q > 0) subtotal += q * (Number(it.price) || 0);
+      });
+      subtotal = Math.round(subtotal * 100) / 100;
+      const pct = Number(bid.markupPct) || 0;
+      const markupAmt = Math.round(subtotal * (pct / 100) * 100) / 100;
+      const grandTotal = Math.round((subtotal + markupAmt) * 100) / 100;
+      return { subtotal, pct, markupAmt, grandTotal };
+    }
+
+    function renderTakeoff() {
+      ensureUpgradedState();
+      const bid = appState.trussted.activeBid;
+      if (el("tkProject")) el("tkProject").value = bid.project || "";
+      if (el("tkClient")) el("tkClient").value = bid.client || "";
+      if (el("tkAddress")) el("tkAddress").value = bid.address || "";
+      if (el("tkNotes")) el("tkNotes").value = bid.notes || "";
+      if (el("tkMarkupSlider")) el("tkMarkupSlider").value = String(bid.markupPct ?? 20);
+
+      const totals = calcTakeoffTotals();
+      if (el("tkMarkupVal")) el("tkMarkupVal").textContent = totals.pct.toFixed(1) + "%";
+      if (el("tkSubtotal")) el("tkSubtotal").textContent = fmtMoney(totals.subtotal);
+      if (el("tkMarkupAmt")) el("tkMarkupAmt").textContent = fmtMoney(totals.markupAmt);
+      if (el("tkGrandTotal")) el("tkGrandTotal").textContent = fmtMoney(totals.grandTotal);
+
+      const catSel = el("tkItemCat");
+      if (catSel) {
+        catSel.innerHTML = appState.trussted.takeoffCategories.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      }
+
+      const container = el("tkCatalogContainer");
+      if (!container) return;
+      container.innerHTML = "";
+      appState.trussted.takeoffCategories.forEach(cat => {
+        const items = appState.trussted.takeoffCatalog.filter(it => it.category === cat);
+        const card = document.createElement("div");
+        card.className = "tk-cat-card";
+        card.innerHTML = `
+          <div class="tk-cat-head">
+            <strong style="font-size:14px;">${esc(cat)} <span class="muted" style="font-weight:500;">(${items.length})</span></strong>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-secondary btn-sm" data-rename-cat="${esc(cat)}">Rename</button>
+              <button type="button" class="btn btn-danger btn-sm" data-del-cat="${esc(cat)}">Remove</button>
+            </div>
+          </div>
+          <div>${items.length ? "" : '<div class="muted" style="font-size:12px;">No items in this category yet.</div>'}</div>
+        `;
+        const listWrap = card.lastElementChild;
+        items.forEach(it => {
+          const q = Number((bid.quantities || {})[it.id]) || 0;
+          const lineTotal = Math.round(q * (Number(it.price) || 0) * 100) / 100;
+          const row = document.createElement("div");
+          row.className = "tk-item-row";
+          row.innerHTML = `
+            <div>
+              <div class="tk-item-name">${esc(it.name)}</div>
+              <div class="tk-item-meta">${fmtMoney(it.price)} / ${esc(it.unit || "ea")}${it.description ? " • " + esc(it.description) : ""}</div>
+              <button type="button" class="btn btn-secondary btn-sm" style="margin-top:4px;padding:2px 7px;font-size:10px;min-height:24px;" data-edit-tk-item="${esc(it.id)}">Edit</button>
+              <button type="button" class="btn btn-danger btn-sm" style="margin-top:4px;padding:2px 7px;font-size:10px;min-height:24px;" data-del-tk-item="${esc(it.id)}">Del</button>
+            </div>
+            <div>
+              <input type="number" step="0.25" min="0" value="${q || ""}" placeholder="Qty" data-tk-qty="${esc(it.id)}" style="width:100%;padding:7px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);" />
+            </div>
+            <div class="tk-item-total">${q > 0 ? fmtMoney(lineTotal) : "$0.00"}</div>
+          `;
+          listWrap.appendChild(row);
+        });
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll("[data-tk-qty]").forEach(inp => {
+        inp.addEventListener("input", () => {
+          const id = inp.getAttribute("data-tk-qty");
+          appState.trussted.activeBid.quantities = appState.trussted.activeBid.quantities || {};
+          appState.trussted.activeBid.quantities[id] = Number(inp.value) || 0;
+          saveLocalState();
+          const t = calcTakeoffTotals();
+          if (el("tkSubtotal")) el("tkSubtotal").textContent = fmtMoney(t.subtotal);
+          if (el("tkMarkupAmt")) el("tkMarkupAmt").textContent = fmtMoney(t.markupAmt);
+          if (el("tkGrandTotal")) el("tkGrandTotal").textContent = fmtMoney(t.grandTotal);
+          const item = appState.trussted.takeoffCatalog.find(x => x.id === id);
+          const lineEl = inp.closest(".tk-item-row").querySelector(".tk-item-total");
+          const qv = Number(inp.value) || 0;
+          if (lineEl && item) lineEl.textContent = qv > 0 ? fmtMoney(qv * (Number(item.price) || 0)) : "$0.00";
+        });
+      });
+
+      container.querySelectorAll("[data-rename-cat]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const oldName = btn.getAttribute("data-rename-cat");
+          const next = prompt("Rename category:", oldName);
+          if (!next || !next.trim() || next.trim() === oldName) return;
+          const clean = next.trim();
+          appState.trussted.takeoffCategories = appState.trussted.takeoffCategories.map(c => c === oldName ? clean : c);
+          appState.trussted.takeoffCatalog.forEach(it => { if (it.category === oldName) it.category = clean; });
+          saveLocalState(); renderTakeoff();
+        });
+      });
+
+      container.querySelectorAll("[data-del-cat]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const cat = btn.getAttribute("data-del-cat");
+          if (!confirm(`Remove category "${cat}" and its items?`)) return;
+          appState.trussted.takeoffCategories = appState.trussted.takeoffCategories.filter(c => c !== cat);
+          appState.trussted.takeoffCatalog = appState.trussted.takeoffCatalog.filter(it => it.category !== cat);
+          saveLocalState(); renderTakeoff();
+        });
+      });
+
+      container.querySelectorAll("[data-edit-tk-item]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-edit-tk-item");
+          const it = appState.trussted.takeoffCatalog.find(x => x.id === id);
+          if (!it) return;
+          const name = prompt("Item name:", it.name);
+          if (name === null) return;
+          const priceStr = prompt("Unit price ($):", String(it.price));
+          if (priceStr === null) return;
+          const unit = prompt("Unit (ea / ft / lin ft / sq ft):", it.unit || "ea");
+          if (unit === null) return;
+          if (name.trim()) it.name = name.trim();
+          if (!isNaN(Number(priceStr))) it.price = Math.round(Number(priceStr) * 100) / 100;
+          if (unit.trim()) it.unit = unit.trim();
+          saveLocalState(); renderTakeoff();
+        });
+      });
+
+      container.querySelectorAll("[data-del-tk-item]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-del-tk-item");
+          appState.trussted.takeoffCatalog = appState.trussted.takeoffCatalog.filter(x => x.id !== id);
+          saveLocalState(); renderTakeoff();
+        });
+      });
+    }
+
+    // ----- Material Lists -----
+    function renderMaterialLists() {
+      ensureUpgradedState();
+      const wrap = el("matListsContainer");
+      if (!wrap) return;
+      const lists = appState.trussted.materialLists;
+      if (!lists.length) { wrap.innerHTML = '<div class="empty">No material lists yet.</div>'; return; }
+      wrap.innerHTML = "";
+      lists.forEach((ml, idx) => {
+        const items = Array.isArray(ml.items) ? ml.items : [];
+        const card = document.createElement("div");
+        card.className = "tk-cat-card";
+        card.innerHTML = `
+          <div class="tk-cat-head">
+            <div>
+              <strong>${esc(ml.name || "Untitled List")}</strong>
+              <div class="muted" style="font-size:11px;">${esc([ml.project, ml.supplier].filter(Boolean).join(" • ") || "No supplier/job")}</div>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" data-del-ml="${idx}">Delete</button>
+          </div>
+          <div class="form-grid" style="margin-bottom:8px;">
+            <input placeholder="Item description" id="mlItemDesc-${idx}" />
+            <div style="display:flex;gap:6px;">
+              <input placeholder="Qty" id="mlItemQty-${idx}" style="width:74px;" />
+              <input placeholder="Unit" id="mlItemUnit-${idx}" style="width:74px;" />
+              <button type="button" class="btn btn-secondary btn-sm" data-add-ml-item="${idx}">+ Add</button>
+            </div>
+          </div>
+          <div id="mlItems-${idx}">${items.length ? "" : '<div class="muted" style="font-size:12px;">No items in list yet.</div>'}</div>
+        `;
+        const iw = card.querySelector(`#mlItems-${idx}`);
+        items.forEach((it, ii) => {
+          const row = document.createElement("div");
+          row.className = "list-item";
+          row.innerHTML = `
+            <label style="display:flex;gap:8px;align-items:center;cursor:pointer;">
+              <input type="checkbox" ${it.checked ? "checked" : ""} data-chk-ml="${idx}:${ii}" />
+              <span style="${it.checked ? "text-decoration:line-through;color:var(--muted);" : ""}"><strong>${esc(it.qty || "")} ${esc(it.unit || "")}</strong> ${esc(it.name || it.description || "")}</span>
+            </label>
+            <button type="button" class="btn btn-danger btn-sm" style="padding:2px 7px;min-height:24px;" data-del-ml-item="${idx}:${ii}">×</button>
+          `;
+          iw.appendChild(row);
+        });
+        wrap.appendChild(card);
+      });
+
+      wrap.querySelectorAll("[data-del-ml]").forEach(b => b.addEventListener("click", () => {
+        appState.trussted.materialLists.splice(Number(b.getAttribute("data-del-ml")), 1);
+        saveLocalState(); renderMaterialLists();
+      }));
+      wrap.querySelectorAll("[data-add-ml-item]").forEach(b => b.addEventListener("click", () => {
+        const idx = Number(b.getAttribute("data-add-ml-item"));
+        const name = (el(`mlItemDesc-${idx}`).value || "").trim();
+        if (!name) return;
+        appState.trussted.materialLists[idx].items = appState.trussted.materialLists[idx].items || [];
+        appState.trussted.materialLists[idx].items.push({
+          name, qty: (el(`mlItemQty-${idx}`).value || "").trim(),
+          unit: (el(`mlItemUnit-${idx}`).value || "").trim(), checked: false
+        });
+        saveLocalState(); renderMaterialLists();
+      }));
+      wrap.querySelectorAll("[data-chk-ml]").forEach(c => c.addEventListener("change", () => {
+        const [li, ii] = c.getAttribute("data-chk-ml").split(":").map(Number);
+        appState.trussted.materialLists[li].items[ii].checked = c.checked;
+        saveLocalState(); renderMaterialLists();
+      }));
+      wrap.querySelectorAll("[data-del-ml-item]").forEach(b => b.addEventListener("click", () => {
+        const [li, ii] = b.getAttribute("data-del-ml-item").split(":").map(Number);
+        appState.trussted.materialLists[li].items.splice(ii, 1);
+        saveLocalState(); renderMaterialLists();
+      }));
+    }
+
+    // ----- Saved Quotes -----
+    function renderSavedQuotes() {
+      ensureUpgradedState();
+      const wrap = el("savedQuotesList");
+      if (!wrap) return;
+      const quotes = appState.trussted.savedQuotes;
+      if (!quotes.length) { wrap.innerHTML = '<div class="empty">No saved quotes yet. Build a takeoff and tap Save Quote.</div>'; return; }
+      wrap.innerHTML = "";
+      quotes.forEach((q, idx) => {
+        const row = document.createElement("div");
+        row.className = "list-item";
+        row.innerHTML = `
+          <div>
+            <strong>${esc(q.project || "Untitled Quote")}</strong> — <span style="color:var(--amber);font-weight:800;">${fmtMoney(q.grandTotal)}</span>
+            <div class="muted" style="font-size:12px;">${esc([q.client, q.address, String(q.savedAt || q.date || "").slice(0,10)].filter(Boolean).join(" • "))}</div>
+            <div class="muted" style="font-size:11px;">Subtotal ${fmtMoney(q.subtotal)} + ${Number(q.markupPct || 0).toFixed(1)}% markup (${fmtMoney(q.markupAmount)})</div>
+          </div>
+          <div class="list-item-actions">
+            <button type="button" class="btn btn-secondary btn-sm" data-load-quote="${idx}">Load</button>
+            <button type="button" class="btn btn-danger btn-sm" data-del-quote="${idx}">Delete</button>
+          </div>
+        `;
+        wrap.appendChild(row);
+      });
+      wrap.querySelectorAll("[data-load-quote]").forEach(b => b.addEventListener("click", () => {
+        const q = appState.trussted.savedQuotes[Number(b.getAttribute("data-load-quote"))];
+        if (!q) return;
+        appState.trussted.activeBid = {
+          project: q.project || "", client: q.client || "", address: q.address || "",
+          notes: q.notes || "", markupPct: q.markupPct ?? 20, quantities: { ...(q.quantities || {}) }
+        };
+        saveLocalState();
+        document.querySelector('[data-sub="t-takeoff"]').click();
+        renderTakeoff();
+        showBanner("Quote loaded into Takeoff.");
+      }));
+      wrap.querySelectorAll("[data-del-quote]").forEach(b => b.addEventListener("click", () => {
+        appState.trussted.savedQuotes.splice(Number(b.getAttribute("data-del-quote")), 1);
+        saveLocalState(); renderSavedQuotes();
+      }));
+    }
+
+    // ----- Full TAS (Kids' Hours / Debit / Credit) -----
+    function parseTasHours(val) {
+      const s = String(val || "").trim();
+      if (!s) return 0;
+      if (s.includes(":")) {
+        const [h, m] = s.split(":").map(Number);
+        return Math.round(((h || 0) + ((m || 0) / 60)) * 100) / 100;
+      }
+      const n = Number(s);
+      return isFinite(n) ? Math.round(n * 100) / 100 : 0;
+    }
+    function fmtTasHours(hrs) {
+      const h = Number(hrs) || 0;
+      if (tasHrFmt === "dec") return h.toFixed(2) + " hrs";
+      const totalMin = Math.round(h * 60);
+      return `${Math.floor(totalMin / 60)}:${String(totalMin % 60).padStart(2, "0")}`;
+    }
+    function computeTasSigned(e) {
+      const mode = e.mode || "hours";
+      const hrs = Number(e.hours) || 0;
+      const rate = Number(e.rate) || 0;
+      const rawAmt = Number(e.amount) || 0;
+      if (mode === "debit") return { signed: -Math.abs(rawAmt), unsetRate: false };
+      if (mode === "credit") return { signed: Math.abs(rawAmt), unsetRate: false };
+      if (rate > 0) return { signed: Math.round(hrs * rate * 100) / 100, unsetRate: false };
+      if (rawAmt > 0) return { signed: rawAmt, unsetRate: false };
+      return { signed: 0, unsetRate: hrs > 0 };
+    }
+
+    function renderTas() {
+      ensureUpgradedState();
+      const accs = appState.admin.tasAccounts;
+      const ledger = appState.admin.tasLedger;
+
+      const personSel = el("tasEntryPerson");
+      const filterSel = el("tasFilterPerson");
+      if (personSel) {
+        const prev = personSel.value;
+        personSel.innerHTML = accs.length
+          ? accs.map(a => `<option value="${esc(a.id)}">${esc(a.name)}${Number(a.defaultRate) > 0 ? " (" + fmtMoney(a.defaultRate) + "/hr)" : ""}</option>`).join("")
+          : '<option value="">Add a TAS person below first</option>';
+        if (prev && accs.some(a => a.id === prev)) personSel.value = prev;
+      }
+      if (filterSel) {
+        const prev = filterSel.value || "ALL";
+        filterSel.innerHTML = '<option value="ALL">All People</option>' + accs.map(a => `<option value="${esc(a.id)}">${esc(a.name)}</option>`).join("");
+        filterSel.value = prev;
+      }
+
+      // Per-person summary cards
+      const grid = el("tasSummaryGrid");
+      if (grid) {
+        if (!accs.length) {
+          grid.innerHTML = '<div class="muted" style="font-size:12px;">No TAS accounts yet. Add people below or import your old Field Hub JSON in Sync.</div>';
+        } else {
+          grid.innerHTML = accs.map(a => {
+            let bal = 0, unsetHrs = 0;
+            ledger.filter(e => e.accountId === a.id && !e.paid).forEach(e => {
+              const c = computeTasSigned(e);
+              bal += c.signed;
+              if (c.unsetRate) unsetHrs += Number(e.hours) || 0;
+            });
+            bal = Math.round(bal * 100) / 100;
+            const cls = bal > 0 ? "bal-low" : bal < 0 ? "bal-neg" : "bal-pos";
+            const label = bal > 0 ? "I owe" : bal < 0 ? "Owes me" : "Settled";
+            return `
+              <div class="tas-card">
+                <div class="tas-card-name">${esc(a.name)}</div>
+                <div class="tas-card-bal ${cls}">${fmtMoney(Math.abs(bal))}</div>
+                <div class="tas-card-sub">${label}${unsetHrs > 0 ? " • " + fmtTasHours(unsetHrs) + " unset rate" : ""}</div>
+              </div>
+            `;
+          }).join("");
+        }
+      }
+
+      // Accounts manager list
+      const accWrap = el("tasAccountsList");
+      if (accWrap) {
+        accWrap.innerHTML = accs.length ? "" : '<div class="muted" style="font-size:12px;">No accounts yet.</div>';
+        accs.forEach((a, idx) => {
+          const r = document.createElement("div");
+          r.className = "list-item";
+          r.innerHTML = `
+            <div><strong>${esc(a.name)}</strong> <span class="muted">${Number(a.defaultRate) > 0 ? fmtMoney(a.defaultRate) + "/hr" : "No default rate"}</span></div>
+            <div class="list-item-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-edit-tas-acc="${idx}">Rate</button>
+              <button type="button" class="btn btn-danger btn-sm" data-del-tas-acc="${idx}">Remove</button>
+            </div>
+          `;
+          accWrap.appendChild(r);
+        });
+        accWrap.querySelectorAll("[data-edit-tas-acc]").forEach(b => b.addEventListener("click", () => {
+          const a = appState.admin.tasAccounts[Number(b.getAttribute("data-edit-tas-acc"))];
+          const v = prompt(`Default hourly rate for ${a.name} ($/hr):`, String(a.defaultRate || 0));
+          if (v === null || isNaN(Number(v))) return;
+          a.defaultRate = Math.round(Number(v) * 100) / 100;
+          saveLocalState(); renderTas();
+        }));
+        accWrap.querySelectorAll("[data-del-tas-acc]").forEach(b => b.addEventListener("click", () => {
+          appState.admin.tasAccounts.splice(Number(b.getAttribute("data-del-tas-acc")), 1);
+          saveLocalState(); renderTas();
+        }));
+      }
+
+      // Ledger list
+      const lWrap = el("tasLedgerList");
+      if (!lWrap) return;
+      const fp = (el("tasFilterPerson") && el("tasFilterPerson").value) || "ALL";
+      const fs = (el("tasFilterStatus") && el("tasFilterStatus").value) || "all";
+      const accMap = {}; accs.forEach(a => accMap[a.id] = a.name);
+      const filtered = ledger.filter(e => {
+        if (fp !== "ALL" && e.accountId !== fp) return false;
+        if (fs === "unpaid" && e.paid) return false;
+        if (fs === "paid" && !e.paid) return false;
+        return true;
+      }).sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+
+      if (!filtered.length) { lWrap.innerHTML = '<div class="empty">No matching TAS entries.</div>'; return; }
+      lWrap.innerHTML = "";
+      filtered.forEach(e => {
+        const c = computeTasSigned(e);
+        const badgeHtml = e.paid
+          ? '<span class="badge badge-green">Paid</span>'
+          : (c.unsetRate ? '<span class="badge badge-red">Set Rate</span>' : '<span class="badge badge-amber">Unpaid</span>');
+        const row = document.createElement("div");
+        row.className = "list-item";
+        row.innerHTML = `
+          <div>
+            <strong>${esc(accMap[e.accountId] || e.accountId || "Unknown")}</strong> • ${esc(e.date || "Undated")} ${badgeHtml}
+            <div style="font-size:13px;margin-top:2px;">
+              ${e.mode === "hours" ? fmtTasHours(e.hours) + (Number(e.rate) > 0 ? " @ " + fmtMoney(e.rate) + "/hr" : "") : esc(e.mode)}
+              ${c.unsetRate ? "" : ` — <strong class="${c.signed < 0 ? "bal-neg" : "bal-pos"}">${fmtMoney(c.signed)}</strong>`}
+            </div>
+            <div class="muted" style="font-size:12px;">${esc(e.description || "")}</div>
+          </div>
+          <div class="list-item-actions">
+            <button type="button" class="btn btn-secondary btn-sm" data-toggle-tas-paid="${esc(e.id)}">${e.paid ? "Unpay" : "Mark Paid"}</button>
+            <button type="button" class="btn btn-danger btn-sm" data-del-tas="${esc(e.id)}">Del</button>
+          </div>
+        `;
+        lWrap.appendChild(row);
+      });
+      lWrap.querySelectorAll("[data-toggle-tas-paid]").forEach(b => b.addEventListener("click", () => {
+        const id = b.getAttribute("data-toggle-tas-paid");
+        const e = appState.admin.tasLedger.find(x => x.id === id);
+        if (e) { e.paid = !e.paid; saveLocalState(); renderTas(); }
+      }));
+      lWrap.querySelectorAll("[data-del-tas]").forEach(b => b.addEventListener("click", () => {
+        const id = b.getAttribute("data-del-tas");
+        appState.admin.tasLedger = appState.admin.tasLedger.filter(x => x.id !== id);
+        saveLocalState(); renderTas();
+      }));
+    }
+
+    // ----- Exact 30-Day Balance Tracker Forecast Calendar -----
+    function fcAddDays(iso, n) {
+      const [y, m, d] = iso.split("-").map(Number);
+      const dt = new Date(y, m - 1, d + n);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+    }
+    function fcShortDate(iso) {
+      const [y, m, d] = iso.split("-").map(Number);
+      return `${m}/${d}/${String(y).slice(-2)}`;
+    }
+    function fcCalDate(iso) {
+      const [y, m, d] = iso.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    }
+    function fcHitsDate(it, iso) {
+      if (!it.date) return false;
+      const start = String(it.date).slice(0, 10);
+      if (iso < start) return false;
+      const freq = String(it.freq || "once").toLowerCase();
+      if (freq === "once") return iso === start;
+      const [sy, sm, sd] = start.split("-").map(Number);
+      const [iy, im, id] = iso.split("-").map(Number);
+      const diffDays = Math.round((new Date(iy, im - 1, id) - new Date(sy, sm - 1, sd)) / 86400000);
+      if (freq === "weekly") return diffDays % 7 === 0;
+      if (freq === "biweekly") return diffDays % 14 === 0;
+      if (freq === "monthly") return sd === id;
+      return false;
+    }
+    function getSnapTotals(snap) {
+      let biz = 0, pers = 0;
+      const bal = (snap && snap.balances) || {};
+      (appState.personal.accounts || []).forEach(a => {
+        if (a.archived) return;
+        const v = Number(bal[a.id]) || 0;
+        if (String(a.group).toLowerCase() === "business") biz += v;
+        else pers += v;
+      });
+      return { biz: Math.round(biz * 100) / 100, pers: Math.round(pers * 100) / 100, nw: Math.round((biz + pers) * 100) / 100 };
+    }
+    function renderForecastUpgraded() {
+      ensureUpgradedState();
+      // 1099 Unpaid Contractor Liability Strip
+      const strip = el("forecastLiabilityStrip");
+      const unpaidTotal = (adminData && adminData.summary) ? (Number(adminData.summary.unpaidTotal) || 0) : 0;
+      const byCtr = ((adminData && adminData.summary && adminData.summary.byContractor) || []).filter(c => Number(c.unpaidAmount) > 0);
+      if (strip) {
+        if (unpaidTotal > 0) {
+          strip.innerHTML = `<div class="tk-cat-card" style="border-color:var(--amber);background:var(--warn-bg);margin:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div><strong style="color:var(--warn-text);">Accrued Unpaid 1099 Labor: ${fmtMoney(unpaidTotal)}</strong>
+              <div class="muted" style="font-size:11px;">${byCtr.map(c => esc(c.name) + ": " + fmtMoney(c.unpaidAmount)).join(" • ")}</div></div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">${byCtr.map(c => `<button type="button" class="btn btn-primary btn-sm" data-fc-pay="${esc(c.contractorId)}" data-fc-pay-name="${esc(c.name)}">Mark Paid: ${esc(c.name)}</button>`).join("")}</div>
+            </div>
+          </div>`;
+          strip.querySelectorAll("[data-fc-pay]").forEach(b => b.addEventListener("click", () => {
+            if (typeof markContractorPaid === "function") markContractorPaid(b.getAttribute("data-fc-pay"), b.getAttribute("data-fc-pay-name"));
+          }));
+        } else {
+          strip.innerHTML = '<div class="muted" style="font-size:12px;">No unpaid 1099 contractor labor currently accrued.</div>';
+        }
+      }
+
+      const snaps = [...(appState.personal.snapshots || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      const anchorSel = el("fcAnchorSelect");
+      if (anchorSel) {
+        anchorSel.innerHTML = snaps.length
+          ? snaps.map(s => `<option value="${esc(s.date)}">${fcShortDate(s.date)} (Net Worth: ${fmtMoney(getSnapTotals(s).nw)})</option>`).join("")
+          : `<option value="${todayLocal()}">Today (${todayLocal()}) — $0.00 (no snapshot yet)</option>`;
+        if (fcAnchorDate && snaps.some(s => s.date === fcAnchorDate)) anchorSel.value = fcAnchorDate;
+        else fcAnchorDate = anchorSel.value;
+      }
+
+      const anchorSnap = snaps.find(s => s.date === fcAnchorDate) || { date: fcAnchorDate || todayLocal(), balances: {} };
+      const startTotals = getSnapTotals(anchorSnap);
+      const startBal = fcViewMode === "biz" ? startTotals.biz : fcViewMode === "pers" ? startTotals.pers : startTotals.nw;
+      const items = (appState.personal.forecastItems || []).filter(it => {
+        if (it.active === false) return false;
+        if (fcViewMode === "biz") return it.group === "business";
+        if (fcViewMode === "pers") return (it.group || "personal") === "personal";
+        return true;
+      });
+
+      const days = [];
+      let running = startBal, totalBills = 0, totalIncome = 0;
+      for (let i = 0; i <= 30; i++) {
+        const iso = fcAddDays(anchorSnap.date, i);
+        const dayStart = running;
+        const hits = i === 0 ? [] : items.filter(it => fcHitsDate(it, iso));
+        let delta = 0;
+        hits.forEach(it => {
+          const amt = Number(it.amount) || 0;
+          delta += amt;
+          if (amt < 0) totalBills += amt; else totalIncome += amt;
+        });
+        running = Math.round((running + delta) * 100) / 100;
+        days.push({ iso, isAnchor: i === 0, startBal: dayStart, endBal: running, delta: Math.round(delta * 100) / 100, hits });
+      }
+      let lowest = days[0];
+      days.forEach(d => { if (d.endBal < lowest.endBal) lowest = d; });
+      if (!fcSelectedDate || !days.some(d => d.iso === fcSelectedDate)) fcSelectedDate = lowest.iso;
+
+      // Update KPIs
+      const clsOf = (v) => v < 0 ? "bal-neg" : v < 500 ? "bal-low" : "bal-pos";
+      if (el("fcStartBal")) { el("fcStartBal").textContent = fmtMoney(startBal); el("fcStartBal").className = "fc-kpi-val " + clsOf(startBal); }
+      if (el("fcStartSub")) el("fcStartSub").textContent = "As of " + fcShortDate(anchorSnap.date);
+      if (el("fcEndBal")) { el("fcEndBal").textContent = fmtMoney(running); el("fcEndBal").className = "fc-kpi-val " + clsOf(running); }
+      const netDelta = Math.round((running - startBal) * 100) / 100;
+      if (el("fcEndSub")) el("fcEndSub").textContent = (netDelta >= 0 ? "+" : "") + fmtMoney(netDelta) + " over 30d";
+      if (el("fcLowBal")) { el("fcLowBal").textContent = fmtMoney(lowest.endBal); el("fcLowBal").className = "fc-kpi-val " + clsOf(lowest.endBal); }
+      if (el("fcLowSub")) el("fcLowSub").textContent = (lowest.endBal < 0 ? "Crunch " : lowest.endBal < 500 ? "Low " : "") + fcCalDate(lowest.iso);
+      if (el("fcLowCard")) el("fcLowCard").className = "fc-kpi-card " + (lowest.endBal < 0 ? "danger" : lowest.endBal < 500 ? "warn" : "");
+      if (el("fcNetFlow")) el("fcNetFlow").innerHTML = `<span class="bal-neg">${fmtMoney(totalBills)}</span> / <span class="bal-pos">+${fmtMoney(totalIncome)}</span>`;
+
+      // Grid / List toggle
+      if (el("fcGridWrap")) el("fcGridWrap").classList.toggle("hidden", forecastMode !== "grid");
+      if (el("fcListWrap")) el("fcListWrap").classList.toggle("hidden", forecastMode !== "list");
+      if (el("btnFcGrid")) el("btnFcGrid").classList.toggle("active", forecastMode === "grid");
+      if (el("btnFcList")) el("btnFcList").classList.toggle("active", forecastMode === "list");
+
+      // Render Grid
+      const grid = el("fcCalGrid");
+      if (grid) {
+        const [y, m, d] = days[0].iso.split("-").map(Number);
+        const pad = new Date(y, m - 1, d).getDay();
+        let htmlG = "";
+        for (let p = 0; p < pad; p++) htmlG += '<div class="cal-pad"></div>';
+        days.forEach(day => {
+          const stCls = day.endBal < 0 ? "neg" : day.endBal < 500 ? "low" : "pos";
+          const hasBill = day.hits.some(h => Number(h.amount) < 0);
+          const hasInc = day.hits.some(h => Number(h.amount) > 0);
+          const shortAmt = Math.abs(day.endBal) >= 1000
+            ? (day.endBal < 0 ? "-" : "") + "$" + (Math.abs(day.endBal) / 1000).toFixed(1) + "k"
+            : "$" + Math.round(day.endBal);
+          htmlG += `<button type="button" class="cal-cell ${stCls} ${day.isAnchor ? "anchor" : ""} ${day.iso === fcSelectedDate ? "selected" : ""}" data-fc-day="${day.iso}">
+            <div class="cal-day-num">${fcCalDate(day.iso).replace(/^[A-Za-z]+ /, "")}</div>
+            <div class="cal-amt ${stCls}">${shortAmt}</div>
+            <div class="cal-dots">${hasBill ? '<span class="cal-dot bill"></span>' : ""}${hasInc ? '<span class="cal-dot inc"></span>' : ""}</div>
+          </button>`;
+        });
+        grid.innerHTML = htmlG;
+        grid.querySelectorAll("[data-fc-day]").forEach(b => b.addEventListener("click", () => {
+          fcSelectedDate = b.getAttribute("data-fc-day");
+          renderForecastUpgraded();
+        }));
+      }
+
+      // Render List
+      const list = el("fcListWrap");
+      if (list) {
+        list.innerHTML = days.map(day => {
+          const stCls = day.endBal < 0 ? "bal-neg" : day.endBal < 500 ? "bal-low" : "bal-pos";
+          return `<div class="fc-list-row ${day.iso === fcSelectedDate ? "selected" : ""}" data-fc-day="${day.iso}">
+            <div><strong>${fcCalDate(day.iso)}</strong>${day.isAnchor ? ' <span class="badge badge-amber">Anchor</span>' : ""}
+            <div class="muted" style="font-size:11px;">${day.hits.length ? day.hits.map(h => esc(h.title || h.label || "Item")).join(", ") : "No items"}</div></div>
+            <div style="text-align:right;">
+              <div class="${stCls}" style="font-weight:800;">${fmtMoney(day.endBal)}</div>
+              ${day.delta !== 0 ? `<div style="font-size:11px;" class="${day.delta < 0 ? "bal-neg" : "bal-pos"}">${day.delta > 0 ? "+" : ""}${fmtMoney(day.delta)}</div>` : ""}
+            </div>
+          </div>`;
+        }).join("");
+        list.querySelectorAll("[data-fc-day]").forEach(r => r.addEventListener("click", () => {
+          fcSelectedDate = r.getAttribute("data-fc-day");
+          renderForecastUpgraded();
+        }));
+      }
+
+      // Day detail breakdown
+      const detail = el("fcDayDetail");
+      const selDay = days.find(d => d.iso === fcSelectedDate);
+      if (detail && selDay) {
+        detail.classList.remove("hidden");
+        detail.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong>${fcCalDate(selDay.iso)} (${selDay.iso})</strong>
+            <strong class="${clsOf(selDay.endBal)}">End: ${fmtMoney(selDay.endBal)}</strong>
+          </div>
+          <div class="muted" style="font-size:12px;margin-bottom:6px;">Start: ${fmtMoney(selDay.startBal)} &middot; Day Change: ${selDay.delta >= 0 ? "+" : ""}${fmtMoney(selDay.delta)}</div>
+          ${selDay.hits.length ? selDay.hits.map(h => `<div class="list-item" style="padding:6px 0;"><span>${esc(h.title || h.label || "Item")} <span class="badge badge-amber">${esc(h.group || "personal")}</span></span><strong class="${Number(h.amount) < 0 ? "bal-neg" : "bal-pos"}">${fmtMoney(h.amount)}</strong></div>`).join("") : '<div class="muted" style="font-size:12px;">No scheduled bills or deposits on this date.</div>'}
+        `;
+      }
+
+      // Repeating items list
+      const itemsWrap = el("fcItemsList");
+      if (itemsWrap) {
+        const allItems = appState.personal.forecastItems || [];
+        itemsWrap.innerHTML = allItems.length ? "" : '<div class="empty">No recurring bills or one-off items yet.</div>';
+        allItems.forEach((it, idx) => {
+          const row = document.createElement("div");
+          row.className = "list-item";
+          row.innerHTML = `
+            <div>
+              <strong>${esc(it.title || it.label || "Item")}</strong>
+              <span class="badge badge-amber">${esc(it.freq || "once")}</span>
+              <span class="muted" style="font-size:11px;">${esc(it.group || "personal")} • ${esc(it.date || "")}</span>
+            </div>
+            <div class="list-item-actions" style="align-items:center;">
+              <strong class="${Number(it.amount) < 0 ? "bal-neg" : "bal-pos"}">${fmtMoney(it.amount)}</strong>
+              <button type="button" class="btn btn-secondary btn-sm" data-toggle-fc="${idx}">${it.active === false ? "Off" : "On"}</button>
+              <button type="button" class="btn btn-danger btn-sm" data-del-fc="${idx}">Del</button>
+            </div>
+          `;
+          itemsWrap.appendChild(row);
+        });
+        itemsWrap.querySelectorAll("[data-toggle-fc]").forEach(b => b.addEventListener("click", () => {
+          const it = appState.personal.forecastItems[Number(b.getAttribute("data-toggle-fc"))];
+          it.active = it.active === false ? true : false;
+          saveLocalState(); renderForecastUpgraded();
+        }));
+        itemsWrap.querySelectorAll("[data-del-fc]").forEach(b => b.addEventListener("click", () => {
+          appState.personal.forecastItems.splice(Number(b.getAttribute("data-del-fc")), 1);
+          saveLocalState(); renderForecastUpgraded();
+        }));
+      }
+    }
+
+    // Override existing renderForecast hook to use upgraded version
+    renderForecast = renderForecastUpgraded;
+
+    // ----- Dual / Unified JSON Smart Import -----
+    function smartImportJson(parsed) {
+      ensureUpgradedState();
+      const summary = [];
+
+      // 1. Unified Eckelbarger JSON
+      if (parsed.personal || parsed.trussted || parsed.admin) {
+        if (parsed.personal) {
+          if (Array.isArray(parsed.personal.accounts)) { appState.personal.accounts = parsed.personal.accounts; summary.push(`${parsed.personal.accounts.length} accounts`); }
+          if (Array.isArray(parsed.personal.snapshots)) { appState.personal.snapshots = parsed.personal.snapshots; summary.push(`${parsed.personal.snapshots.length} snapshots`); }
+          if (Array.isArray(parsed.personal.forecastItems)) { appState.personal.forecastItems = parsed.personal.forecastItems; summary.push(`${parsed.personal.forecastItems.length} forecast items`); }
+        }
+        if (parsed.trussted) {
+          if (Array.isArray(parsed.trussted.takeoffCatalog) && parsed.trussted.takeoffCatalog.length) {
+            appState.trussted.takeoffCatalog = parsed.trussted.takeoffCatalog;
+            appState.trussted.takeoffCategories = Array.isArray(parsed.trussted.takeoffCategories) && parsed.trussted.takeoffCategories.length
+              ? parsed.trussted.takeoffCategories
+              : [...new Set(parsed.trussted.takeoffCatalog.map(x => x.category))];
+            summary.push(`${parsed.trussted.takeoffCatalog.length} takeoff items`);
+          }
+          if (Array.isArray(parsed.trussted.savedQuotes)) { appState.trussted.savedQuotes = parsed.trussted.savedQuotes; summary.push(`${parsed.trussted.savedQuotes.length} quotes`); }
+          if (Array.isArray(parsed.trussted.materialLists)) { appState.trussted.materialLists = parsed.trussted.materialLists; summary.push(`${parsed.trussted.materialLists.length} material lists`); }
+          if (Array.isArray(parsed.trussted.materials)) appState.trussted.materials = parsed.trussted.materials;
+        }
+        if (parsed.admin) {
+          if (Array.isArray(parsed.admin.tasAccounts)) { appState.admin.tasAccounts = parsed.admin.tasAccounts; summary.push(`${parsed.admin.tasAccounts.length} TAS accounts`); }
+          if (Array.isArray(parsed.admin.tasLedger)) { appState.admin.tasLedger = parsed.admin.tasLedger; summary.push(`${parsed.admin.tasLedger.length} TAS entries`); }
+          if (Array.isArray(parsed.admin.tasks)) { appState.admin.tasks = parsed.admin.tasks; summary.push(`${parsed.admin.tasks.length} tasks`); }
+          if (Array.isArray(parsed.admin.notes)) { appState.admin.notes = parsed.admin.notes; summary.push(`${parsed.admin.notes.length} notes`); }
+        }
+      }
+
+      // 2. Old Balance Tracker JSON export (accounts + snapshots dict/array + forecastItems)
+      if (Array.isArray(parsed.accounts) && !parsed.personal) {
+        appState.personal.accounts = parsed.accounts.map(a => ({
+          id: a.id || ("acc_" + Math.random().toString(36).slice(2, 8)),
+          name: a.name || "Account",
+          group: String(a.group || "personal").toLowerCase() === "business" ? "business" : "personal",
+          archived: Boolean(a.archived)
+        }));
+        summary.push(`${appState.personal.accounts.length} BT accounts`);
+      }
+      if (parsed.snapshots && !parsed.personal) {
+        if (Array.isArray(parsed.snapshots)) {
+          appState.personal.snapshots = parsed.snapshots;
+        } else if (typeof parsed.snapshots === "object") {
+          appState.personal.snapshots = Object.keys(parsed.snapshots).map(dt => ({
+            date: dt,
+            balances: parsed.snapshots[dt].balances || parsed.snapshots[dt] || {}
+          }));
+        }
+        summary.push(`${appState.personal.snapshots.length} BT snapshots`);
+      }
+      const oldFc = parsed.forecastItems || parsed.recurringItems || [];
+      if (Array.isArray(oldFc) && oldFc.length && !parsed.personal) {
+        appState.personal.forecastItems = oldFc.map(it => ({
+          title: it.title || it.label || it.name || "Item",
+          amount: Number(it.amount) || 0,
+          date: it.date || it.startDate || todayLocal(),
+          freq: it.freq || it.frequency || "once",
+          group: String(it.group || "personal").toLowerCase() === "business" ? "business" : "personal",
+          active: it.active !== false
+        }));
+        summary.push(`${appState.personal.forecastItems.length} BT forecast items`);
+      }
+      if (Array.isArray(parsed.oneOffs) && parsed.oneOffs.length) {
+        parsed.oneOffs.forEach(it => appState.personal.forecastItems.push({
+          title: it.title || it.label || "One-Off", amount: Number(it.amount) || 0,
+          date: it.date || todayLocal(), freq: "once",
+          group: String(it.group || "personal").toLowerCase() === "business" ? "business" : "personal", active: true
+        }));
+        summary.push(`${parsed.oneOffs.length} one-offs`);
+      }
+
+      // 3. Old Field Hub JSON export (tasAccounts, tasLedger, savedQuotes, materialLists)
+      if (Array.isArray(parsed.tasAccounts)) {
+        appState.admin.tasAccounts = parsed.tasAccounts.map(a => ({
+          id: a.id || ("tas_" + Math.random().toString(36).slice(2, 8)),
+          name: a.name || "Person",
+          defaultRate: Number(a.defaultRate || a.rate || 0)
+        }));
+        summary.push(`${appState.admin.tasAccounts.length} TAS accounts`);
+      }
+      if (Array.isArray(parsed.tasLedger)) {
+        appState.admin.tasLedger = parsed.tasLedger.map(e => ({
+          id: e.id || ("tl_" + Math.random().toString(36).slice(2, 8)),
+          date: e.date || todayLocal(),
+          accountId: e.accountId || "",
+          mode: e.mode || "hours",
+          hours: Number(e.hours) || 0,
+          rate: Number(e.rate) || 0,
+          amount: Number(e.amount) || 0,
+          description: e.description || "",
+          paid: Boolean(e.paid)
+        }));
+        summary.push(`${appState.admin.tasLedger.length} TAS entries`);
+      }
+      if (Array.isArray(parsed.savedQuotes)) {
+        appState.trussted.savedQuotes = parsed.savedQuotes;
+        summary.push(`${parsed.savedQuotes.length} saved quotes`);
+      }
+      if (Array.isArray(parsed.materialLists)) {
+        appState.trussted.materialLists = parsed.materialLists;
+        summary.push(`${parsed.materialLists.length} material lists`);
+      }
+
+      saveLocalState();
+      renderAll();
+      renderTakeoff();
+      renderMaterialLists();
+      renderSavedQuotes();
+      renderTas();
+      renderForecastUpgraded();
+      return summary.length ? `Imported: ${summary.join(", ")}.` : "JSON loaded (no recognized sections found).";
+    }
+
+    // Bind upgrade listeners cleanly on DOM ready / immediately
+    function bindUpgradeListeners() {
+      ensureUpgradedState();
+      if (el("tasEntryDate")) el("tasEntryDate").value = todayLocal();
+
+      // Takeoff fields
+      ["tkProject", "tkClient", "tkAddress", "tkNotes"].forEach(id => {
+        const keyMap = { tkProject: "project", tkClient: "client", tkAddress: "address", tkNotes: "notes" };
+        if (el(id)) el(id).addEventListener("input", () => {
+          appState.trussted.activeBid[keyMap[id]] = el(id).value;
+          saveLocalState();
+        });
+      });
+      if (el("tkMarkupSlider")) el("tkMarkupSlider").addEventListener("input", () => {
+        appState.trussted.activeBid.markupPct = Number(el("tkMarkupSlider").value) || 0;
+        saveLocalState();
+        const t = calcTakeoffTotals();
+        if (el("tkMarkupVal")) el("tkMarkupVal").textContent = t.pct.toFixed(1) + "%";
+        if (el("tkMarkupAmt")) el("tkMarkupAmt").textContent = fmtMoney(t.markupAmt);
+        if (el("tkGrandTotal")) el("tkGrandTotal").textContent = fmtMoney(t.grandTotal);
+      });
+      if (el("btnClearTakeoff")) el("btnClearTakeoff").addEventListener("click", () => {
+        appState.trussted.activeBid.quantities = {};
+        saveLocalState(); renderTakeoff();
+      });
+      if (el("btnResetCatalog")) el("btnResetCatalog").addEventListener("click", () => {
+        if (!confirm("Reset Takeoff catalog to the exact 19 standard items?")) return;
+        appState.trussted.takeoffCatalog = DEFAULT_TAKEOFF_ITEMS.map(x => ({ ...x }));
+        appState.trussted.takeoffCategories = [...new Set(DEFAULT_TAKEOFF_ITEMS.map(x => x.category))];
+        saveLocalState(); renderTakeoff();
+      });
+      if (el("btnToggleCatalogMgr")) el("btnToggleCatalogMgr").addEventListener("click", () => {
+        el("tkCatalogMgr").classList.toggle("hidden");
+      });
+      if (el("btnAddTkCategory")) el("btnAddTkCategory").addEventListener("click", () => {
+        const name = (el("tkNewCat").value || "").trim();
+        if (!name) return;
+        if (!appState.trussted.takeoffCategories.includes(name)) appState.trussted.takeoffCategories.push(name);
+        el("tkNewCat").value = "";
+        saveLocalState(); renderTakeoff();
+      });
+      if (el("btnAddTkItem")) el("btnAddTkItem").addEventListener("click", () => {
+        const name = (el("tkItemName").value || "").trim();
+        if (!name) return;
+        appState.trussted.takeoffCatalog.push({
+          id: "item-" + Date.now(),
+          category: el("tkItemCat").value || appState.trussted.takeoffCategories[0] || "Custom",
+          name, unit: (el("tkItemUnit").value || "ea").trim(),
+          price: Math.round((Number(el("tkItemPrice").value) || 0) * 100) / 100,
+          description: (el("tkItemDesc").value || "").trim()
+        });
+        el("tkItemName").value = ""; el("tkItemUnit").value = ""; el("tkItemPrice").value = ""; el("tkItemDesc").value = "";
+        saveLocalState(); renderTakeoff();
+      });
+      if (el("btnSaveQuote")) el("btnSaveQuote").addEventListener("click", () => {
+        const t = calcTakeoffTotals();
+        const bid = appState.trussted.activeBid;
+        appState.trussted.savedQuotes.unshift({
+          id: "q-" + Date.now(),
+          savedAt: new Date().toISOString(),
+          project: bid.project || "Untitled Quote",
+          client: bid.client || "", address: bid.address || "", notes: bid.notes || "",
+          quantities: { ...(bid.quantities || {}) },
+          subtotal: t.subtotal, markupPct: t.pct, markupAmount: t.markupAmt, grandTotal: t.grandTotal
+        });
+        saveLocalState(); renderSavedQuotes();
+        showBanner("Quote saved to Quotes tab.");
+      });
+
+      // Material Lists
+      if (el("btnAddMatList")) el("btnAddMatList").addEventListener("click", () => {
+        const name = (el("matListName").value || "").trim();
+        if (!name) return;
+        appState.trussted.materialLists.unshift({
+          id: "ml-" + Date.now(), name,
+          project: (el("matListProject").value || "").trim(),
+          supplier: (el("matListSupplier").value || "").trim(),
+          items: []
+        });
+        el("matListName").value = ""; el("matListProject").value = ""; el("matListSupplier").value = "";
+        saveLocalState(); renderMaterialLists();
+      });
+
+      // TAS
+      if (el("btnTasFmtHm")) el("btnTasFmtHm").addEventListener("click", () => {
+        tasHrFmt = "hm"; el("btnTasFmtHm").classList.add("active"); el("btnTasFmtDec").classList.remove("active"); renderTas();
+      });
+      if (el("btnTasFmtDec")) el("btnTasFmtDec").addEventListener("click", () => {
+        tasHrFmt = "dec"; el("btnTasFmtDec").classList.add("active"); el("btnTasFmtHm").classList.remove("active"); renderTas();
+      });
+      if (el("tasEntryMode")) el("tasEntryMode").addEventListener("change", () => {
+        const m = el("tasEntryMode").value;
+        el("tasHrsWrap").classList.toggle("hidden", m !== "hours");
+        el("tasRateWrap").classList.toggle("hidden", m !== "hours");
+        el("tasAmtWrap").classList.toggle("hidden", m === "hours");
+      });
+      if (el("btnAddTasAccount")) el("btnAddTasAccount").addEventListener("click", () => {
+        const name = (el("tasNewName").value || "").trim();
+        if (!name) return;
+        appState.admin.tasAccounts.push({
+          id: "tas_" + Date.now(), name, defaultRate: Math.round((Number(el("tasNewRate").value) || 0) * 100) / 100
+        });
+        el("tasNewName").value = ""; el("tasNewRate").value = "";
+        saveLocalState(); renderTas();
+      });
+      if (el("btnAddTasEntry")) el("btnAddTasEntry").addEventListener("click", () => {
+        const accountId = el("tasEntryPerson").value;
+        if (!accountId) { showBanner("Add a TAS person account first.", "err"); return; }
+        const mode = el("tasEntryMode").value;
+        const acc = appState.admin.tasAccounts.find(a => a.id === accountId);
+        const hours = mode === "hours" ? parseTasHours(el("tasEntryHours").value) : 0;
+        const typedRate = el("tasEntryRate").value;
+        const rate = mode === "hours" ? (typedRate !== "" ? Number(typedRate) : Number((acc && acc.defaultRate) || 0)) : 0;
+        const amount = mode !== "hours" ? Math.round((Number(el("tasEntryAmt").value) || 0) * 100) / 100 : Math.round(hours * rate * 100) / 100;
+        appState.admin.tasLedger.unshift({
+          id: "tl_" + Date.now(),
+          date: el("tasEntryDate").value || todayLocal(),
+          accountId, mode, hours, rate, amount,
+          description: (el("tasEntryDesc").value || "").trim(),
+          paid: Boolean(el("tasEntryPaid").checked)
+        });
+        el("tasEntryHours").value = ""; el("tasEntryRate").value = ""; el("tasEntryAmt").value = ""; el("tasEntryDesc").value = ""; el("tasEntryPaid").checked = false;
+        saveLocalState(); renderTas();
+        showBanner("TAS entry saved.");
+      });
+      if (el("tasFilterPerson")) el("tasFilterPerson").addEventListener("change", renderTas);
+      if (el("tasFilterStatus")) el("tasFilterStatus").addEventListener("change", renderTas);
+
+      // Forecast mode & anchor & presets
+      document.querySelectorAll("#fcModeToggle [data-fc-mode]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          fcViewMode = btn.getAttribute("data-fc-mode");
+          document.querySelectorAll("#fcModeToggle [data-fc-mode]").forEach(b => b.classList.toggle("active", b === btn));
+          renderForecastUpgraded();
+        });
+      });
+      if (el("fcAnchorSelect")) el("fcAnchorSelect").addEventListener("change", () => {
+        fcAnchorDate = el("fcAnchorSelect").value;
+        renderForecastUpgraded();
+      });
+      document.querySelectorAll("[data-preset]").forEach(chip => {
+        chip.addEventListener("click", () => {
+          const p = chip.getAttribute("data-preset");
+          const map = {
+            electric: { title: "Electric Bill", amount: "-150", freq: "monthly", group: "personal" },
+            payroll: { title: "Payroll", amount: "-1500", freq: "biweekly", group: "business" },
+            card: { title: "Credit Card Payment", amount: "-500", freq: "monthly", group: "personal" },
+            deposit: { title: "Client Deposit", amount: "2000", freq: "once", group: "business" }
+          };
+          const v = map[p]; if (!v) return;
+          if (el("fcTitle")) el("fcTitle").value = v.title;
+          if (el("fcAmount")) el("fcAmount").value = v.amount;
+          if (el("fcFreq")) el("fcFreq").value = v.freq;
+          if (el("fcGroup")) el("fcGroup").value = v.group;
+          if (el("fcDate") && !el("fcDate").value) el("fcDate").value = todayLocal();
+        });
+      });
+
+      renderTakeoff();
+      renderMaterialLists();
+      renderSavedQuotes();
+      renderTas();
+      renderForecastUpgraded();
+    }
+
+    // Override importJsonInput listener with smart dual merger
+    const oldImp = el("importJsonInput");
+    if (oldImp) {
+      const freshImp = oldImp.cloneNode(true);
+      oldImp.parentNode.replaceChild(freshImp, oldImp);
+      freshImp.addEventListener("change", (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const msg = smartImportJson(JSON.parse(r.result));
+            showBanner(msg);
+          } catch (_) {
+            showBanner("Invalid JSON file.", "err");
+          }
+          freshImp.value = "";
+        };
+        r.readAsText(f);
+      });
+    }
+
+    // Ensure fcGroup is captured when adding forecast item
+    const origAddFc = el("btnAddFcItem");
+    if (origAddFc) {
+      const freshFc = origAddFc.cloneNode(true);
+      origAddFc.parentNode.replaceChild(freshFc, origAddFc);
+      freshFc.addEventListener("click", () => {
+        const title = (el("fcTitle").value || "").trim();
+        const amount = Number(el("fcAmount").value);
+        const date = el("fcDate").value || todayLocal();
+        const freq = el("fcFreq").value || "once";
+        const group = (el("fcGroup") && el("fcGroup").value) || "personal";
+        if (!title || isNaN(amount) || amount === 0) { showBanner("Enter a label and non-zero amount.", "err"); return; }
+        appState.personal.forecastItems.push({ title, amount, date, freq, group, active: true });
+        el("fcTitle").value = ""; el("fcAmount").value = "";
+        saveLocalState(); renderForecastUpgraded();
+      });
+    }
+
+    bindUpgradeListeners();
+
   </script>
 </body>
 </html>
