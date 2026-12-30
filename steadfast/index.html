@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Steadfast — Shared Accountability</title>
+  <style>
+    :root {
+      --page-bg: #eef2ee;
+      --surface: #ffffff;
+      --surface-soft: #f6f8f6;
+      --border: #d7e0d8;
+      --border-strong: #b9c9bc;
+      --text: #1c2822;
+      --text-soft: #44574d;
+      --text-muted: #687a70;
+      --forest: #2f6f4f;
+      --forest-hover: #255a40;
+      --forest-soft: #e6f1ea;
+      --amber: #b87a2e;
+      --amber-soft: #faf1e2;
+      --slate: #4f6b7a;
+      --danger: #b54b45;
+      --danger-soft: #fceceb;
+      --shadow-sm: 0 2px 10px rgba(24, 42, 32, 0.06);
+      --shadow-md: 0 10px 28px rgba(24, 42, 32, 0.11);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(169, 204, 179, 0.35), transparent 46%),
+        radial-gradient(circle at 88% 4%, rgba(235, 209, 165, 0.28), transparent 42%),
+        var(--page-bg);
+      overflow-x: hidden;
+    }
+    .app-shell {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 12px 12px 100px;
+    }
+    /* Compact Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 4px 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #2f6f4f, #4d8a68);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(47, 111, 79, 0.28);
+    }
+    .brand-title { font-size: 1.08rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.1; }
+    .brand-sub { font-size: 0.72rem; color: var(--text-muted); }
+    .topbar-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .profile-switch {
+      display: inline-flex;
+      background: #e1e9e2;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .profile-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .profile-btn.active {
+      background: var(--forest);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(47, 111, 79, 0.3);
+    }
+    .sync-pill {
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #d49b4f; }
+    .status-dot.synced { background: #369362; }
+    .status-dot.error { background: var(--danger); }
+    /* VIVID COMPACT NATURE HERO BANNER + DAILY KJV SCRIPTURE */
+    .nature-hero {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 152px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-md);
+      background: #234039;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      cursor: pointer;
+      transition: min-height 0.35s ease;
+    }
+    .nature-hero.expanded { min-height: 290px; }
+    @media (min-width: 640px) {
+      .nature-hero { min-height: 178px; }
+      .nature-hero.expanded { min-height: 340px; }
+    }
+    .hero-svg-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-svg-fallback svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    .hero-photo.loaded { opacity: 1; }
+    /* Light readable gradient scrim ONLY at bottom edge — lets the vivid photo shine! */
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(
+        180deg,
+        rgba(10, 18, 15, 0.20) 0%,
+        rgba(10, 18, 15, 0.08) 38%,
+        rgba(10, 18, 15, 0.62) 82%,
+        rgba(10, 18, 15, 0.78) 100%
+      );
+      pointer-events: none;
+    }
+    .hero-top-controls {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      right: 12px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hero-badge {
+      background: rgba(12, 20, 17, 0.46);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .hero-btn-group { display: flex; gap: 6px; }
+    .hero-chip {
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(12, 20, 17, 0.46);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .hero-chip:hover { background: rgba(12, 20, 17, 0.68); }
+    .hero-scripture {
+      position: relative;
+      z-index: 3;
+      padding: 42px 16px 14px;
+      color: #fff;
+    }
+    .hero-verse {
+      font-family: var(--serif);
+      font-size: 0.98rem;
+      line-height: 1.48;
+      margin: 0 0 6px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+      text-wrap: pretty;
+    }
+    .hero-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #f6e1b2;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+      flex-wrap: wrap;
+    }
+    .hero-scene-name {
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: 600;
+      font-size: 0.71rem;
+    }
+    /* Main Airy Card Panels */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .section-title { font-size: 1.06rem; font-weight: 800; margin: 0; color: var(--text); }
+    .section-sub { font-size: 0.79rem; color: var(--text-muted); margin-top: 2px; }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    /* Inputs & Buttons */
+    input[type="text"],
+    input[type="date"],
+    input[type="password"],
+    input[type="url"],
+    textarea,
+    select {
+      width: 100%;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 0.9rem;
+      padding: 9px 11px;
+      outline: none;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    input[type="date"] { width: auto; font-weight: 600; }
+    input:focus, textarea:focus, select:focus { border-color: var(--forest); background: #fff; }
+    textarea { resize: vertical; min-height: 64px; line-height: 1.45; }
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-soft); }
+    .btn-primary { background: var(--forest); border-color: var(--forest); color: #fff; }
+    .btn-primary:hover { background: var(--forest-hover); }
+    .btn-amber { background: var(--amber); border-color: var(--amber); color: #fff; }
+    .btn-danger { background: var(--danger-soft); border-color: #ebc2bf; color: var(--danger); }
+    .btn-sm { padding: 6px 10px; font-size: 0.76rem; border-radius: 8px; }
+    /* Bottom Navigation */
+    .tab-bar {
+      position: fixed;
+      left: 50%;
+      bottom: max(10px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 25;
+      width: min(calc(100% - 16px), 600px);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      padding: 5px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 10px 28px rgba(24, 42, 32, 0.16);
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 7px 4px;
+      border-radius: 999px;
+      font-size: 0.67rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+    .tab-btn svg { width: 17px; height: 17px; }
+    .tab-btn.active { background: var(--forest-soft); color: var(--forest); }
+    /* Topic & Check-In Cards */
+    .topic-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .topic-card.saved-state { border-color: #9ec5ae; background: #f8fbf9; }
+    .topic-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .topic-name { font-size: 0.98rem; font-weight: 800; margin: 0; color: var(--text); }
+    .topic-desc { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+    .score-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      background: #e5ece6;
+      color: var(--text-soft);
+      flex-shrink: 0;
+    }
+    .scale-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    @media (max-width: 460px) {
+      .scale-grid { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    }
+    .scale-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 10px;
+      height: 40px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.14s ease, color 0.14s ease;
+    }
+    .scale-btn:active { transform: scale(0.95); }
+    .scale-btn.active { color: #fff; border-color: transparent; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22); }
+    .scale-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 9px;
+      flex-wrap: wrap;
+    }
+    .saved-hint { font-size: 0.73rem; color: var(--forest); font-weight: 600; }
+    /* Tags & Sharing Pills */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      background: #e7eeea;
+      color: var(--text-soft);
+      margin-right: 4px;
+      margin-top: 4px;
+    }
+    .tag.green { background: var(--forest-soft); color: var(--forest); }
+    .tag.amber { background: var(--amber-soft); color: #8c5919; }
+    .tag.slate { background: #e6edf0; color: var(--slate); }
+    .share-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+    .share-check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .share-check-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--forest);
+      cursor: pointer;
+    }
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 26px 14px;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+    }
+    .empty-title { font-size: 0.98rem; font-weight: 800; margin: 0 0 5px; }
+    .empty-text { font-size: 0.82rem; color: var(--text-muted); margin: 0 auto 14px; max-width: 380px; line-height: 1.48; }
+    /* Encouragement items */
+    .enc-item {
+      background: var(--amber-soft);
+      border: 1px solid #ecd6b0;
+      border-left: 3px solid var(--amber);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .enc-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: #82551b;
+      font-weight: 700;
+      margin-bottom: 3px;
+      flex-wrap: wrap;
+    }
+    .enc-msg { font-size: 0.88rem; color: var(--text); line-height: 1.45; margin: 0; }
+    /* Charts */
+    .seg-toggle {
+      display: inline-flex;
+      background: #e3ebe4;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .seg-btn.active { background: var(--forest); color: #fff; }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .filter-pill.active { background: #fff; color: var(--text); border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+    .color-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .chart-wrap {
+      width: 100%;
+      height: 280px;
+      background: #fafcfa;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px;
+    }
+    .chart-wrap svg { width: 100%; height: 100%; display: block; }
+    .chart-tooltip {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .stat-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px; text-align: center; }
+    .stat-val { font-size: 1.18rem; font-weight: 800; color: var(--forest); }
+    .stat-lbl { font-size: 0.68rem; color: var(--text-muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
+    /* Manage List */
+    .manage-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 9px;
+      flex-wrap: wrap;
+    }
+    .manage-item.archived { opacity: 0.65; border-style: dashed; }
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(16, 26, 20, 0.56);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: min(100%, 490px);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+    }
+    .modal-title { font-size: 1.06rem; font-weight: 800; margin: 0 0 4px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.77rem; font-weight: 700; color: var(--text-soft); margin-bottom: 5px; }
+    .help-text { font-size: 0.74rem; color: var(--text-muted); line-height: 1.45; margin-top: 4px; }
+    .divider { height: 1px; background: var(--border); margin: 14px 0; }
+    /* Toast */
+    #toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-14px);
+      z-index: 90;
+      background: #1f3b2c;
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    #toast.err { background: #8f342e; }
+    .hidden { display: none !important; }
+    .footer-note { text-align: center; font-size: 0.71rem; color: var(--text-muted); margin-top: 16px; line-height: 1.5; }
+    .link-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.75rem;
+      word-break: break-all;
+      color: var(--text-soft);
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <main class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3L4 17h16L12 3z" />
+            <path d="M12 11v6" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Steadfast</div>
+          <div class="brand-sub">Josh &amp; Bethany &middot; Accountability</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="profile-switch" role="group" aria-label="Switch profile">
+          <button type="button" class="profile-btn" id="btn-prof-josh" data-profile="josh">Josh</button>
+          <button type="button" class="profile-btn" id="btn-prof-bethany" data-profile="bethany">Bethany</button>
+        </div>
+        <button type="button" class="sync-pill" id="btn-open-sync" title="Sync, PIN &amp; Backup">
+          <span class="status-dot" id="sync-dot"></span>
+          <span id="sync-label">Offline</span>
+        </button>
+      </div>
+    </header>
+    <!-- Vivid Compact Nature Photo Hero Banner + Daily KJV Scripture -->
+    <section class="nature-hero" id="nature-hero" aria-label="Daily Nature Scene and KJV Scripture" title="Tap to expand or collapse photo">
+      <div class="hero-svg-fallback" id="hero-svg-fallback" aria-hidden="true"></div>
+      <img class="hero-photo" id="hero-photo" alt="" decoding="async" referrerpolicy="no-referrer" />
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-top-controls">
+        <span class="hero-badge">Daily Scripture &middot; KJV</span>
+        <div class="hero-btn-group">
+          <button type="button" class="hero-chip" id="btn-next-verse">Next Verse</button>
+          <button type="button" class="hero-chip" id="btn-next-wall">Next Scene</button>
+        </div>
+      </div>
+      <div class="hero-scripture">
+        <p class="hero-verse" id="scripture-text"></p>
+        <div class="hero-meta-row">
+          <span id="scripture-ref"></span>
+          <span class="hero-scene-name" id="wallpaper-label"></span>
+        </div>
+      </div>
+    </section>
+    <!-- Active Views -->
+    <section id="view-checkin" class="panel"></section>
+    <section id="view-spouse" class="panel hidden"></section>
+    <section id="view-charts" class="panel hidden"></section>
+    <section id="view-topics" class="panel hidden"></section>
+    <section id="view-partners" class="panel hidden"></section>
+    <div class="footer-note">
+      Standalone personal app for Josh &amp; Bethany &middot; Zero business / TRUSSTED data &middot; Updates appear quietly in-app (no email alerts).
+    </div>
+  </main>
+  <!-- Bottom Tab Navigation -->
+  <nav class="tab-bar" aria-label="Primary navigation">
+    <button type="button" class="tab-btn active" data-tab="checkin">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Check-In</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="spouse">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span id="nav-spouse-label">Spouse</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="charts">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <span>Charts</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="topics">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      <span>Topics</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="partners">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Partners</span>
+    </button>
+  </nav>
+  <!-- Modal: Add / Edit Topic (with Per-Topic Sharing Checkboxes) -->
+  <div class="modal-backdrop" id="modal-topic" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 class="modal-title" id="modal-topic-title">Add Accountability Topic</h2>
+      <p class="help-text" style="margin-bottom:12px;">Choose exactly who can view this topic. Outside partners never see anything unless you check their box.</p>
+      <input type="hidden" id="topic-edit-id" />
+      <div class="field">
+        <label for="topic-name-input">Topic Name</label>
+        <input type="text" id="topic-name-input" placeholder="Enter a topic to track..." maxlength="60" />
+      </div>
+      <div class="field">
+        <label for="topic-desc-input">Description / Goal (optional)</label>
+        <textarea id="topic-desc-input" placeholder="What does faithfulness or a 10 look like here?" maxlength="200"></textarea>
+      </div>
+      <div class="field">
+        <label>Share With</label>
+        <div class="share-checklist" id="topic-share-list"></div>
+      </div>
+      <div class="row" style="justify-content:flex-end;">
+        <button type="button" class="btn" id="btn-topic-cancel">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-topic-save">Save Topic</button>
+      </div>
+    </div>
+  </div>
+  <!-- Modal: Add / Edit Accountability Partner -->
+  <div class="modal-backdrop" id="modal-partner" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 class="modal-title" id="modal-partner-title">Add Accountability Partner</h2>
+      <p class="help-text" style="margin-bottom:12px;">Partners sign in to <code>partner-view.html</code> with their Personal PIN and see ONLY the topics you explicitly share with them.</p>
+      <input type="hidden" id="partner-edit-id" />
+      <div class="field">
+        <label for="partner-name-input">Partner Name</label>
+        <input type="text" id="partner-name-input" placeholder="e.g., Pastor Mike, David..." maxlength="50" />
+      </div>
+      <div class="field">
+        <label for="partner-pin-input">Personal PIN <span id="partner-pin-hint" style="font-weight:500;color:var(--text-muted);">(4–8 digits)</span></label>
+        <input type="password" id="partner-pin-input" inputmode="numeric" maxlength="10" placeholder="Enter personal PIN" />
+      </div>
+      <div class="row" style="justify-content:flex-end;">
+        <button type="button" class="btn" id="btn-partner-cancel">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-partner-save">Save Partner</button>
+      </div>
+    </div>
+  </div>
+  <!-- Modal: Confirm Delete -->
+  <div class="modal-backdrop" id="modal-confirm" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 class="modal-title">Confirm Action</h2>
+      <p class="help-text" id="modal-confirm-msg" style="margin:8px 0 16px;font-size:0.86rem;color:var(--text-soft);"></p>
+      <div class="row" style="justify-content:flex-end;">
+        <button type="button" class="btn" id="btn-confirm-cancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="btn-confirm-ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+  <!-- Modal: Profile PIN Unlock -->
+  <div class="modal-backdrop" id="modal-pin" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 class="modal-title" id="modal-pin-title">Enter PIN</h2>
+      <p class="help-text" id="modal-pin-desc" style="margin-bottom:12px;">Enter PIN to switch profiles.</p>
+      <div class="field">
+        <label for="pin-unlock-input">PIN</label>
+        <input type="password" id="pin-unlock-input" inputmode="numeric" maxlength="10" placeholder="Enter your PIN" />
+      </div>
+      <div class="row" style="justify-content:flex-end;">
+        <button type="button" class="btn" id="btn-pin-cancel">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-pin-submit">Unlock</button>
+      </div>
+    </div>
+  </div>
+  <!-- Modal: Sync, PIN & Backup Setup -->
+  <div class="modal-backdrop" id="modal-sync" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="row" style="justify-content:space-between;align-items:flex-start;">
+        <div>
+          <h2 class="modal-title">Sync, PIN &amp; Backup</h2>
+          <p class="help-text">Connect your separate Steadfast Google Sheet backend or export a local backup.</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-sync-close">Close</button>
+      </div>
+      <div class="divider"></div>
+      <div class="field">
+        <label for="sync-url-input">Google Apps Script Web App URL (<code>/exec</code>)</label>
+        <input type="url" id="sync-url-input" placeholder="https://script.google.com/macros/s/.../exec" />
+        <p class="help-text">Paste the URL from your standalone <code>Accountability-Code.gs</code> deployment — never your TRUSSTED business URL.</p>
+      </div>
+      <div class="row" style="margin-bottom:8px;">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-sync-save-test">Save &amp; Test</button>
+        <button type="button" class="btn btn-sm" id="btn-sync-now">Sync Now</button>
+        <button type="button" class="btn btn-sm" id="btn-sync-clear">Disconnect</button>
+      </div>
+      <div id="sync-status-msg" class="help-text" style="color:var(--text-soft);"></div>
+      <div class="divider"></div>
+      <div class="field">
+        <label id="pin-manage-label">Profile PIN</label>
+        <p class="help-text" id="pin-manage-status" style="margin-bottom:8px;"></p>
+        <div class="field" id="pin-current-wrap" style="margin-bottom:8px;">
+          <input type="password" id="pin-current-input" inputmode="numeric" maxlength="10" placeholder="Current PIN" />
+        </div>
+        <div class="field" style="margin-bottom:8px;">
+          <input type="password" id="pin-new-input" inputmode="numeric" maxlength="10" placeholder="New PIN (4–6 digits recommended)" />
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-amber btn-sm" id="btn-pin-save">Save PIN</button>
+          <button type="button" class="btn btn-sm hidden" id="btn-pin-remove">Remove PIN</button>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="field">
+        <label>Local Backup (JSON)</label>
+        <div class="row">
+          <button type="button" class="btn btn-sm" id="btn-export-json">Export JSON</button>
+          <button type="button" class="btn btn-sm" id="btn-import-json">Import JSON</button>
+          <input type="file" id="import-file-input" accept="application/json,.json" class="hidden" />
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="field">
+        <label>Daily Nature Scene</label>
+        <div class="row">
+          <button type="button" class="btn btn-sm" id="btn-wall-auto">Auto (Daily)</button>
+          <button type="button" class="btn btn-sm" id="btn-wall-prev">Previous Scene</button>
+          <button type="button" class="btn btn-sm" id="btn-wall-next">Next Scene</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      'use strict';
+      var STORAGE_KEY = 'steadfast_accountability_v1';
+      var DEFAULT_SYNC_URL = 'https://script.google.com/macros/s/AKfycby_SCXDuuFwoYHR2xeat01Ri0QFktm4cflW7wesm2tJZVNB4YUhSSsAoSs2tIMdb6FXNQ/exec';
+      var CHART_COLORS = [
+        '#2f6f4f', '#c28031', '#3b738f', '#b5524b',
+        '#6e8b3d', '#7b5fa3', '#2e8b82', '#c46a3e'
+      ];
+      // 32 Authentic King James Version (KJV) verses — victory over sin, deliverance, and encouragement
+      var KJV_VERSES = [
+        { ref: '1 Corinthians 10:13', text: 'There hath no temptation taken you but such as is common to man: but God is faithful, who will not suffer you to be tempted above that ye are able; but will with the temptation also make a way to escape, that ye may be able to bear it.' },
+        { ref: '1 John 5:4', text: 'For whatsoever is born of God overcometh the world: and this is the victory that overcometh the world, even our faith.' },
+        { ref: 'Romans 6:14', text: 'For sin shall not have dominion over you: for ye are not under the law, but under grace.' },
+        { ref: 'Philippians 4:13', text: 'I can do all things through Christ which strengtheneth me.' },
+        { ref: 'Isaiah 41:10', text: 'Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness.' },
+        { ref: 'Galatians 5:16', text: 'This I say then, Walk in the Spirit, and ye shall not fulfil the lust of the flesh.' },
+        { ref: 'Psalm 34:17', text: 'The righteous cry, and the LORD heareth, and delivereth them out of all their troubles.' },
+        { ref: 'James 4:7', text: 'Submit yourselves therefore to God. Resist the devil, and he will flee from you.' },
+        { ref: '1 Corinthians 15:57', text: 'But thanks be to God, which giveth us the victory through our Lord Jesus Christ.' },
+        { ref: '1 Corinthians 15:58', text: 'Therefore, my beloved brethren, be ye stedfast, unmoveable, always abounding in the work of the Lord, forasmuch as ye know that your labour is not in vain in the Lord.' },
+        { ref: '2 Timothy 1:7', text: 'For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.' },
+        { ref: 'Psalm 51:10', text: 'Create in me a clean heart, O God; and renew a right spirit within me.' },
+        { ref: 'Psalm 119:11', text: 'Thy word have I hid in mine heart, that I might not sin against thee.' },
+        { ref: 'Psalm 119:105', text: 'Thy word is a lamp unto my feet, and a light unto my path.' },
+        { ref: 'Romans 8:37', text: 'Nay, in all these things we are more than conquerors through him that loved us.' },
+        { ref: 'Romans 12:21', text: 'Be not overcome of evil, but overcome evil with good.' },
+        { ref: 'Ephesians 6:10', text: 'Finally, my brethren, be strong in the Lord, and in the power of his might.' },
+        { ref: 'Ephesians 6:11', text: 'Put on the whole armour of God, that ye may be able to stand against the wiles of the devil.' },
+        { ref: 'Isaiah 40:31', text: 'But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.' },
+        { ref: 'Joshua 1:9', text: 'Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.' },
+        { ref: '1 John 1:9', text: 'If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness.' },
+        { ref: '1 John 4:4', text: 'Ye are of God, little children, and have overcome them: because greater is he that is in you, than he that is in the world.' },
+        { ref: 'James 1:12', text: 'Blessed is the man that endureth temptation: for when he is tried, he shall receive the crown of life, which the Lord hath promised to them that love him.' },
+        { ref: 'James 5:16', text: 'Confess your faults one to another, and pray one for another, that ye may be healed. The effectual fervent prayer of a righteous man availeth much.' },
+        { ref: '2 Corinthians 12:9', text: 'And he said unto me, My grace is sufficient for thee: for my strength is made perfect in weakness. Most gladly therefore will I rather glory in my infirmities, that the power of Christ may rest upon me.' },
+        { ref: '2 Corinthians 10:5', text: 'Casting down imaginations, and every high thing that exalteth itself against the knowledge of God, and bringing into captivity every thought to the obedience of Christ;' },
+        { ref: 'Proverbs 3:5-6', text: 'Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.' },
+        { ref: 'Proverbs 24:16', text: 'For a just man falleth seven times, and riseth up again: but the wicked shall fall into mischief.' },
+        { ref: 'Psalm 46:1', text: 'God is our refuge and strength, a very present help in trouble.' },
+        { ref: 'Psalm 27:1', text: 'The LORD is my light and my salvation; whom shall I fear? the LORD is the strength of my life; of whom shall I be afraid?' },
+        { ref: '1 Peter 5:7', text: 'Casting all your care upon him; for he careth for you.' },
+        { ref: 'Lamentations 3:22-23', text: 'It is of the LORD\'S mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.' }
+      ];
+      // 9 Vivid, Unmistakable Nature Scenes (verified Wikimedia Commons URLs + detailed SVG fallbacks)
+      var SCENES = [
+        {
+          id: 'autumn_pasture',
+          name: 'Autumn Pasture & Oak',
+          url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/D%C3%BClmen%2C_B%C3%B6rnste%2C_Weide_--_2015_--_9921.jpg/1280px-D%C3%BClmen%2C_B%C3%B6rnste%2C_Weide_--_2015_--_9921.jpg'
+        },
+        {
+          id: 'snow_winter',
+          name: 'Snow-Covered Winter Pines',
+          url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/First_snow_in_Minnesota_%2852427461858%29.jpg/1280px-First_snow_in_Minnesota_%2852427461858%29.jpg'
+        },
+        {
+          id: 'beach_shore',
+          name: 'Beach & Ocean Shoreline',
+          url: ''
+        },
+        {
+          id: 'palm_sunset',
+          name: 'Palm Trees & Coastal Sunset',
+          url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Koh_Mak_%28island%29%2C_Thailand%2C_Sunset_on_the_beach_with_palms.jpg/1280px-Koh_Mak_%28island%29%2C_Thailand%2C_Sunset_on_the_beach_with_palms.jpg'
+        },
+        {
+          id: 'mountain_lake',
+          name: 'Alpine Mountain Lake',
+          url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/%2CMoraine_Lake_%26_Mount_Fay_seen_from_Mount_Temple_Summit.jpg/1280px-%2CMoraine_Lake_%26_Mount_Fay_seen_from_Mount_Temple_Summit.jpg'
+        },
+        {
+          id: 'misty_forest',
+          name: 'Misty Morning Meadow & Trees',
+          url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/D%C3%BClmen%2C_Merfeld%2C_D%C3%BClmener_Wildpferde_in_der_Wildbahn_--_2016_--_4740.jpg/1280px-D%C3%BClmen%2C_Merfeld%2C_D%C3%BClmener_Wildpferde_in_der_Wildbahn_--_2016_--_4740.jpg'
+        },
+        {
+          id: 'golden_meadow',
+          name: 'Golden Sunset Meadow',
+          url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/D%C3%BClmen%2C_Hausd%C3%BClmen%2C_Wiese_--_2015_--_0219.jpg/1280px-D%C3%BClmen%2C_Hausd%C3%BClmen%2C_Wiese_--_2015_--_0219.jpg'
+        },
+        {
+          id: 'canyon_sunrise',
+          name: 'Grand Canyon Sunrise',
+          url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Grand_Canyon_%28Arizona%2C_USA%29%2C_South_Rim_nahe_Tusayan_--_2012_--_6058.jpg/1280px-Grand_Canyon_%28Arizona%2C_USA%29%2C_South_Rim_nahe_Tusayan_--_2012_--_6058.jpg'
+        },
+        {
+          id: 'waterfall',
+          name: 'Deep Forest Waterfall',
+          url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Deep-forest-waterfall-stream-rock-leaves_-_West_Virginia_-_ForestWander.jpg/1280px-Deep-forest-waterfall-stream-rock-leaves_-_West_Virginia_-_ForestWander.jpg'
+        }
+      ];
+      function buildSceneSvg(id) {
+        if (id === 'autumn_pasture') {
+          return '<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' +
+            '<defs><linearGradient id="apSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4e89b8"/><stop offset="65%" stop-color="#9ec5e0"/><stop offset="100%" stop-color="#f2dfb8"/></linearGradient>' +
+            '<linearGradient id="apHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#879e4f"/><stop offset="100%" stop-color="#587032"/></linearGradient></defs>' +
+            '<rect width="800" height="300" fill="url(#apSky)"/>' +
+            '<circle cx="160" cy="70" r="36" fill="#fff4d1" opacity="0.75"/>' +
+            '<path d="M0,185 Q220,135 460,175 T800,160 L800,300 L0,300 Z" fill="#9fb063"/>' +
+            '<path d="M0,210 Q280,160 560,205 T800,192 L800,300 L0,300 Z" fill="url(#apHill)"/>' +
+            '<line x1="0" y1="224" x2="800" y2="220" stroke="#6a4d32" stroke-width="2.5" opacity="0.6"/>' +
+            // Large autumn oak tree
+            '<rect x="528" y="128" width="22" height="98" rx="4" fill="#4f3524"/>' +
+            '<circle cx="539" cy="112" r="56" fill="#c76926"/>' +
+            '<circle cx="496" cy="126" r="38" fill="#d98929"/>' +
+            '<circle cx="584" cy="124" r="40" fill="#a84920"/>' +
+            '<circle cx="540" cy="86" r="38" fill="#e6a336"/>' +
+            '<circle cx="515" cy="98" r="24" fill="#cf7224"/>' +
+            // Falling / scattered autumn leaves
+            '<circle cx="440" cy="222" r="4" fill="#d97b29"/><circle cx="470" cy="236" r="3.5" fill="#b84a20"/>' +
+            '<circle cx="508" cy="230" r="4.5" fill="#e6a336"/><circle cx="590" cy="232" r="4" fill="#c76926"/>' +
+            '<circle cx="622" cy="224" r="3.5" fill="#a84920"/><circle cx="458" cy="176" r="3" fill="#e6a336"/>' +
+            '<circle cx="604" cy="186" r="3" fill="#d97b29"/>' +
+            '</svg>';
+        }
+        if (id === 'snow_winter') {
+          return '<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' +
+            '<defs><linearGradient id="swSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6084a8"/><stop offset="60%" stop-color="#b7cfe3"/><stop offset="100%" stop-color="#edf3f8"/></linearGradient></defs>' +
+            '<rect width="800" height="300" fill="url(#swSky)"/>' +
+            '<circle cx="630" cy="68" r="30" fill="#ffffff" opacity="0.82"/>' +
+            '<polygon points="0,210 170,95 330,210" fill="#c8d8e6"/>' +
+            '<polygon points="170,95 230,210 330,210" fill="#e8f1f8"/>' +
+            '<polygon points="240,215 440,78 650,215" fill="#b3c7da"/>' +
+            '<polygon points="440,78 510,215 650,215" fill="#edf4fa"/>' +
+            '<polygon points="540,215 700,115 800,190 800,215" fill="#c1d4e4"/>' +
+            '<path d="M0,205 Q220,178 480,202 T800,188 L800,300 L0,300 Z" fill="#f3f8fc"/>' +
+            // Snow-capped evergreen pines
+            '<g><polygon points="70,228 96,138 122,228" fill="#2d4f49"/><polygon points="81,168 96,138 111,168" fill="#f7fbff"/></g>' +
+            '<g><polygon points="118,236 140,160 162,236" fill="#24423d"/><polygon points="128,186 140,160 152,186" fill="#f7fbff"/></g>' +
+            '<g><polygon points="650,234 676,142 702,234" fill="#2b4c46"/><polygon points="661,172 676,142 691,172" fill="#f7fbff"/></g>' +
+            '<g><polygon points="698,242 722,164 746,242" fill="#213d38"/><polygon points="709,190 722,164 735,190" fill="#f7fbff"/></g>' +
+            '<g fill="#ffffff" opacity="0.85"><circle cx="200" cy="40" r="2.2"/><circle cx="320" cy="65" r="1.8"/><circle cx="480" cy="45" r="2.5"/><circle cx="560" cy="95" r="1.8"/><circle cx="260" cy="118" r="2"/></g>' +
+            '</svg>';
+        }
+        if (id === 'beach_shore') {
+          return '<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' +
+            '<defs><linearGradient id="bsSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2a86c9"/><stop offset="65%" stop-color="#7ecbf0"/><stop offset="100%" stop-color="#dff4fc"/></linearGradient>' +
+            '<linearGradient id="bsSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0b6e99"/><stop offset="55%" stop-color="#1cb0b8"/><stop offset="100%" stop-color="#7de2db"/></linearGradient></defs>' +
+            '<rect width="800" height="150" fill="url(#bsSky)"/>' +
+            '<circle cx="620" cy="58" r="28" fill="#fff7d6" opacity="0.92"/>' +
+            '<ellipse cx="220" cy="60" rx="58" ry="16" fill="#fff" opacity="0.72"/>' +
+            '<ellipse cx="260" cy="56" rx="40" ry="14" fill="#fff" opacity="0.78"/>' +
+            '<rect x="0" y="148" width="800" height="84" fill="url(#bsSea)"/>' +
+            '<path d="M0,204 Q160,188 320,206 T640,202 T800,208 L800,300 L0,300 Z" fill="#f5fbff" opacity="0.9"/>' +
+            '<path d="M0,214 Q180,198 360,218 T720,210 T800,216 L800,300 L0,300 Z" fill="#edd3a1"/>' +
+            '<path d="M0,242 Q260,224 520,246 T800,236 L800,300 L0,300 Z" fill="#e2c082"/>' +
+            '</svg>';
+        }
+        if (id === 'palm_sunset') {
+          return '<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' +
+            '<defs><linearGradient id="psSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#472d5e"/><stop offset="38%" stop-color="#c4565e"/><stop offset="72%" stop-color="#f29a4b"/><stop offset="100%" stop-color="#fcd479"/></linearGradient>' +
+            '<linearGradient id="psSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a8494c"/><stop offset="100%" stop-color="#2c2440"/></linearGradient></defs>' +
+            '<rect width="800" height="190" fill="url(#psSky)"/>' +
+            '<circle cx="430" cy="148" r="46" fill="#fff0b3" opacity="0.92"/>' +
+            '<rect x="0" y="184" width="800" height="116" fill="url(#psSea)"/>' +
+            '<ellipse cx="430" cy="196" rx="85" ry="6" fill="#ffd984" opacity="0.55"/>' +
+            '<ellipse cx="430" cy="212" rx="56" ry="5" fill="#ffc46b" opacity="0.4"/>' +
+            '<path d="M0,246 Q180,226 360,256 L0,300 Z" fill="#1d1826"/>' +
+            // Palm tree silhouette left
+            '<path d="M128,258 Q152,186 196,118" fill="none" stroke="#18121f" stroke-width="14" stroke-linecap="round"/>' +
+            '<g fill="#18121f"><path d="M196,118 Q152,82 106,104 Q152,98 196,118 Z"/>' +
+            '<path d="M196,118 Q186,62 240,56 Q208,82 196,118 Z"/>' +
+            '<path d="M196,118 Q246,84 288,116 Q242,102 196,118 Z"/>' +
+            '<path d="M196,118 Q232,140 256,178 Q218,144 196,118 Z"/>' +
+            '<path d="M196,118 Q144,126 116,162 Q158,136 196,118 Z"/></g>' +
+            // Second palm right
+            '<path d="M674,274 Q648,198 612,136" fill="none" stroke="#18121f" stroke-width="11" stroke-linecap="round"/>' +
+            '<g fill="#18121f"><path d="M612,136 Q568,108 532,126 Q574,122 612,136 Z"/>' +
+            '<path d="M612,136 Q618,86 664,88 Q634,106 612,136 Z"/>' +
+            '<path d="M612,136 Q664,116 698,144 Q656,128 612,136 Z"/></g>' +
+            '</svg>';
+        }
+        if (id === 'mountain_lake') {
+          return '<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' +
+            '<defs><linearGradient id="mlSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#356e9c"/><stop offset="100%" stop-color="#cfe4ee"/></linearGradient>' +
+            '<linearGradient id="mlWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1d7d82"/><stop offset="100%" stop-color="#124a54"/></linearGradient></defs>' +
+            '<rect width="800" height="190" fill="url(#mlSky)"/>' +
+            '<polygon points="0,185 160,65 320,185" fill="#516d7a"/><polygon points="160,65 190,104 140,104" fill="#eef6f8"/>' +
+            '<polygon points="220,185 430,45 640,185" fill="#3f5b69"/><polygon points="430,45 470,96 392,96" fill="#f2f8fa"/>' +
+            '<polygon points="520,185 690,82 800,170 800,185" fill="#4f6c78"/>' +
+            '<rect x="0" y="184" width="800" height="116" fill="url(#mlWater)"/>' +
+            '<polygon points="220,185 430,275 640,185" fill="#2b6b73" opacity="0.45"/>' +
+            '<path d="M0,255 Q200,235 400,260 T800,248 L800,300 L0,300 Z" fill="#173a35"/>' +
+            '</svg>';
+        }
+        if (id === 'golden_meadow') {
+          return '<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' +
+            '<defs><linearGradient id="gmSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3e6287"/><stop offset="55%" stop-color="#cf9e65"/><stop offset="100%" stop-color="#f7e09e"/></linearGradient></defs>' +
+            '<rect width="800" height="185" fill="url(#gmSky)"/>' +
+            '<circle cx="400" cy="145" r="40" fill="#fff3c4" opacity="0.9"/>' +
+            '<path d="M0,185 Q240,152 520,178 T800,165 L800,300 L0,300 Z" fill="#b3923e"/>' +
+            '<path d="M0,218 Q300,180 600,216 T800,204 L800,300 L0,300 Z" fill="#7d6d28"/>' +
+            '</svg>';
+        }
+        if (id === 'canyon_sunrise') {
+          return '<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' +
+            '<defs><linearGradient id="csSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4c3e6b"/><stop offset="55%" stop-color="#d67856"/><stop offset="100%" stop-color="#f7cb88"/></linearGradient></defs>' +
+            '<rect width="800" height="300" fill="url(#csSky)"/>' +
+            '<circle cx="520" cy="110" r="38" fill="#ffefc2" opacity="0.88"/>' +
+            '<path d="M0,165 L140,165 L175,205 L310,205 L350,150 L500,150 L535,200 L690,200 L725,165 L800,165 L800,300 L0,300 Z" fill="#a84a32"/>' +
+            '<path d="M0,215 L220,215 L270,255 L520,255 L580,210 L800,210 L800,300 L0,300 Z" fill="#6e2e20"/>' +
+            '</svg>';
+        }
+        if (id === 'waterfall') {
+          return '<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' +
+            '<defs><linearGradient id="wfSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#214f3d"/><stop offset="100%" stop-color="#4a8268"/></linearGradient></defs>' +
+            '<rect width="800" height="300" fill="url(#wfSky)"/>' +
+            '<rect x="0" y="90" width="800" height="210" fill="#2c3e36"/>' +
+            '<rect x="340" y="75" width="120" height="190" fill="#b9edf2" opacity="0.88"/>' +
+            '<rect x="366" y="75" width="22" height="190" fill="#fff" opacity="0.65"/>' +
+            '<rect x="412" y="75" width="18" height="190" fill="#fff" opacity="0.5"/>' +
+            '<ellipse cx="400" cy="252" rx="140" ry="22" fill="#e6f9fb" opacity="0.85"/>' +
+            '<path d="M0,248 Q200,235 400,255 T800,244 L800,300 L0,300 Z" fill="#1e5c59"/>' +
+            '<path d="M0,115 Q160,65 340,120 L0,180 Z" fill="#244a37"/>' +
+            '<path d="M800,115 Q640,65 460,120 L800,180 Z" fill="#1f4231"/>' +
+            '</svg>';
+        }
+        // misty_forest default
+        return '<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs><linearGradient id="mfSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3c6161"/><stop offset="65%" stop-color="#90b0a8"/><stop offset="100%" stop-color="#e3ece6"/></linearGradient></defs>' +
+          '<rect width="800" height="300" fill="url(#mfSky)"/>' +
+          '<path d="M0,185 Q240,130 520,175 T800,155 L800,300 L0,300 Z" fill="#3a5e52"/>' +
+          '<rect x="0" y="160" width="800" height="50" fill="#e8f0ec" opacity="0.32"/>' +
+          '<path d="M0,220 Q280,175 560,215 T800,198 L800,300 L0,300 Z" fill="#223e34"/>' +
+          '</svg>';
+      }
+      function dayOfYear(date) {
+        var start = new Date(date.getFullYear(), 0, 0);
+        var diff = (date - start) + ((start.getTimezoneOffset() - date.getTimezoneOffset()) * 60000);
+        return Math.floor(diff / 86400000);
+      }
+      function todayISO() {
+        var d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+      function uid(prefix) {
+        return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+      function sha256Fallback(ascii) {
+        function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
+        var mathPow = Math.pow, maxWord = mathPow(2, 32), lengthProperty = 'length';
+        var i, j, result = '', words = [], asciiBitLength = ascii[lengthProperty] * 8;
+        var hash = [], k = [], primeCounter = 0, isComposite = {};
+        for (var candidate = 2; primeCounter < 64; candidate++) {
+          if (!isComposite[candidate]) {
+            for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+            hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+            k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+          }
+        }
+        ascii += '\x80';
+        while (ascii[lengthProperty] % 64 - 56) ascii += '\x00';
+        for (i = 0; i < ascii[lengthProperty]; i++) {
+          j = ascii.charCodeAt(i);
+          words[i >> 2] |= j << ((3 - i) % 4) * 8;
+        }
+        words[words[lengthProperty]] = ((asciiBitLength / maxWord) | 0);
+        words[words[lengthProperty]] = asciiBitLength;
+        for (j = 0; j < words[lengthProperty];) {
+          var w = words.slice(j, j += 16), oldHash = hash;
+          hash = hash.slice(0, 8);
+          for (i = 0; i < 64; i++) {
+            var w15 = w[i - 15], w2 = w[i - 2];
+            var a = hash[0], e = hash[4];
+            var temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+            var temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+            hash = [(temp1 + temp2) | 0].concat(hash);
+            hash[4] = (hash[4] + temp1) | 0;
+          }
+          for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+        }
+        for (i = 0; i < 8; i++) {
+          for (j = 3; j + 1; j--) {
+            var b = (hash[i] >> (j * 8)) & 255;
+            result += ((b < 16) ? '0' : '') + b.toString(16);
+          }
+        }
+        return result;
+      }
+      function escapeHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+      function spouseOf(owner) { return owner === 'josh' ? 'bethany' : 'josh'; }
+      function displayName(owner) { return owner === 'josh' ? 'Josh' : 'Bethany'; }
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(function () {
+            fallbackCopy(text);
+          });
+        }
+        fallbackCopy(text);
+        return Promise.resolve();
+      }
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (ignore) {}
+        document.body.removeChild(ta);
+      }
+      function defaultState() {
+        return {
+          activeProfile: 'josh',
+          selectedDate: todayISO(),
+          syncUrl: DEFAULT_SYNC_URL,
+          lastSyncAt: '',
+          wallpaperOverride: null,
+          verseOverride: null,
+          profiles: {
+            josh: { id: 'josh', displayName: 'Josh', pinHash: '' },
+            bethany: { id: 'bethany', displayName: 'Bethany', pinHash: '' }
+          },
+          partners: [],
+          topics: [],
+          checkIns: [],
+          encouragements: []
+        };
+      }
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          var parsed = JSON.parse(raw);
+          var base = defaultState();
+          return {
+            activeProfile: parsed.activeProfile === 'bethany' ? 'bethany' : 'josh',
+            selectedDate: parsed.selectedDate || base.selectedDate,
+            syncUrl: (typeof parsed.syncUrl === 'string' && parsed.syncUrl.trim()) ? parsed.syncUrl : DEFAULT_SYNC_URL,
+            lastSyncAt: typeof parsed.lastSyncAt === 'string' ? parsed.lastSyncAt : '',
+            wallpaperOverride: typeof parsed.wallpaperOverride === 'number' ? parsed.wallpaperOverride : null,
+            verseOverride: typeof parsed.verseOverride === 'number' ? parsed.verseOverride : null,
+            profiles: {
+              josh: Object.assign({}, base.profiles.josh, (parsed.profiles && parsed.profiles.josh) || {}),
+              bethany: Object.assign({}, base.profiles.bethany, (parsed.profiles && parsed.profiles.bethany) || {})
+            },
+            partners: Array.isArray(parsed.partners) ? parsed.partners : [],
+            topics: Array.isArray(parsed.topics) ? parsed.topics.map(function (t) {
+              return Object.assign({}, t, { sharedWith: Array.isArray(t.sharedWith) ? t.sharedWith : [spouseOf(t.owner)] });
+            }) : [],
+            checkIns: Array.isArray(parsed.checkIns) ? parsed.checkIns : [],
+            encouragements: Array.isArray(parsed.encouragements) ? parsed.encouragements : []
+          };
+        } catch (err) {
+          return defaultState();
+        }
+      }
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (ignore) {}
+      }
+      var state = loadState();
+      var ui = {
+        tab: 'checkin',
+        chartScope: 'mine',
+        chartRange: '30',
+        selectedTopicIds: null,
+        showArchived: false,
+        pendingProfileSwitch: null,
+        unlockedProfiles: { josh: false, bethany: false },
+        confirmCallback: null,
+        syncStatus: state.syncUrl ? 'ready' : 'offline',
+        lastSceneId: ''
+      };
+      if (!state.profiles[state.activeProfile].pinHash) {
+        ui.unlockedProfiles[state.activeProfile] = true;
+      }
+      function scoreColor(val) {
+        var palette = {
+          1: '#b54b45', 2: '#c05a46', 3: '#c86f46', 4: '#ce8544', 5: '#cf9a42',
+          6: '#a5a044', 7: '#79994a', 8: '#548e50', 9: '#3b8151', 10: '#27704a'
+        };
+        return palette[val] || '#2f6f4f';
+      }
+      var toastTimer = null;
+      function showToast(msg, isError) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.className = 'show' + (isError ? ' err' : '');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.className = ''; }, 2800);
+      }
+      /* ---------------- Vivid Hero Banner & Daily KJV ---------------- */
+      function renderHero() {
+        var doy = dayOfYear(new Date());
+        var wIdx = state.wallpaperOverride !== null
+          ? ((state.wallpaperOverride % SCENES.length) + SCENES.length) % SCENES.length
+          : doy % SCENES.length;
+        var scene = SCENES[wIdx];
+        if (ui.lastSceneId !== scene.id) {
+          ui.lastSceneId = scene.id;
+          document.getElementById('hero-svg-fallback').innerHTML = buildSceneSvg(scene.id);
+          var img = document.getElementById('hero-photo');
+          img.classList.remove('loaded');
+          img.alt = scene.name;
+          if (scene.url) {
+            img.onload = function () { img.classList.add('loaded'); };
+            img.onerror = function () { img.classList.remove('loaded'); };
+            img.src = scene.url;
+          } else {
+            img.removeAttribute('src');
+          }
+        }
+        document.getElementById('wallpaper-label').textContent = scene.name + (state.wallpaperOverride === null ? ' \u00b7 Daily' : '');
+        var vIdx = state.verseOverride !== null
+          ? ((state.verseOverride % KJV_VERSES.length) + KJV_VERSES.length) % KJV_VERSES.length
+          : doy % KJV_VERSES.length;
+        var v = KJV_VERSES[vIdx];
+        document.getElementById('scripture-text').textContent = '\u201c' + v.text + '\u201d';
+        document.getElementById('scripture-ref').textContent = v.ref + ' (KJV)';
+      }
+      function renderHeader() {
+        var prof = state.activeProfile;
+        document.getElementById('btn-prof-josh').classList.toggle('active', prof === 'josh');
+        document.getElementById('btn-prof-bethany').classList.toggle('active', prof === 'bethany');
+        document.getElementById('nav-spouse-label').textContent = displayName(spouseOf(prof));
+        var dot = document.getElementById('sync-dot');
+        var lbl = document.getElementById('sync-label');
+        dot.className = 'status-dot';
+        if (!state.syncUrl) { lbl.textContent = 'Offline'; }
+        else if (ui.syncStatus === 'syncing') { lbl.textContent = 'Syncing\u2026'; }
+        else if (ui.syncStatus === 'synced') { dot.classList.add('synced'); lbl.textContent = 'Synced'; }
+        else if (ui.syncStatus === 'error') { dot.classList.add('error'); lbl.textContent = 'Sync Issue'; }
+        else { lbl.textContent = 'Ready'; }
+        document.querySelectorAll('.tab-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.tab === ui.tab);
+        });
+      }
+      function shareLabels(topic) {
+        var list = Array.isArray(topic.sharedWith) ? topic.sharedWith : [];
+        if (list.length === 0) return '<span class="tag">Private</span>';
+        return list.map(function (id) {
+          if (id === 'josh') return '<span class="tag green">Josh</span>';
+          if (id === 'bethany') return '<span class="tag green">Bethany</span>';
+          var p = state.partners.find(function (x) { return x.id === id; });
+          if (p) return '<span class="tag slate">' + escapeHtml(p.name) + '</span>';
+          return '';
+        }).join('');
+      }
+      function getCheckIn(owner, topicId, date) {
+        for (var i = 0; i < state.checkIns.length; i++) {
+          var c = state.checkIns[i];
+          if (c.owner === owner && c.topicId === topicId && c.date === date) return c;
+        }
+        return null;
+      }
+      /* ---------------- View 1: My Check-In ---------------- */
+      function renderCheckInView() {
+        var container = document.getElementById('view-checkin');
+        var owner = state.activeProfile;
+        var activeTopics = state.topics.filter(function (t) { return t.owner === owner && !t.archived; });
+        var html =
+          '<div class="section-head">' +
+            '<div>' +
+              '<h1 class="section-title">' + displayName(owner) + '\u2019s Check-In</h1>' +
+              '<div class="section-sub">Tap 1 (struggling) to 10 (walking in victory) for each topic.</div>' +
+            '</div>' +
+            '<div class="row">' +
+              '<input type="date" id="checkin-date" value="' + escapeHtml(state.selectedDate) + '" aria-label="Check-in date" />' +
+              '<button type="button" class="btn btn-primary btn-sm" id="btn-quick-add-topic">+ Topic</button>' +
+            '</div>' +
+          '</div>';
+        if (activeTopics.length === 0) {
+          html +=
+            '<div class="empty-state">' +
+              '<h3 class="empty-title">Clean slate for ' + displayName(owner) + '</h3>' +
+              '<p class="empty-text">No accountability topics added yet. Create your first topic and choose exactly who can see it.</p>' +
+              '<button type="button" class="btn btn-primary" id="btn-empty-add-topic">Add Your First Topic</button>' +
+            '</div>';
+        } else {
+          activeTopics.forEach(function (t) {
+            var entry = getCheckIn(owner, t.id, state.selectedDate);
+            var score = entry ? entry.score : 0;
+            var note = entry ? entry.note : '';
+            html += '<article class="topic-card' + (entry ? ' saved-state' : '') + '">';
+            html += '<div class="topic-head">';
+            html += '<div><h3 class="topic-name">' + escapeHtml(t.name) + '</h3>';
+            if (t.description) html += '<div class="topic-desc">' + escapeHtml(t.description) + '</div>';
+            html += '<div style="margin-top:4px;">' + shareLabels(t) + '</div></div>';
+            html += '<span class="score-badge" style="' + (score ? ('background:' + scoreColor(score) + ';color:#fff;') : '') + '">' + (score ? (score + ' / 10') : 'Not rated') + '</span>';
+            html += '</div>';
+            html += '<div class="scale-grid">';
+            for (var n = 1; n <= 10; n++) {
+              var isSel = (score === n);
+              var styleAttr = isSel ? ('background:' + scoreColor(n) + ';') : ('border-bottom:3px solid ' + scoreColor(n) + ';');
+              html += '<button type="button" class="scale-btn' + (isSel ? ' active' : '') + '" data-score-topic="' + escapeHtml(t.id) + '" data-score-val="' + n + '" style="' + styleAttr + '">' + n + '</button>';
+            }
+            html += '</div>';
+            html += '<div class="scale-legend"><span>1 &middot; Need grace &amp; prayer</span><span>10 &middot; Steadfast &amp; victorious</span></div>';
+            html += '<textarea data-note-topic="' + escapeHtml(t.id) + '" placeholder="Daily reflection, win, struggle, or prayer request (optional)...">' + escapeHtml(note) + '</textarea>';
+            html += '<div class="card-foot">' +
+              '<span class="saved-hint">' + (entry ? ('Saved for ' + state.selectedDate) : 'Tap 1\u201310 to log today') + '</span>' +
+              '<div class="row">' +
+                (entry ? ('<button type="button" class="btn btn-sm btn-danger" data-clear-ci="' + escapeHtml(entry.id) + '">Clear</button>') : '') +
+                '<button type="button" class="btn btn-sm btn-primary" data-save-note="' + escapeHtml(t.id) + '">Save Entry</button>' +
+              '</div></div>';
+            html += '</article>';
+          });
+        }
+        // Encouragements received (from spouse OR shared partners)
+        var received = state.encouragements
+          .filter(function (e) { return e.toOwner === owner; })
+          .sort(function (a, b) { return (b.createdAt || b.date).localeCompare(a.createdAt || a.date); })
+          .slice(0, 6);
+        if (received.length > 0) {
+          html += '<div class="divider"></div>';
+          html += '<h3 class="section-title" style="font-size:0.95rem;margin-bottom:8px;">Recent Encouragement</h3>';
+          received.forEach(function (enc) {
+            var topicRef = state.topics.find(function (tp) { return tp.id === enc.topicId; });
+            var sender = enc.fromName || (enc.fromOwner === 'josh' ? 'Josh' : (enc.fromOwner === 'bethany' ? 'Bethany' : 'Partner'));
+            html += '<div class="enc-item">' +
+              '<div class="enc-meta"><span>From ' + escapeHtml(sender) + (topicRef ? (' &middot; ' + escapeHtml(topicRef.name)) : '') + '</span><span>' + escapeHtml(enc.date) + '</span></div>' +
+              '<p class="enc-msg">' + escapeHtml(enc.message) + '</p></div>';
+          });
+        }
+        container.innerHTML = html;
+        document.getElementById('checkin-date').addEventListener('change', function () {
+          state.selectedDate = this.value || todayISO();
+          saveState();
+          renderAll();
+        });
+        var addQ = document.getElementById('btn-quick-add-topic');
+        if (addQ) addQ.addEventListener('click', function () { openTopicModal(null); });
+        var addE = document.getElementById('btn-empty-add-topic');
+        if (addE) addE.addEventListener('click', function () { openTopicModal(null); });
+        container.querySelectorAll('[data-score-topic]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var tid = this.dataset.scoreTopic;
+            var val = Number(this.dataset.scoreVal);
+            var noteEl = container.querySelector('[data-note-topic="' + CSS.escape(tid) + '"]');
+            saveCheckInEntry(owner, tid, state.selectedDate, val, noteEl ? noteEl.value.trim() : '');
+          });
+        });
+        container.querySelectorAll('[data-save-note]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var tid = this.dataset.saveNote;
+            var ex = getCheckIn(owner, tid, state.selectedDate);
+            if (!ex) { showToast('Tap a score (1\u201310) first.', true); return; }
+            var noteEl = container.querySelector('[data-note-topic="' + CSS.escape(tid) + '"]');
+            saveCheckInEntry(owner, tid, state.selectedDate, ex.score, noteEl ? noteEl.value.trim() : '');
+          });
+        });
+        container.querySelectorAll('[data-clear-ci]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = this.dataset.clearCi;
+            confirmDialog('Clear this check-in entry for ' + state.selectedDate + '?', function () {
+              deleteCheckInEntry(owner, id);
+            });
+          });
+        });
+      }
+      /* ---------------- View 2: Spouse's View ---------------- */
+      function renderSpouseView() {
+        var container = document.getElementById('view-spouse');
+        var me = state.activeProfile;
+        var spouse = spouseOf(me);
+        // Only show topics the spouse explicitly shared with me (default is shared with spouse)
+        var spouseTopics = state.topics.filter(function (t) {
+          return t.owner === spouse && !t.archived && (t.sharedWith || []).indexOf(me) !== -1;
+        });
+        var html =
+          '<div class="section-head">' +
+            '<div>' +
+              '<h1 class="section-title">' + displayName(spouse) + '\u2019s Shared View</h1>' +
+              '<div class="section-sub">Topics ' + displayName(spouse) + ' has shared with you.</div>' +
+            '</div>' +
+            '<input type="date" id="spouse-date" value="' + escapeHtml(state.selectedDate) + '" />' +
+          '</div>';
+        if (spouseTopics.length === 0) {
+          html +=
+            '<div class="empty-state">' +
+              '<h3 class="empty-title">No shared topics yet</h3>' +
+              '<p class="empty-text">' + displayName(spouse) + ' hasn\u2019t shared any active topics with you yet.</p>' +
+            '</div>';
+        } else {
+          spouseTopics.forEach(function (t) {
+            var entry = getCheckIn(spouse, t.id, state.selectedDate);
+            var latest = state.checkIns
+              .filter(function (c) { return c.owner === spouse && c.topicId === t.id; })
+              .sort(function (a, b) { return b.date.localeCompare(a.date); })[0];
+            html += '<article class="topic-card' + (entry ? ' saved-state' : '') + '">';
+            html += '<div class="topic-head"><div><h3 class="topic-name">' + escapeHtml(t.name) + '</h3>';
+            if (t.description) html += '<div class="topic-desc">' + escapeHtml(t.description) + '</div>';
+            html += '</div>';
+            html += entry
+              ? ('<span class="score-badge" style="background:' + scoreColor(entry.score) + ';color:#fff;">' + entry.score + ' / 10</span>')
+              : ('<span class="score-badge">No entry</span>');
+            html += '</div>';
+            if (entry && entry.note) {
+              html += '<p class="enc-msg" style="background:#fff;padding:9px 11px;border-radius:10px;border:1px solid var(--border);">' + escapeHtml(entry.note) + '</p>';
+            } else if (!entry && latest) {
+              html += '<div class="help-text">Latest: <strong>' + escapeHtml(latest.date) + '</strong> &middot; ' + latest.score + '/10' + (latest.note ? (' \u2014 ' + escapeHtml(latest.note)) : '') + '</div>';
+            }
+            html += '</article>';
+          });
+        }
+        html += '<div class="divider"></div>';
+        html += '<h3 class="section-title" style="font-size:0.96rem;margin-bottom:8px;">Leave Encouragement for ' + displayName(spouse) + '</h3>';
+        html += '<div class="field"><label for="enc-topic-select">Topic (optional)</label><select id="enc-topic-select"><option value="">General encouragement</option>';
+        spouseTopics.forEach(function (t) {
+          html += '<option value="' + escapeHtml(t.id) + '">' + escapeHtml(t.name) + '</option>';
+        });
+        html += '</select></div>';
+        html += '<div class="field"><textarea id="enc-msg-input" placeholder="Write a word of grace, scripture, or prayer..."></textarea></div>';
+        html += '<div class="row" style="justify-content:flex-end;margin-bottom:14px;"><button type="button" class="btn btn-amber btn-sm" id="btn-send-enc">Send Encouragement</button></div>';
+        var thread = state.encouragements
+          .filter(function (e) { return e.toOwner === spouse || e.toOwner === me; })
+          .sort(function (a, b) { return (b.createdAt || b.date).localeCompare(a.createdAt || a.date); })
+          .slice(0, 12);
+        if (thread.length > 0) {
+          html += '<h3 class="section-title" style="font-size:0.92rem;margin-bottom:8px;">Recent Notes</h3>';
+          thread.forEach(function (enc) {
+            var topicRef = state.topics.find(function (tp) { return tp.id === enc.topicId; });
+            var sender = enc.fromName || (enc.fromOwner === 'josh' ? 'Josh' : (enc.fromOwner === 'bethany' ? 'Bethany' : 'Partner'));
+            html += '<div class="enc-item">' +
+              '<div class="enc-meta"><span>' + escapeHtml(sender) + ' &rarr; ' + displayName(enc.toOwner) + (topicRef ? (' &middot; ' + escapeHtml(topicRef.name)) : '') + '</span>' +
+              '<span>' + escapeHtml(enc.date) + (enc.fromOwner === me ? ' <button type="button" class="btn btn-sm" style="padding:2px 7px;margin-left:6px;" data-del-enc="' + escapeHtml(enc.id) + '">Remove</button>' : '') + '</span></div>' +
+              '<p class="enc-msg">' + escapeHtml(enc.message) + '</p></div>';
+          });
+        }
+        container.innerHTML = html;
+        document.getElementById('spouse-date').addEventListener('change', function () {
+          state.selectedDate = this.value || todayISO();
+          saveState();
+          renderAll();
+        });
+        document.getElementById('btn-send-enc').addEventListener('click', function () {
+          var msg = document.getElementById('enc-msg-input').value.trim();
+          if (!msg) { showToast('Write a message first.', true); return; }
+          saveEncouragement(me, spouse, state.selectedDate, document.getElementById('enc-topic-select').value, msg);
+        });
+        container.querySelectorAll('[data-del-enc]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = this.dataset.delEnc;
+            confirmDialog('Remove this encouragement note?', function () { deleteEncouragement(me, id); });
+          });
+        });
+      }
+      /* ---------------- View 3: Progress Charts (Pure Inline SVG) ---------------- */
+      function renderChartsView() {
+        var container = document.getElementById('view-charts');
+        var me = state.activeProfile;
+        var visibleTopics = state.topics.filter(function (t) {
+          if (t.archived) return false;
+          if (ui.chartScope === 'mine') return t.owner === me;
+          return t.owner === me || (t.sharedWith || []).indexOf(me) !== -1;
+        });
+        if (ui.selectedTopicIds === null) {
+          ui.selectedTopicIds = visibleTopics.map(function (t) { return t.id; });
+        } else {
+          var validSet = {};
+          visibleTopics.forEach(function (t) { validSet[t.id] = true; });
+          ui.selectedTopicIds = ui.selectedTopicIds.filter(function (id) { return validSet[id]; });
+          if (ui.selectedTopicIds.length === 0 && visibleTopics.length > 0) {
+            ui.selectedTopicIds = visibleTopics.map(function (t) { return t.id; });
+          }
+        }
+        var html =
+          '<div class="section-head">' +
+            '<div><h1 class="section-title">Progress Over Time</h1><div class="section-sub">Track every topic on a 0\u201310 scale by date.</div></div>' +
+            '<div class="row">' +
+              '<div class="seg-toggle">' +
+                '<button type="button" class="seg-btn' + (ui.chartScope === 'mine' ? ' active' : '') + '" data-scope="mine">My Charts</button>' +
+                '<button type="button" class="seg-btn' + (ui.chartScope === 'shared' ? ' active' : '') + '" data-scope="shared">Shared Charts</button>' +
+              '</div>' +
+              '<select id="chart-range" style="width:auto;padding:5px 9px;font-size:0.78rem;">' +
+                '<option value="14"' + (ui.chartRange === '14' ? ' selected' : '') + '>14 Days</option>' +
+                '<option value="30"' + (ui.chartRange === '30' ? ' selected' : '') + '>30 Days</option>' +
+                '<option value="90"' + (ui.chartRange === '90' ? ' selected' : '') + '>90 Days</option>' +
+                '<option value="all"' + (ui.chartRange === 'all' ? ' selected' : '') + '>All Time</option>' +
+              '</select>' +
+            '</div>' +
+          '</div>';
+        if (visibleTopics.length === 0) {
+          html += '<div class="empty-state"><h3 class="empty-title">No topics to chart yet</h3><p class="empty-text">Add topics and log check-ins to see progress lines appear here.</p><button type="button" class="btn btn-primary" id="btn-chart-add-topic">Add Topic</button></div>';
+          container.innerHTML = html;
+          wireChartControls(container);
+          var ab = document.getElementById('btn-chart-add-topic');
+          if (ab) ab.addEventListener('click', function () { openTopicModal(null); });
+          return;
+        }
+        html += '<div class="pill-list">';
+        visibleTopics.forEach(function (t, idx) {
+          var color = CHART_COLORS[idx % CHART_COLORS.length];
+          var isOn = ui.selectedTopicIds.indexOf(t.id) !== -1;
+          var lbl = ui.chartScope === 'shared' ? (displayName(t.owner) + ' \u2022 ' + t.name) : t.name;
+          html += '<button type="button" class="filter-pill' + (isOn ? ' active' : '') + '" data-toggle-topic="' + escapeHtml(t.id) + '">' +
+            '<span class="color-dot" style="background:' + color + ';opacity:' + (isOn ? '1' : '0.3') + ';"></span>' + escapeHtml(lbl) + '</button>';
+        });
+        html += '</div>';
+        var cutoff = null;
+        if (ui.chartRange !== 'all') {
+          var cd = new Date();
+          cd.setDate(cd.getDate() - Number(ui.chartRange) + 1);
+          cutoff = cd.getFullYear() + '-' + String(cd.getMonth() + 1).padStart(2, '0') + '-' + String(cd.getDate()).padStart(2, '0');
+        }
+        var selSet = {};
+        ui.selectedTopicIds.forEach(function (id) { selSet[id] = true; });
+        var points = state.checkIns.filter(function (c) { return selSet[c.topicId] && (!cutoff || c.date >= cutoff); });
+        if (points.length === 0) {
+          html += '<div class="empty-state"><h3 class="empty-title">No check-in entries in this range</h3><p class="empty-text">Log a check-in or widen the date range to plot your progress.</p></div>';
+          container.innerHTML = html;
+          wireChartControls(container);
+          return;
+        }
+        var dateMap = {};
+        points.forEach(function (p) { dateMap[p.date] = true; });
+        var dates = Object.keys(dateMap).sort();
+        var W = 640, H = 250, padL = 34, padR = 16, padT = 16, padB = 34;
+        var plotW = W - padL - padR, plotH = H - padT - padB;
+        function xFor(i) { return dates.length <= 1 ? (padL + plotW / 2) : (padL + (i / (dates.length - 1)) * plotW); }
+        function yFor(v) { return padT + plotH - (v / 10) * plotH; }
+        var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Progress chart 0 to 10">';
+        for (var yv = 0; yv <= 10; yv++) {
+          var yy = yFor(yv).toFixed(1);
+          var isMajor = (yv % 2 === 0);
+          svg += '<line x1="' + padL + '" y1="' + yy + '" x2="' + (W - padR) + '" y2="' + yy + '" stroke="' + (isMajor ? '#d3ddd5' : '#e9efea') + '" stroke-width="1"/>';
+          if (isMajor || yv === 1) {
+            svg += '<text x="' + (padL - 8) + '" y="' + (Number(yy) + 3.5).toFixed(1) + '" text-anchor="end" fill="#5d7066" font-size="10">' + yv + '</text>';
+          }
+        }
+        var step = Math.max(1, Math.ceil(dates.length / 6));
+        for (var di = 0; di < dates.length; di += step) {
+          svg += '<text x="' + xFor(di).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" fill="#5d7066" font-size="10">' + escapeHtml(dates[di].slice(5)) + '</text>';
+        }
+        var dateIndex = {};
+        dates.forEach(function (d, i) { dateIndex[d] = i; });
+        var dotMeta = [];
+        visibleTopics.forEach(function (t, tIdx) {
+          if (!selSet[t.id]) return;
+          var color = CHART_COLORS[tIdx % CHART_COLORS.length];
+          var pts = points.filter(function (p) { return p.topicId === t.id; }).sort(function (a, b) { return a.date.localeCompare(b.date); });
+          if (pts.length > 1) {
+            var dStr = pts.map(function (p, pi) { return (pi === 0 ? 'M' : 'L') + xFor(dateIndex[p.date]).toFixed(1) + ',' + yFor(p.score).toFixed(1); }).join(' ');
+            svg += '<path d="' + dStr + '" fill="none" stroke="' + color + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+          }
+          pts.forEach(function (p) {
+            var idx = dotMeta.length;
+            dotMeta.push({ topic: t.name, owner: displayName(t.owner), date: p.date, score: p.score, note: p.note || '', color: color });
+            svg += '<circle cx="' + xFor(dateIndex[p.date]).toFixed(1) + '" cy="' + yFor(p.score).toFixed(1) + '" r="5" fill="' + color + '" stroke="#fff" stroke-width="2" style="cursor:pointer;" data-dot-idx="' + idx + '"/>';
+          });
+        });
+        svg += '</svg>';
+        var sum = 0, high = 0;
+        points.forEach(function (p) { sum += p.score; if (p.score > high) high = p.score; });
+        html += '<div class="chart-wrap">' + svg + '</div>';
+        html += '<div class="chart-tooltip" id="chart-tooltip">Tap or hover any dot to inspect date, score, and note.</div>';
+        html += '<div class="stats-row">' +
+          '<div class="stat-box"><div class="stat-val">' + (sum / points.length).toFixed(1) + '</div><div class="stat-lbl">Avg Score</div></div>' +
+          '<div class="stat-box"><div class="stat-val">' + high + '</div><div class="stat-lbl">Highest</div></div>' +
+          '<div class="stat-box"><div class="stat-val">' + points.length + '</div><div class="stat-lbl">Entries</div></div></div>';
+        container.innerHTML = html;
+        wireChartControls(container);
+        var tip = document.getElementById('chart-tooltip');
+        container.querySelectorAll('[data-dot-idx]').forEach(function (c) {
+          var show = function () {
+            var d = dotMeta[Number(c.dataset.dotIdx)];
+            if (!d || !tip) return;
+            tip.innerHTML = '<span class="color-dot" style="background:' + d.color + ';"></span>' +
+              '<strong>' + escapeHtml(d.owner) + ' &middot; ' + escapeHtml(d.topic) + '</strong>' +
+              '<span>' + escapeHtml(d.date) + '</span>' +
+              '<span class="score-badge" style="background:' + scoreColor(d.score) + ';color:#fff;padding:2px 8px;">' + d.score + '/10</span>' +
+              (d.note ? ('<span>&ldquo;' + escapeHtml(d.note) + '&rdquo;</span>') : '');
+          };
+          c.addEventListener('click', show);
+          c.addEventListener('mouseenter', show);
+        });
+      }
+      function wireChartControls(container) {
+        container.querySelectorAll('[data-scope]').forEach(function (b) {
+          b.addEventListener('click', function () { ui.chartScope = this.dataset.scope; ui.selectedTopicIds = null; renderChartsView(); });
+        });
+        var rs = document.getElementById('chart-range');
+        if (rs) rs.addEventListener('change', function () { ui.chartRange = this.value; renderChartsView(); });
+        container.querySelectorAll('[data-toggle-topic]').forEach(function (p) {
+          p.addEventListener('click', function () {
+            var id = this.dataset.toggleTopic;
+            var arr = ui.selectedTopicIds ? ui.selectedTopicIds.slice() : [];
+            var i = arr.indexOf(id);
+            if (i === -1) arr.push(id);
+            else if (arr.length > 1) arr.splice(i, 1);
+            else { showToast('Keep at least one topic selected.'); return; }
+            ui.selectedTopicIds = arr;
+            renderChartsView();
+          });
+        });
+      }
+      /* ---------------- View 4: Manage Topics ---------------- */
+      function renderTopicsView() {
+        var container = document.getElementById('view-topics');
+        var owner = state.activeProfile;
+        var myTopics = state.topics.filter(function (t) { return t.owner === owner; });
+        var visible = ui.showArchived ? myTopics : myTopics.filter(function (t) { return !t.archived; });
+        var archCount = myTopics.filter(function (t) { return t.archived; }).length;
+        var html =
+          '<div class="section-head">' +
+            '<div><h1 class="section-title">' + displayName(owner) + '\u2019s Topics</h1><div class="section-sub">Control topic names and exact per-topic sharing permissions.</div></div>' +
+            '<div class="row">' +
+              (archCount > 0 ? ('<button type="button" class="btn btn-sm" id="btn-toggle-archived">' + (ui.showArchived ? 'Hide Archived' : ('Archived (' + archCount + ')')) + '</button>') : '') +
+              '<button type="button" class="btn btn-primary btn-sm" id="btn-manage-add">+ Add Topic</button>' +
+            '</div>' +
+          '</div>';
+        if (visible.length === 0) {
+          html += '<div class="empty-state"><h3 class="empty-title">No topics configured yet</h3><p class="empty-text">Add your own independent topics and pick exactly who can view each one.</p><button type="button" class="btn btn-primary" id="btn-manage-empty-add">Add Topic</button></div>';
+        } else {
+          visible.forEach(function (t) {
+            var count = state.checkIns.filter(function (c) { return c.topicId === t.id; }).length;
+            html += '<div class="manage-item' + (t.archived ? ' archived' : '') + '">' +
+              '<div style="min-width:190px;flex:1;">' +
+                '<div class="topic-name">' + escapeHtml(t.name) + (t.archived ? ' <span class="tag amber">Archived</span>' : '') + '</div>' +
+                (t.description ? ('<div class="topic-desc" style="margin-top:2px;">' + escapeHtml(t.description) + '</div>') : '') +
+                '<div style="margin-top:4px;"><span class="tag">' + count + (count === 1 ? ' entry' : ' entries') + '</span>' + shareLabels(t) + '</div>' +
+              '</div>' +
+              '<div class="row">' +
+                '<button type="button" class="btn btn-sm" data-edit-topic="' + escapeHtml(t.id) + '">Edit / Share</button>' +
+                '<button type="button" class="btn btn-sm" data-archive-topic="' + escapeHtml(t.id) + '">' + (t.archived ? 'Restore' : 'Archive') + '</button>' +
+                '<button type="button" class="btn btn-sm btn-danger" data-del-topic="' + escapeHtml(t.id) + '">Delete</button>' +
+              '</div></div>';
+          });
+        }
+        container.innerHTML = html;
+        var a1 = document.getElementById('btn-manage-add'); if (a1) a1.addEventListener('click', function () { openTopicModal(null); });
+        var a2 = document.getElementById('btn-manage-empty-add'); if (a2) a2.addEventListener('click', function () { openTopicModal(null); });
+        var ta = document.getElementById('btn-toggle-archived'); if (ta) ta.addEventListener('click', function () { ui.showArchived = !ui.showArchived; renderTopicsView(); });
+        container.querySelectorAll('[data-edit-topic]').forEach(function (b) { b.addEventListener('click', function () { openTopicModal(this.dataset.editTopic); }); });
+        container.querySelectorAll('[data-archive-topic]').forEach(function (b) { b.addEventListener('click', function () { toggleArchiveTopic(this.dataset.archiveTopic); }); });
+        container.querySelectorAll('[data-del-topic]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var id = this.dataset.delTopic;
+            var t = state.topics.find(function (x) { return x.id === id; });
+            confirmDialog('Delete "' + (t ? t.name : 'this topic') + '" and all its check-in history?', function () { deleteTopic(owner, id); });
+          });
+        });
+      }
+      /* ---------------- View 5: Accountability Partners Manager ---------------- */
+      function renderPartnersView() {
+        var container = document.getElementById('view-partners');
+        var partnerLink = 'partner-view.html' + (state.syncUrl ? ('?api=' + encodeURIComponent(state.syncUrl)) : '');
+        var html =
+          '<div class="section-head">' +
+            '<div>' +
+              '<h1 class="section-title">Accountability Partners</h1>' +
+              '<div class="section-sub">Partners get their own PIN and see <strong>only</strong> topics explicitly shared with them.</div>' +
+            '</div>' +
+            '<button type="button" class="btn btn-primary btn-sm" id="btn-add-partner">+ Add Partner</button>' +
+          '</div>';
+        if (state.partners.length === 0) {
+          html +=
+            '<div class="empty-state" style="margin-bottom:14px;">' +
+              '<h3 class="empty-title">No outside partners added yet</h3>' +
+              '<p class="empty-text">Add a trusted friend, pastor, or mentor with a Personal PIN. Then check their name on any specific topic you want them to see.</p>' +
+              '<button type="button" class="btn btn-primary" id="btn-empty-add-partner">Add First Partner</button>' +
+            '</div>';
+        } else {
+          state.partners.forEach(function (p) {
+            var sharedCount = state.topics.filter(function (t) { return !t.archived && (t.sharedWith || []).indexOf(p.id) !== -1; }).length;
+            html += '<div class="manage-item' + (p.active === false ? ' archived' : '') + '">' +
+              '<div style="min-width:180px;flex:1;">' +
+                '<div class="topic-name">' + escapeHtml(p.name) +
+                  (p.active === false ? ' <span class="tag amber">Inactive</span>' : ' <span class="tag green">Active</span>') +
+                '</div>' +
+                '<div class="topic-desc" style="margin-top:3px;">PIN protected &middot; ' + sharedCount + ' shared ' + (sharedCount === 1 ? 'topic' : 'topics') + '</div>' +
+              '</div>' +
+              '<div class="row">' +
+                '<button type="button" class="btn btn-sm" data-edit-partner="' + escapeHtml(p.id) + '">Edit / PIN</button>' +
+                '<button type="button" class="btn btn-sm" data-toggle-partner="' + escapeHtml(p.id) + '">' + (p.active === false ? 'Activate' : 'Pause') + '</button>' +
+                '<button type="button" class="btn btn-sm btn-danger" data-del-partner="' + escapeHtml(p.id) + '">Remove</button>' +
+              '</div></div>';
+          });
+        }
+        html += '<div class="divider"></div>';
+        html += '<div class="field"><label>Shareable Partner Viewer Link</label>' +
+          '<p class="help-text" style="margin-bottom:8px;">Host <code>partner-view.html</code> (e.g., Netlify) and share this link with your partner. Their PIN unlocks only their shared topics — Bethany\u2019s data stays 100% hidden unless she explicitly shares a topic with them.</p>' +
+          '<div class="link-box" id="partner-link-box">' + escapeHtml(partnerLink) + '</div>' +
+          '<div class="row" style="margin-top:8px;">' +
+            '<button type="button" class="btn btn-sm btn-primary" id="btn-copy-partner-link">Copy Link Query</button>' +
+          '</div></div>';
+        container.innerHTML = html;
+        var ap1 = document.getElementById('btn-add-partner'); if (ap1) ap1.addEventListener('click', function () { openPartnerModal(null); });
+        var ap2 = document.getElementById('btn-empty-add-partner'); if (ap2) ap2.addEventListener('click', function () { openPartnerModal(null); });
+        document.getElementById('btn-copy-partner-link').addEventListener('click', function () {
+          copyText(partnerLink).then(function () { showToast('Copied partner viewer link'); });
+        });
+        container.querySelectorAll('[data-edit-partner]').forEach(function (b) { b.addEventListener('click', function () { openPartnerModal(this.dataset.editPartner); }); });
+        container.querySelectorAll('[data-toggle-partner]').forEach(function (b) { b.addEventListener('click', function () { togglePartnerActive(this.dataset.togglePartner); }); });
+        container.querySelectorAll('[data-del-partner]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var id = this.dataset.delPartner;
+            var p = state.partners.find(function (x) { return x.id === id; });
+            confirmDialog('Remove partner "' + (p ? p.name : '') + '"? They will immediately lose access to all shared topics.', function () {
+              deletePartner(id);
+            });
+          });
+        });
+      }
+      /* ---------------- Remote Sync & CRUD ---------------- */
+      function postRemote(payload) {
+        if (!state.syncUrl) return Promise.resolve(null);
+        ui.syncStatus = 'syncing';
+        renderHeader();
+        return fetch(state.syncUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (data && data.ok) {
+              ui.syncStatus = 'synced';
+              state.lastSyncAt = new Date().toISOString();
+              saveState();
+            } else { ui.syncStatus = 'error'; }
+            renderHeader();
+            return data;
+          })
+          .catch(function () { ui.syncStatus = 'error'; renderHeader(); return null; });
+      }
+      function saveCheckInEntry(owner, topicId, date, score, note) {
+        var existing = getCheckIn(owner, topicId, date);
+        var now = new Date().toISOString();
+        var record;
+        if (existing) {
+          existing.score = score; existing.note = note; existing.updatedAt = now; record = existing;
+        } else {
+          record = { id: uid('ci'), owner: owner, topicId: topicId, date: date, score: score, note: note, createdAt: now, updatedAt: now };
+          state.checkIns.push(record);
+        }
+        saveState(); renderAll(); showToast('Saved ' + score + '/10 for ' + date);
+        postRemote({ action: 'save_checkin', owner: owner, pinHash: state.profiles[owner].pinHash || '', checkIn: record });
+      }
+      function deleteCheckInEntry(owner, ciId) {
+        state.checkIns = state.checkIns.filter(function (c) { return c.id !== ciId; });
+        saveState(); renderAll(); showToast('Entry cleared');
+        postRemote({ action: 'delete_checkin', owner: owner, pinHash: state.profiles[owner].pinHash || '', checkInId: ciId });
+      }
+      function saveTopicRecord(topicId, name, description, sharedWith) {
+        var owner = state.activeProfile;
+        var now = new Date().toISOString();
+        var record;
+        if (topicId) {
+          record = state.topics.find(function (t) { return t.id === topicId && t.owner === owner; });
+          if (record) { record.name = name; record.description = description; record.sharedWith = sharedWith; record.updatedAt = now; }
+        } else {
+          record = { id: uid('tp'), owner: owner, name: name, description: description, archived: false, sharedWith: sharedWith, createdAt: now, updatedAt: now };
+          state.topics.push(record);
+          ui.selectedTopicIds = null;
+        }
+        saveState(); renderAll(); showToast(topicId ? 'Topic updated' : 'Topic added');
+        if (record) postRemote({ action: 'save_topic', owner: owner, pinHash: state.profiles[owner].pinHash || '', topic: record });
+      }
+      function toggleArchiveTopic(topicId) {
+        var owner = state.activeProfile;
+        var t = state.topics.find(function (x) { return x.id === topicId && x.owner === owner; });
+        if (!t) return;
+        t.archived = !t.archived; t.updatedAt = new Date().toISOString(); ui.selectedTopicIds = null;
+        saveState(); renderAll(); showToast(t.archived ? 'Topic archived' : 'Topic restored');
+        postRemote({ action: 'save_topic', owner: owner, pinHash: state.profiles[owner].pinHash || '', topic: t });
+      }
+      function deleteTopic(owner, topicId) {
+        state.topics = state.topics.filter(function (t) { return !(t.id === topicId && t.owner === owner); });
+        state.checkIns = state.checkIns.filter(function (c) { return !(c.topicId === topicId && c.owner === owner); });
+        ui.selectedTopicIds = null;
+        saveState(); renderAll(); showToast('Topic deleted');
+        postRemote({ action: 'delete_topic', owner: owner, pinHash: state.profiles[owner].pinHash || '', topicId: topicId });
+      }
+      function savePartnerRecord(partnerId, name, rawPin) {
+        var owner = state.activeProfile;
+        var now = new Date().toISOString();
+        var record;
+        if (partnerId) {
+          record = state.partners.find(function (p) { return p.id === partnerId; });
+          if (record) {
+            record.name = name;
+            if (rawPin) record.pinHash = sha256Fallback(rawPin);
+            record.updatedAt = now;
+          }
+        } else {
+          record = { id: uid('pt'), name: name, pinHash: sha256Fallback(rawPin), active: true, createdAt: now, updatedAt: now };
+          state.partners.push(record);
+        }
+        saveState(); renderAll(); showToast(partnerId ? 'Partner updated' : 'Partner added');
+        if (record) postRemote({ action: 'save_partner', owner: owner, pinHash: state.profiles[owner].pinHash || '', partner: record });
+      }
+      function togglePartnerActive(partnerId) {
+        var owner = state.activeProfile;
+        var p = state.partners.find(function (x) { return x.id === partnerId; });
+        if (!p) return;
+        p.active = p.active === false ? true : false;
+        p.updatedAt = new Date().toISOString();
+        saveState(); renderAll(); showToast(p.active ? 'Partner activated' : 'Partner paused');
+        postRemote({ action: 'save_partner', owner: owner, pinHash: state.profiles[owner].pinHash || '', partner: p });
+      }
+      function deletePartner(partnerId) {
+        var owner = state.activeProfile;
+        state.partners = state.partners.filter(function (p) { return p.id !== partnerId; });
+        state.topics.forEach(function (t) {
+          t.sharedWith = (t.sharedWith || []).filter(function (id) { return id !== partnerId; });
+        });
+        saveState(); renderAll(); showToast('Partner removed');
+        postRemote({ action: 'delete_partner', owner: owner, pinHash: state.profiles[owner].pinHash || '', partnerId: partnerId });
+      }
+      function saveEncouragement(fromOwner, toOwner, date, topicId, message) {
+        var record = { id: uid('en'), fromOwner: fromOwner, fromName: displayName(fromOwner), toOwner: toOwner, date: date, topicId: topicId, message: message, createdAt: new Date().toISOString() };
+        state.encouragements.push(record);
+        saveState(); renderAll(); showToast('Encouragement sent');
+        postRemote({ action: 'save_encouragement', owner: fromOwner, pinHash: state.profiles[fromOwner].pinHash || '', encouragement: record });
+      }
+      function deleteEncouragement(owner, encId) {
+        state.encouragements = state.encouragements.filter(function (e) { return e.id !== encId; });
+        saveState(); renderAll(); showToast('Note removed');
+        postRemote({ action: 'delete_encouragement', owner: owner, pinHash: state.profiles[owner].pinHash || '', encId: encId });
+      }
+      function syncFullNow(showFeedback) {
+        if (!state.syncUrl) { if (showFeedback) showToast('Paste your /exec URL first.', true); return Promise.resolve(); }
+        var statusEl = document.getElementById('sync-status-msg');
+        if (statusEl) statusEl.textContent = 'Syncing with Google Sheet...';
+        return postRemote({
+          action: 'sync_push',
+          state: { partners: state.partners, topics: state.topics, checkIns: state.checkIns, encouragements: state.encouragements }
+        }).then(function (data) {
+          if (data && data.ok) {
+            if (Array.isArray(data.partners)) state.partners = data.partners;
+            if (Array.isArray(data.topics)) state.topics = data.topics;
+            if (Array.isArray(data.checkIns)) state.checkIns = data.checkIns;
+            if (Array.isArray(data.encouragements)) state.encouragements = data.encouragements;
+            if (data.profiles) {
+              ['josh', 'bethany'].forEach(function (id) {
+                if (data.profiles[id] && data.profiles[id].pinHash) state.profiles[id].pinHash = data.profiles[id].pinHash;
+              });
+            }
+            ui.selectedTopicIds = null;
+            saveState(); renderAll();
+            if (statusEl) statusEl.textContent = 'Synced at ' + new Date().toLocaleTimeString();
+            if (showFeedback) showToast('Synced with Google Sheet');
+          } else {
+            if (statusEl) statusEl.textContent = 'Sync failed. Check deployment URL and access setting.';
+            if (showFeedback) showToast('Sync failed', true);
+          }
+        });
+      }
+      /* ---------------- Modals ---------------- */
+      function openTopicModal(topicId) {
+        var owner = state.activeProfile;
+        var spouse = spouseOf(owner);
+        var modal = document.getElementById('modal-topic');
+        var existing = topicId ? state.topics.find(function (x) { return x.id === topicId && x.owner === owner; }) : null;
+        document.getElementById('modal-topic-title').textContent = existing ? 'Edit Topic & Sharing' : ('Add Topic for ' + displayName(owner));
+        document.getElementById('topic-edit-id').value = existing ? existing.id : '';
+        document.getElementById('topic-name-input').value = existing ? existing.name : '';
+        document.getElementById('topic-desc-input').value = existing ? (existing.description || '') : '';
+        var currentShared = existing ? (existing.sharedWith || []) : [spouse];
+        var listEl = document.getElementById('topic-share-list');
+        var html = '<label class="share-check-row"><span>' + displayName(spouse) + ' (Spouse)</span>' +
+          '<input type="checkbox" class="topic-share-cb" value="' + spouse + '"' + (currentShared.indexOf(spouse) !== -1 ? ' checked' : '') + ' /></label>';
+        state.partners.forEach(function (p) {
+          var checked = currentShared.indexOf(p.id) !== -1;
+          html += '<label class="share-check-row"><span>' + escapeHtml(p.name) + ' <span style="font-weight:500;color:var(--text-muted);font-size:0.75rem;">(Partner' + (p.active === false ? ' \u00b7 paused' : '') + ')</span></span>' +
+            '<input type="checkbox" class="topic-share-cb" value="' + escapeHtml(p.id) + '"' + (checked ? ' checked' : '') + ' /></label>';
+        });
+        if (state.partners.length === 0) {
+          html += '<div class="help-text" style="margin-top:2px;">Add outside partners in the <strong>Partners</strong> tab to share individual topics with them.</div>';
+        }
+        listEl.innerHTML = html;
+        modal.classList.add('open');
+        setTimeout(function () { document.getElementById('topic-name-input').focus(); }, 60);
+      }
+      function openPartnerModal(partnerId) {
+        var existing = partnerId ? state.partners.find(function (p) { return p.id === partnerId; }) : null;
+        document.getElementById('modal-partner-title').textContent = existing ? 'Edit Accountability Partner' : 'Add Accountability Partner';
+        document.getElementById('partner-edit-id').value = existing ? existing.id : '';
+        document.getElementById('partner-name-input').value = existing ? existing.name : '';
+        document.getElementById('partner-pin-input').value = '';
+        document.getElementById('partner-pin-hint').textContent = existing ? '(leave blank to keep current PIN)' : '(4\u20138 digits required)';
+        document.getElementById('modal-partner').classList.add('open');
+        setTimeout(function () { document.getElementById('partner-name-input').focus(); }, 60);
+      }
+      function confirmDialog(message, onConfirm) {
+        document.getElementById('modal-confirm-msg').textContent = message;
+        ui.confirmCallback = onConfirm;
+        document.getElementById('modal-confirm').classList.add('open');
+      }
+      function openSyncModal() {
+        document.getElementById('sync-url-input').value = state.syncUrl || '';
+        document.getElementById('sync-status-msg').textContent = state.syncUrl
+          ? ('Last synced: ' + (state.lastSyncAt ? new Date(state.lastSyncAt).toLocaleString() : 'Not yet synced'))
+          : 'Currently running offline in browser storage.';
+        var me = state.activeProfile;
+        var hasPin = Boolean(state.profiles[me].pinHash);
+        document.getElementById('pin-manage-label').textContent = displayName(me) + '\u2019s Profile PIN';
+        document.getElementById('pin-manage-status').textContent = hasPin ? ('PIN is set for ' + displayName(me) + '.') : 'No PIN set yet (optional).';
+        document.getElementById('pin-current-wrap').classList.toggle('hidden', !hasPin);
+        document.getElementById('btn-pin-remove').classList.toggle('hidden', !hasPin);
+        document.getElementById('pin-current-input').value = '';
+        document.getElementById('pin-new-input').value = '';
+        document.getElementById('modal-sync').classList.add('open');
+      }
+      function attemptSwitchProfile(target) {
+        if (target === state.activeProfile) return;
+        if (!state.profiles[target].pinHash || ui.unlockedProfiles[target]) {
+          state.activeProfile = target; ui.selectedTopicIds = null; saveState(); renderAll(); return;
+        }
+        ui.pendingProfileSwitch = target;
+        document.getElementById('modal-pin-title').textContent = 'Unlock ' + displayName(target);
+        document.getElementById('modal-pin-desc').textContent = 'Enter ' + displayName(target) + '\u2019s PIN to switch profiles.';
+        document.getElementById('pin-unlock-input').value = '';
+        document.getElementById('modal-pin').classList.add('open');
+      }
+      /* ---------------- Master Render ---------------- */
+      function renderAll() {
+        renderHeader();
+        renderHero();
+        document.getElementById('view-checkin').classList.toggle('hidden', ui.tab !== 'checkin');
+        document.getElementById('view-spouse').classList.toggle('hidden', ui.tab !== 'spouse');
+        document.getElementById('view-charts').classList.toggle('hidden', ui.tab !== 'charts');
+        document.getElementById('view-topics').classList.toggle('hidden', ui.tab !== 'topics');
+        document.getElementById('view-partners').classList.toggle('hidden', ui.tab !== 'partners');
+        if (ui.tab === 'checkin') renderCheckInView();
+        else if (ui.tab === 'spouse') renderSpouseView();
+        else if (ui.tab === 'charts') renderChartsView();
+        else if (ui.tab === 'topics') renderTopicsView();
+        else if (ui.tab === 'partners') renderPartnersView();
+      }
+      /* ---------------- Global Events ---------------- */
+      document.getElementById('nature-hero').addEventListener('click', function (ev) {
+        if (ev.target.closest('button')) return;
+        this.classList.toggle('expanded');
+      });
+      document.getElementById('btn-next-verse').addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        var cur = state.verseOverride !== null ? state.verseOverride : dayOfYear(new Date());
+        state.verseOverride = (cur + 1) % KJV_VERSES.length;
+        saveState(); renderHero();
+      });
+      document.getElementById('btn-next-wall').addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        var cur = state.wallpaperOverride !== null ? state.wallpaperOverride : dayOfYear(new Date());
+        state.wallpaperOverride = (cur + 1) % SCENES.length;
+        saveState(); renderHero();
+      });
+      document.getElementById('btn-prof-josh').addEventListener('click', function () { attemptSwitchProfile('josh'); });
+      document.getElementById('btn-prof-bethany').addEventListener('click', function () { attemptSwitchProfile('bethany'); });
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { ui.tab = this.dataset.tab; renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      });
+      document.getElementById('btn-open-sync').addEventListener('click', openSyncModal);
+      document.getElementById('btn-sync-close').addEventListener('click', function () { document.getElementById('modal-sync').classList.remove('open'); });
+      document.getElementById('btn-topic-cancel').addEventListener('click', function () { document.getElementById('modal-topic').classList.remove('open'); });
+      document.getElementById('btn-topic-save').addEventListener('click', function () {
+        var name = document.getElementById('topic-name-input').value.trim();
+        var desc = document.getElementById('topic-desc-input').value.trim();
+        var editId = document.getElementById('topic-edit-id').value;
+        if (!name) { showToast('Enter a topic name.', true); return; }
+        var sharedWith = [];
+        document.querySelectorAll('.topic-share-cb:checked').forEach(function (cb) { sharedWith.push(cb.value); });
+        document.getElementById('modal-topic').classList.remove('open');
+        saveTopicRecord(editId || null, name, desc, sharedWith);
+      });
+      document.getElementById('btn-partner-cancel').addEventListener('click', function () { document.getElementById('modal-partner').classList.remove('open'); });
+      document.getElementById('btn-partner-save').addEventListener('click', function () {
+        var editId = document.getElementById('partner-edit-id').value;
+        var name = document.getElementById('partner-name-input').value.trim();
+        var pin = document.getElementById('partner-pin-input').value.trim();
+        if (!name) { showToast('Enter a partner name.', true); return; }
+        if (!editId && pin.length < 4) { showToast('Use at least 4 digits for the partner PIN.', true); return; }
+        if (editId && pin && pin.length < 4) { showToast('New PIN must be at least 4 digits.', true); return; }
+        document.getElementById('modal-partner').classList.remove('open');
+        savePartnerRecord(editId || null, name, pin);
+      });
+      document.getElementById('btn-confirm-cancel').addEventListener('click', function () { ui.confirmCallback = null; document.getElementById('modal-confirm').classList.remove('open'); });
+      document.getElementById('btn-confirm-ok').addEventListener('click', function () {
+        var cb = ui.confirmCallback; ui.confirmCallback = null; document.getElementById('modal-confirm').classList.remove('open');
+        if (cb) cb();
+      });
+      document.getElementById('btn-pin-cancel').addEventListener('click', function () { ui.pendingProfileSwitch = null; document.getElementById('modal-pin').classList.remove('open'); });
+      document.getElementById('btn-pin-submit').addEventListener('click', function () {
+        var target = ui.pendingProfileSwitch; if (!target) return;
+        if (sha256Fallback(document.getElementById('pin-unlock-input').value.trim()) === state.profiles[target].pinHash) {
+          ui.unlockedProfiles[target] = true; state.activeProfile = target; ui.pendingProfileSwitch = null; ui.selectedTopicIds = null;
+          saveState(); document.getElementById('modal-pin').classList.remove('open'); renderAll();
+        } else { showToast('Incorrect PIN.', true); }
+      });
+      document.getElementById('btn-sync-save-test').addEventListener('click', function () {
+        var url = document.getElementById('sync-url-input').value.trim();
+        if (!url || url.indexOf('https://') !== 0) { showToast('Enter a valid https:// /exec URL.', true); return; }
+        state.syncUrl = url; saveState();
+        var s = document.getElementById('sync-status-msg'); s.textContent = 'Testing connection...';
+        fetch(url + (url.indexOf('?') === -1 ? '?' : '&') + 'action=ping')
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (d && d.ok) { ui.syncStatus = 'synced'; renderHeader(); s.textContent = 'Connected to ' + (d.app || 'Steadfast') + ' v' + (d.version || '1.1'); showToast('Connected!'); }
+            else { ui.syncStatus = 'error'; renderHeader(); s.textContent = 'Endpoint returned an error.'; }
+          })
+          .catch(function () { ui.syncStatus = 'error'; renderHeader(); s.textContent = 'Connection failed. Verify Web App is deployed as "Anyone".'; });
+      });
+      document.getElementById('btn-sync-now').addEventListener('click', function () { syncFullNow(true); });
+      document.getElementById('btn-sync-clear').addEventListener('click', function () {
+        state.syncUrl = ''; ui.syncStatus = 'offline'; saveState();
+        document.getElementById('sync-url-input').value = '';
+        document.getElementById('sync-status-msg').textContent = 'Disconnected (offline mode).';
+        renderHeader(); showToast('Disconnected');
+      });
+      document.getElementById('btn-pin-save').addEventListener('click', function () {
+        var me = state.activeProfile, hasPin = Boolean(state.profiles[me].pinHash);
+        var cur = document.getElementById('pin-current-input').value.trim();
+        var next = document.getElementById('pin-new-input').value.trim();
+        if (hasPin && sha256Fallback(cur) !== state.profiles[me].pinHash) { showToast('Current PIN does not match.', true); return; }
+        if (next.length < 4) { showToast('Use at least 4 digits.', true); return; }
+        var oldHash = state.profiles[me].pinHash, newHash = sha256Fallback(next);
+        state.profiles[me].pinHash = newHash; ui.unlockedProfiles[me] = true; saveState(); openSyncModal(); showToast('PIN saved');
+        postRemote({ action: 'set_pin', owner: me, currentPinHash: oldHash, newPinHash: newHash });
+      });
+      document.getElementById('btn-pin-remove').addEventListener('click', function () {
+        var me = state.activeProfile, cur = document.getElementById('pin-current-input').value.trim();
+        if (state.profiles[me].pinHash && sha256Fallback(cur) !== state.profiles[me].pinHash) { showToast('Enter current PIN.', true); return; }
+        var oldHash = state.profiles[me].pinHash;
+        state.profiles[me].pinHash = ''; saveState(); openSyncModal(); showToast('PIN removed');
+        postRemote({ action: 'set_pin', owner: me, currentPinHash: oldHash, newPinHash: '' });
+      });
+      document.getElementById('btn-export-json').addEventListener('click', function () {
+        var blob = new Blob([JSON.stringify({ app: 'Steadfast Accountability', exportedAt: new Date().toISOString(), partners: state.partners, topics: state.topics, checkIns: state.checkIns, encouragements: state.encouragements }, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = url; a.download = 'steadfast-backup-' + todayISO() + '.json';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+        showToast('Backup exported');
+      });
+      document.getElementById('btn-import-json').addEventListener('click', function () { document.getElementById('import-file-input').click(); });
+      document.getElementById('import-file-input').addEventListener('change', function () {
+        var file = this.files && this.files[0]; if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            var d = JSON.parse(String(ev.target.result || '{}'));
+            if (Array.isArray(d.partners)) state.partners = d.partners;
+            if (Array.isArray(d.topics)) state.topics = d.topics;
+            if (Array.isArray(d.checkIns)) state.checkIns = d.checkIns;
+            if (Array.isArray(d.encouragements)) state.encouragements = d.encouragements;
+            ui.selectedTopicIds = null; saveState(); renderAll(); showToast('Backup imported');
+          } catch (e) { showToast('Invalid JSON file.', true); }
+        };
+        reader.readAsText(file); this.value = '';
+      });
+      document.getElementById('btn-wall-auto').addEventListener('click', function () { state.wallpaperOverride = null; saveState(); renderHero(); showToast('Daily scene active'); });
+      document.getElementById('btn-wall-prev').addEventListener('click', function () {
+        var cur = state.wallpaperOverride !== null ? state.wallpaperOverride : dayOfYear(new Date());
+        state.wallpaperOverride = (cur - 1 + SCENES.length) % SCENES.length; saveState(); renderHero();
+      });
+      document.getElementById('btn-wall-next').addEventListener('click', function () {
+        var cur = state.wallpaperOverride !== null ? state.wallpaperOverride : dayOfYear(new Date());
+        state.wallpaperOverride = (cur + 1) % SCENES.length; saveState(); renderHero();
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(function (bd) {
+        bd.addEventListener('click', function (ev) { if (ev.target === bd) bd.classList.remove('open'); });
+      });
+      renderAll();
+      if (state.syncUrl) syncFullNow(false);
+    })();
+  </script>
+</body>
+</html>
