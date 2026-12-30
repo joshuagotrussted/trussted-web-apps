@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Steadfast — Partner Accountability View</title>
+  <style>
+    :root {
+      --page-bg: #eef2ee;
+      --surface: #ffffff;
+      --surface-soft: #f6f8f6;
+      --border: #d7e0d8;
+      --border-strong: #b9c9bc;
+      --text: #1c2822;
+      --text-soft: #44574d;
+      --text-muted: #687a70;
+      --forest: #2f6f4f;
+      --forest-soft: #e6f1ea;
+      --amber: #b87a2e;
+      --amber-soft: #faf1e2;
+      --danger: #b54b45;
+      --shadow-sm: 0 2px 10px rgba(24, 42, 32, 0.06);
+      --shadow-md: 0 10px 28px rgba(24, 42, 32, 0.12);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 0%, rgba(169, 204, 179, 0.35), transparent 48%),
+        var(--page-bg);
+    }
+    .shell { max-width: 720px; margin: 0 auto; padding: 12px 12px 48px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 4px 10px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 11px;
+      background: linear-gradient(135deg, #2f6f4f, #4d8a68); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-title { font-size: 1.06rem; font-weight: 800; line-height: 1.1; }
+    .brand-sub { font-size: 0.72rem; color: var(--text-muted); }
+    .hero {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 148px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-md);
+      background: #234039;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .hero-svg { position: absolute; inset: 0; z-index: 0; }
+    .hero-svg svg { width: 100%; height: 100%; display: block; }
+    .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; opacity: 0; transition: opacity 0.4s ease; }
+    .hero-photo.loaded { opacity: 1; }
+    .hero-scrim {
+      position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(180deg, rgba(10,18,15,0.18) 0%, rgba(10,18,15,0.06) 40%, rgba(10,18,15,0.74) 100%);
+    }
+    .hero-content { position: relative; z-index: 3; padding: 36px 16px 14px; color: #fff; }
+    .hero-verse { font-family: var(--serif); font-size: 0.96rem; line-height: 1.48; margin: 0 0 5px; text-shadow: 0 2px 8px rgba(0,0,0,0.65); }
+    .hero-ref { font-size: 0.76rem; font-weight: 700; color: #f6e1b2; text-shadow: 0 1px 6px rgba(0,0,0,0.65); }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 16px; margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    h1, h2, h3 { margin: 0; }
+    .title { font-size: 1.06rem; font-weight: 800; }
+    .sub { font-size: 0.79rem; color: var(--text-muted); margin-top: 2px; }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--text-soft); margin-bottom: 5px; }
+    input, textarea, select {
+      width: 100%; background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); color: var(--text); font-family: var(--font);
+      font-size: 0.9rem; padding: 9px 11px; outline: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--forest); background: #fff; }
+    textarea { min-height: 68px; resize: vertical; }
+    .btn {
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+      font-family: var(--font); font-size: 0.83rem; font-weight: 700;
+      padding: 9px 14px; border-radius: var(--radius-sm); cursor: pointer;
+    }
+    .btn-primary { background: var(--forest); border-color: var(--forest); color: #fff; }
+    .btn-amber { background: var(--amber); border-color: var(--amber); color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 0.76rem; border-radius: 8px; }
+    .topic-card {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 13px; margin-bottom: 10px;
+    }
+    .score-badge {
+      padding: 4px 10px; border-radius: 999px; font-size: 0.77rem; font-weight: 800; color: #fff;
+      background: #6f8278; flex-shrink: 0;
+    }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    .filter-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 700; border: 1px solid var(--border); background: var(--surface-soft); color: var(--text-muted); cursor: pointer;
+    }
+    .filter-pill.active { background: #fff; color: var(--text); border-color: var(--border-strong); }
+    .color-dot { width: 9px; height: 9px; border-radius: 50%; }
+    .chart-wrap { width: 100%; height: 250px; background: #fafcfa; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 8px; }
+    .chart-wrap svg { width: 100%; height: 100%; display: block; }
+    .chart-tip { margin-top: 8px; font-size: 0.79rem; color: var(--text-soft); background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 10px; }
+    .enc-item {
+      background: var(--amber-soft); border: 1px solid #ecd6b0; border-left: 3px solid var(--amber);
+      border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 8px;
+    }
+    .enc-meta { display: flex; justify-content: space-between; font-size: 0.72rem; font-weight: 700; color: #82551b; margin-bottom: 3px; }
+    .enc-msg { margin: 0; font-size: 0.87rem; line-height: 1.45; }
+    .error-msg { color: var(--danger); font-size: 0.82rem; font-weight: 600; margin-top: 8px; }
+    .empty { text-align: center; padding: 24px 12px; color: var(--text-muted); font-size: 0.84rem; }
+    .hidden { display: none !important; }
+    .footer-note { text-align: center; font-size: 0.71rem; color: var(--text-muted); margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3L4 17h16L12 3z" />
+            <path d="M12 11v6" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Steadfast</div>
+          <div class="brand-sub" id="partner-subtitle">Partner Accountability View</div>
+        </div>
+      </div>
+      <div class="row hidden" id="authed-actions">
+        <button type="button" class="btn btn-sm" id="btn-refresh">Refresh</button>
+        <button type="button" class="btn btn-sm" id="btn-signout">Sign Out</button>
+      </div>
+    </header>
+    <section class="hero" aria-label="Daily Nature Scene and KJV Scripture">
+      <div class="hero-svg" id="hero-svg"></div>
+      <img class="hero-photo" id="hero-photo" alt="" referrerpolicy="no-referrer" />
+      <div class="hero-scrim"></div>
+      <div class="hero-content">
+        <p class="hero-verse" id="hero-verse"></p>
+        <div class="hero-ref" id="hero-ref"></div>
+      </div>
+    </section>
+    <!-- Login Card -->
+    <section class="panel" id="view-login">
+      <h1 class="title">Partner Sign In</h1>
+      <p class="sub" style="margin-bottom:14px;">Enter your Personal PIN to view the specific accountability topics shared with you.</p>
+      <div class="field" id="api-field-wrap">
+        <label for="api-url-input">Backend Web App URL (<code>/exec</code>)</label>
+        <input type="url" id="api-url-input" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
+      <div class="field">
+        <label for="partner-pin-input">Personal PIN</label>
+        <input type="password" id="partner-pin-input" inputmode="numeric" maxlength="10" placeholder="Enter your PIN" />
+      </div>
+      <button type="button" class="btn btn-primary" id="btn-login" style="width:100%;">Unlock Shared Topics</button>
+      <div class="error-msg hidden" id="login-error"></div>
+    </section>
+    <!-- Authenticated Partner View -->
+    <section class="hidden" id="view-dashboard">
+      <div class="panel">
+        <div class="head">
+          <div>
+            <h1 class="title" id="welcome-title">Shared Topics</h1>
+            <div class="sub">Read-only view of topics explicitly shared with you.</div>
+          </div>
+        </div>
+        <div id="shared-topics-list"></div>
+      </div>
+      <div class="panel">
+        <div class="head">
+          <div>
+            <h2 class="title">Progress (0&ndash;10)</h2>
+            <div class="sub">Filter by topic and date range.</div>
+          </div>
+          <select id="chart-range" style="width:auto;padding:5px 9px;font-size:0.78rem;">
+            <option value="14">14 Days</option>
+            <option value="30" selected>30 Days</option>
+            <option value="90">90 Days</option>
+            <option value="all">All Time</option>
+          </select>
+        </div>
+        <div class="pill-list" id="chart-pills"></div>
+        <div class="chart-wrap" id="chart-container"></div>
+        <div class="chart-tip" id="chart-tip">Tap or hover a dot to view date, score, and note.</div>
+      </div>
+      <div class="panel">
+        <h2 class="title" style="margin-bottom:4px;">Send Encouragement</h2>
+        <p class="sub" style="margin-bottom:10px;">Your note appears quietly in the app (no email alert sent).</p>
+        <div class="field">
+          <label for="enc-topic-select">Regarding Topic</label>
+          <select id="enc-topic-select"></select>
+        </div>
+        <div class="field">
+          <textarea id="enc-msg-input" placeholder="Write a word of encouragement, scripture, or prayer..."></textarea>
+        </div>
+        <button type="button" class="btn btn-amber btn-sm" id="btn-send-enc">Send Encouragement</button>
+        <div id="enc-status" class="sub" style="margin-top:8px;"></div>
+        <div id="sent-enc-list" style="margin-top:12px;"></div>
+      </div>
+    </section>
+    <div class="footer-note">
+      Steadfast Private Partner View &middot; Zero access to unshared topics or private spouse data.
+    </div>
+  </main>
+  <script>
+    (function () {
+      'use strict';
+      var CHART_COLORS = ['#2f6f4f', '#c28031', '#3b738f', '#b5524b', '#6e8b3d', '#7b5fa3'];
+      var VERSES = [
+        { ref: '1 Corinthians 10:13', text: 'There hath no temptation taken you but such as is common to man: but God is faithful, who will not suffer you to be tempted above that ye are able; but will with the temptation also make a way to escape, that ye may be able to bear it.' },
+        { ref: 'James 5:16', text: 'Confess your faults one to another, and pray one for another, that ye may be healed. The effectual fervent prayer of a righteous man availeth much.' },
+        { ref: 'Galatians 6:2', text: 'Bear ye one another\'s burdens, and so fulfil the law of Christ.' },
+        { ref: 'Proverbs 27:17', text: 'Iron sharpeneth iron; so a man sharpeneth the countenance of his friend.' },
+        { ref: '1 John 5:4', text: 'For whatsoever is born of God overcometh the world: and this is the victory that overcometh the world, even our faith.' },
+        { ref: 'Romans 6:14', text: 'For sin shall not have dominion over you: for ye are not under the law, but under grace.' },
+        { ref: 'Philippians 4:13', text: 'I can do all things through Christ which strengtheneth me.' },
+        { ref: 'Isaiah 41:10', text: 'Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness.' }
+      ];
+      var SCENES = [
+        {
+          name: 'Autumn Pasture & Oak',
+          url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/D%C3%BClmen%2C_B%C3%B6rnste%2C_Weide_--_2015_--_9921.jpg/1280px-D%C3%BClmen%2C_B%C3%B6rnste%2C_Weide_--_2015_--_9921.jpg',
+          svg: '<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice"><rect width="800" height="300" fill="#6d9ec4"/><path d="M0,195 Q240,145 520,180 T800,168 L800,300 L0,300 Z" fill="#6f8842"/><rect x="528" y="128" width="20" height="96" fill="#4f3524"/><circle cx="538" cy="110" r="54" fill="#c76926"/><circle cx="500" cy="124" r="34" fill="#e6a336"/><circle cx="578" cy="122" r="36" fill="#a84920"/></svg>'
+        },
+        {
+          name: 'Alpine Mountain Lake',
+          url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/%2CMoraine_Lake_%26_Mount_Fay_seen_from_Mount_Temple_Summit.jpg/1280px-%2CMoraine_Lake_%26_Mount_Fay_seen_from_Mount_Temple_Summit.jpg',
+          svg: '<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice"><rect width="800" height="190" fill="#5e92b5"/><polygon points="200,185 430,45 660,185" fill="#3f5b69"/><rect x="0" y="185" width="800" height="115" fill="#1d7d82"/></svg>'
+        },
+        {
+          name: 'Palm Trees & Sunset',
+          url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Koh_Mak_%28island%29%2C_Thailand%2C_Sunset_on_the_beach_with_palms.jpg/1280px-Koh_Mak_%28island%29%2C_Thailand%2C_Sunset_on_the_beach_with_palms.jpg',
+          svg: '<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice"><rect width="800" height="190" fill="#d97b52"/><circle cx="400" cy="145" r="44" fill="#ffeaa3"/><rect x="0" y="185" width="800" height="115" fill="#4f2c3f"/></svg>'
+        }
+      ];
+      function dayOfYear(d) {
+        var s = new Date(d.getFullYear(), 0, 0);
+        return Math.floor(((d - s) + ((s.getTimezoneOffset() - d.getTimezoneOffset()) * 60000)) / 86400000);
+      }
+      function escapeHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function scoreColor(val) {
+        var p = { 1: '#b54b45', 2: '#c05a46', 3: '#c86f46', 4: '#ce8544', 5: '#cf9a42', 6: '#a5a044', 7: '#79994a', 8: '#548e50', 9: '#3b8151', 10: '#27704a' };
+        return p[val] || '#2f6f4f';
+      }
+      function initHero() {
+        var doy = dayOfYear(new Date());
+        var scene = SCENES[doy % SCENES.length];
+        document.getElementById('hero-svg').innerHTML = scene.svg;
+        var img = document.getElementById('hero-photo');
+        img.onload = function () { img.classList.add('loaded'); };
+        img.src = scene.url;
+        var v = VERSES[doy % VERSES.length];
+        document.getElementById('hero-verse').textContent = '\u201c' + v.text + '\u201d';
+        document.getElementById('hero-ref').textContent = v.ref + ' (KJV) \u00b7 ' + scene.name;
+      }
+      var params = new URLSearchParams(window.location.search);
+      var DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycby_SCXDuuFwoYHR2xeat01Ri0QFktm4cflW7wesm2tJZVNB4YUhSSsAoSs2tIMdb6FXNQ/exec';
+      var session = {
+        apiUrl: params.get('api') || DEFAULT_API_URL,
+        pin: '',
+        partner: null,
+        topics: [],
+        checkIns: [],
+        encouragements: [],
+        selectedTopicIds: null,
+        chartRange: '30'
+      };
+      if (session.apiUrl) {
+        document.getElementById('api-url-input').value = session.apiUrl;
+      }
+      function callApi(payload) {
+        return fetch(session.apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        }).then(function (r) { return r.json(); });
+      }
+      function showLoginError(msg) {
+        var el = document.getElementById('login-error');
+        el.textContent = msg;
+        el.classList.toggle('hidden', !msg);
+      }
+      function loadPartnerData() {
+        return callApi({
+          action: 'partner_get_data',
+          partnerId: session.partner.id,
+          pin: session.pin
+        }).then(function (data) {
+          if (!data || !data.ok) {
+            throw new Error((data && data.error) || 'Failed to load shared topics.');
+          }
+          session.topics = Array.isArray(data.topics) ? data.topics : [];
+          session.checkIns = Array.isArray(data.checkIns) ? data.checkIns : [];
+          session.encouragements = Array.isArray(data.encouragements) ? data.encouragements : [];
+          if (session.selectedTopicIds === null) {
+            session.selectedTopicIds = session.topics.map(function (t) { return t.id; });
+          }
+          renderDashboard();
+        });
+      }
+      function renderDashboard() {
+        document.getElementById('view-login').classList.add('hidden');
+        document.getElementById('view-dashboard').classList.remove('hidden');
+        document.getElementById('authed-actions').classList.remove('hidden');
+        document.getElementById('partner-subtitle').textContent = 'Signed in as ' + session.partner.name;
+        document.getElementById('welcome-title').textContent = 'Welcome, ' + session.partner.name;
+        var listEl = document.getElementById('shared-topics-list');
+        if (session.topics.length === 0) {
+          listEl.innerHTML = '<div class="empty">No topics are currently shared with you.</div>';
+        } else {
+          listEl.innerHTML = session.topics.map(function (t) {
+            var recent = session.checkIns
+              .filter(function (c) { return c.topicId === t.id; })
+              .sort(function (a, b) { return b.date.localeCompare(a.date); })
+              .slice(0, 3);
+            var latest = recent[0];
+            return '<div class="topic-card">' +
+              '<div class="head" style="margin-bottom:6px;">' +
+                '<div><h3 style="font-size:0.97rem;font-weight:800;">' + escapeHtml(t.ownerName + ' \u2022 ' + t.name) + '</h3>' +
+                (t.description ? ('<div class="sub">' + escapeHtml(t.description) + '</div>') : '') + '</div>' +
+                (latest ? ('<span class="score-badge" style="background:' + scoreColor(latest.score) + ';">' + latest.score + ' / 10</span>') : '<span class="score-badge">No entries</span>') +
+              '</div>' +
+              (recent.length === 0
+                ? '<div class="sub">No check-ins logged yet.</div>'
+                : recent.map(function (r) {
+                    return '<div style="font-size:0.82rem;color:var(--text-soft);padding:5px 0;border-top:1px solid var(--border);">' +
+                      '<strong>' + escapeHtml(r.date) + '</strong> &middot; Score ' + r.score + '/10' +
+                      (r.note ? (' &mdash; ' + escapeHtml(r.note)) : '') + '</div>';
+                  }).join('')) +
+              '</div>';
+          }).join('');
+        }
+        // Encouragement topic selector
+        var sel = document.getElementById('enc-topic-select');
+        sel.innerHTML = session.topics.length === 0
+          ? '<option value="">No shared topics available</option>'
+          : session.topics.map(function (t) {
+              return '<option value="' + escapeHtml(t.id) + '">' + escapeHtml(t.ownerName + ' \u2022 ' + t.name) + '</option>';
+            }).join('');
+        // Sent encouragement notes
+        var sentEl = document.getElementById('sent-enc-list');
+        if (session.encouragements.length > 0) {
+          sentEl.innerHTML = session.encouragements
+            .slice()
+            .sort(function (a, b) { return (b.createdAt || b.date).localeCompare(a.createdAt || a.date); })
+            .map(function (e) {
+              var tr = session.topics.find(function (t) { return t.id === e.topicId; });
+              return '<div class="enc-item">' +
+                '<div class="enc-meta"><span>' + escapeHtml(tr ? (tr.ownerName + ' \u2022 ' + tr.name) : 'Shared Topic') + '</span><span>' + escapeHtml(e.date) + '</span></div>' +
+                '<p class="enc-msg">' + escapeHtml(e.message) + '</p></div>';
+            }).join('');
+        } else {
+          sentEl.innerHTML = '';
+        }
+        renderChart();
+      }
+      function renderChart() {
+        var pillsEl = document.getElementById('chart-pills');
+        var container = document.getElementById('chart-container');
+        if (session.topics.length === 0) {
+          pillsEl.innerHTML = '';
+          container.innerHTML = '<div class="empty">No shared topics to chart.</div>';
+          return;
+        }
+        pillsEl.innerHTML = session.topics.map(function (t, i) {
+          var color = CHART_COLORS[i % CHART_COLORS.length];
+          var on = session.selectedTopicIds.indexOf(t.id) !== -1;
+          return '<button type="button" class="filter-pill' + (on ? ' active' : '') + '" data-tid="' + escapeHtml(t.id) + '">' +
+            '<span class="color-dot" style="background:' + color + ';opacity:' + (on ? '1' : '0.3') + ';"></span>' +
+            escapeHtml(t.name) + '</button>';
+        }).join('');
+        pillsEl.querySelectorAll('[data-tid]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var id = this.dataset.tid;
+            var arr = session.selectedTopicIds.slice();
+            var idx = arr.indexOf(id);
+            if (idx === -1) arr.push(id);
+            else if (arr.length > 1) arr.splice(idx, 1);
+            session.selectedTopicIds = arr;
+            renderChart();
+          });
+        });
+        var cutoff = null;
+        if (session.chartRange !== 'all') {
+          var cd = new Date();
+          cd.setDate(cd.getDate() - Number(session.chartRange) + 1);
+          cutoff = cd.getFullYear() + '-' + String(cd.getMonth() + 1).padStart(2, '0') + '-' + String(cd.getDate()).padStart(2, '0');
+        }
+        var selSet = {};
+        session.selectedTopicIds.forEach(function (id) { selSet[id] = true; });
+        var pts = session.checkIns.filter(function (c) { return selSet[c.topicId] && (!cutoff || c.date >= cutoff); });
+        if (pts.length === 0) {
+          container.innerHTML = '<div class="empty">No entries in this date range.</div>';
+          return;
+        }
+        var dMap = {};
+        pts.forEach(function (p) { dMap[p.date] = true; });
+        var dates = Object.keys(dMap).sort();
+        var dIdx = {};
+        dates.forEach(function (d, i) { dIdx[d] = i; });
+        var W = 620, H = 225, padL = 32, padR = 14, padT = 14, padB = 30;
+        var pW = W - padL - padR, pH = H - padT - padB;
+        function xFor(i) { return dates.length <= 1 ? (padL + pW / 2) : (padL + (i / (dates.length - 1)) * pW); }
+        function yFor(v) { return padT + pH - (v / 10) * pH; }
+        var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '">';
+        for (var yv = 0; yv <= 10; yv += 2) {
+          var yy = yFor(yv).toFixed(1);
+          svg += '<line x1="' + padL + '" y1="' + yy + '" x2="' + (W - padR) + '" y2="' + yy + '" stroke="#d6e0d8"/>';
+          svg += '<text x="' + (padL - 7) + '" y="' + (Number(yy) + 3.5).toFixed(1) + '" text-anchor="end" fill="#5d7066" font-size="10">' + yv + '</text>';
+        }
+        var step = Math.max(1, Math.ceil(dates.length / 6));
+        for (var i = 0; i < dates.length; i += step) {
+          svg += '<text x="' + xFor(i).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" fill="#5d7066" font-size="10">' + escapeHtml(dates[i].slice(5)) + '</text>';
+        }
+        var meta = [];
+        session.topics.forEach(function (t, ti) {
+          if (!selSet[t.id]) return;
+          var color = CHART_COLORS[ti % CHART_COLORS.length];
+          var sPts = pts.filter(function (p) { return p.topicId === t.id; }).sort(function (a, b) { return a.date.localeCompare(b.date); });
+          if (sPts.length > 1) {
+            var dStr = sPts.map(function (p, pi) { return (pi === 0 ? 'M' : 'L') + xFor(dIdx[p.date]).toFixed(1) + ',' + yFor(p.score).toFixed(1); }).join(' ');
+            svg += '<path d="' + dStr + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linecap="round"/>';
+          }
+          sPts.forEach(function (p) {
+            var mIdx = meta.length;
+            meta.push({ topic: t.name, date: p.date, score: p.score, note: p.note || '' });
+            svg += '<circle cx="' + xFor(dIdx[p.date]).toFixed(1) + '" cy="' + yFor(p.score).toFixed(1) + '" r="5" fill="' + color + '" stroke="#fff" stroke-width="2" style="cursor:pointer;" data-m="' + mIdx + '"/>';
+          });
+        });
+        svg += '</svg>';
+        container.innerHTML = svg;
+        var tip = document.getElementById('chart-tip');
+        container.querySelectorAll('[data-m]').forEach(function (c) {
+          var show = function () {
+            var m = meta[Number(c.dataset.m)];
+            tip.textContent = m.topic + ' \u2022 ' + m.date + ' \u2022 Score ' + m.score + '/10' + (m.note ? (' \u2014 ' + m.note) : '');
+          };
+          c.addEventListener('click', show);
+          c.addEventListener('mouseenter', show);
+        });
+      }
+      document.getElementById('btn-login').addEventListener('click', function () {
+        var apiUrl = document.getElementById('api-url-input').value.trim();
+        var pin = document.getElementById('partner-pin-input').value.trim();
+        if (!apiUrl || apiUrl.indexOf('https://') !== 0) { showLoginError('Enter a valid https:// /exec URL.'); return; }
+        if (!pin) { showLoginError('Enter your Personal PIN.'); return; }
+        showLoginError('');
+        session.apiUrl = apiUrl;
+        session.pin = pin;
+        callApi({ action: 'partner_login', pin: pin })
+          .then(function (data) {
+            if (!data || !data.ok) { showLoginError((data && data.error) || 'Invalid PIN or inactive partner.'); return; }
+            session.partner = data.partner;
+            return loadPartnerData();
+          })
+          .catch(function (err) { showLoginError(err.message || 'Could not reach backend.'); });
+      });
+      document.getElementById('btn-refresh').addEventListener('click', function () {
+        loadPartnerData().catch(function () {});
+      });
+      document.getElementById('btn-signout').addEventListener('click', function () {
+        session.pin = ''; session.partner = null; session.topics = []; session.checkIns = []; session.encouragements = []; session.selectedTopicIds = null;
+        document.getElementById('partner-pin-input').value = '';
+        document.getElementById('view-dashboard').classList.add('hidden');
+        document.getElementById('authed-actions').classList.add('hidden');
+        document.getElementById('view-login').classList.remove('hidden');
+        document.getElementById('partner-subtitle').textContent = 'Partner Accountability View';
+      });
+      document.getElementById('chart-range').addEventListener('change', function () {
+        session.chartRange = this.value;
+        renderChart();
+      });
+      document.getElementById('btn-send-enc').addEventListener('click', function () {
+        var topicId = document.getElementById('enc-topic-select').value;
+        var msg = document.getElementById('enc-msg-input').value.trim();
+        var st = document.getElementById('enc-status');
+        if (!topicId || !msg) { st.textContent = 'Choose a topic and write a message first.'; return; }
+        st.textContent = 'Sending...';
+        callApi({
+          action: 'partner_add_encouragement',
+          partnerId: session.partner.id,
+          pin: session.pin,
+          encouragement: { topicId: topicId, message: msg, date: new Date().toISOString().slice(0, 10) }
+        }).then(function (data) {
+          if (!data || !data.ok) { st.textContent = (data && data.error) || 'Could not send note.'; return; }
+          document.getElementById('enc-msg-input').value = '';
+          st.textContent = 'Encouragement sent.';
+          return loadPartnerData();
+        }).catch(function () { st.textContent = 'Network error while sending.'; });
+      });
+      initHero();
+    })();
+  </script>
+</body>
+</html>
