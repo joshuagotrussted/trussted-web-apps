@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Steadfast — Shared Accountability</title>
+  <meta name="theme-color" content="#2f6f4f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Steadfast" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <style>
     :root {
       --page-bg: #eef2ee;
@@ -30,7 +37,9 @@
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       --serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
     }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
     html, body {
       margin: 0;
       padding: 0;
@@ -43,11 +52,13 @@
         var(--page-bg);
       overflow-x: hidden;
     }
+
     .app-shell {
       max-width: 780px;
       margin: 0 auto;
       padding: 12px 12px 100px;
     }
+
     /* Compact Top Bar */
     .topbar {
       display: flex;
@@ -57,11 +68,13 @@
       padding: 8px 4px 10px;
       flex-wrap: wrap;
     }
+
     .brand {
       display: flex;
       align-items: center;
       gap: 9px;
     }
+
     .brand-mark {
       width: 34px;
       height: 34px;
@@ -73,9 +86,12 @@
       justify-content: center;
       box-shadow: 0 3px 10px rgba(47, 111, 79, 0.28);
     }
+
     .brand-title { font-size: 1.08rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.1; }
     .brand-sub { font-size: 0.72rem; color: var(--text-muted); }
+
     .topbar-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
     .profile-switch {
       display: inline-flex;
       background: #e1e9e2;
@@ -84,6 +100,7 @@
       padding: 3px;
       gap: 2px;
     }
+
     .profile-btn {
       border: 0;
       background: transparent;
@@ -95,11 +112,13 @@
       cursor: pointer;
       transition: all 0.16s ease;
     }
+
     .profile-btn.active {
       background: var(--forest);
       color: #fff;
       box-shadow: 0 2px 6px rgba(47, 111, 79, 0.3);
     }
+
     .sync-pill {
       height: 32px;
       padding: 0 11px;
@@ -115,9 +134,11 @@
       cursor: pointer;
       box-shadow: var(--shadow-sm);
     }
+
     .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #d49b4f; }
     .status-dot.synced { background: #369362; }
     .status-dot.error { background: var(--danger); }
+
     /* VIVID COMPACT NATURE HERO BANNER + DAILY KJV SCRIPTURE */
     .nature-hero {
       position: relative;
@@ -133,21 +154,26 @@
       cursor: pointer;
       transition: min-height 0.35s ease;
     }
+
     .nature-hero.expanded { min-height: 290px; }
+
     @media (min-width: 640px) {
       .nature-hero { min-height: 178px; }
       .nature-hero.expanded { min-height: 340px; }
     }
+
     .hero-svg-fallback {
       position: absolute;
       inset: 0;
       z-index: 0;
     }
+
     .hero-svg-fallback svg {
       width: 100%;
       height: 100%;
       display: block;
     }
+
     .hero-photo {
       position: absolute;
       inset: 0;
@@ -159,7 +185,9 @@
       opacity: 0;
       transition: opacity 0.45s ease;
     }
+
     .hero-photo.loaded { opacity: 1; }
+
     /* Light readable gradient scrim ONLY at bottom edge — lets the vivid photo shine! */
     .hero-scrim {
       position: absolute;
@@ -174,6 +202,7 @@
       );
       pointer-events: none;
     }
+
     .hero-top-controls {
       position: absolute;
       top: 10px;
@@ -186,6 +215,7 @@
       gap: 8px;
       flex-wrap: wrap;
     }
+
     .hero-badge {
       background: rgba(12, 20, 17, 0.46);
       backdrop-filter: blur(8px);
@@ -202,7 +232,9 @@
       align-items: center;
       gap: 5px;
     }
+
     .hero-btn-group { display: flex; gap: 6px; }
+
     .hero-chip {
       border: 1px solid rgba(255, 255, 255, 0.34);
       background: rgba(12, 20, 17, 0.46);
@@ -215,13 +247,16 @@
       border-radius: 999px;
       cursor: pointer;
     }
+
     .hero-chip:hover { background: rgba(12, 20, 17, 0.68); }
+
     .hero-scripture {
       position: relative;
       z-index: 3;
       padding: 42px 16px 14px;
       color: #fff;
     }
+
     .hero-verse {
       font-family: var(--serif);
       font-size: 0.98rem;
@@ -230,6 +265,7 @@
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
       text-wrap: pretty;
     }
+
     .hero-meta-row {
       display: flex;
       align-items: center;
@@ -241,11 +277,13 @@
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
       flex-wrap: wrap;
     }
+
     .hero-scene-name {
       color: rgba(255, 255, 255, 0.88);
       font-weight: 600;
       font-size: 0.71rem;
     }
+
     /* Main Airy Card Panels */
     .panel {
       background: var(--surface);
@@ -255,6 +293,7 @@
       margin-bottom: 14px;
       box-shadow: var(--shadow-sm);
     }
+
     .section-head {
       display: flex;
       align-items: center;
@@ -263,9 +302,12 @@
       margin-bottom: 14px;
       flex-wrap: wrap;
     }
+
     .section-title { font-size: 1.06rem; font-weight: 800; margin: 0; color: var(--text); }
     .section-sub { font-size: 0.79rem; color: var(--text-muted); margin-top: 2px; }
+
     .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
     /* Inputs & Buttons */
     input[type="text"],
     input[type="date"],
@@ -284,9 +326,11 @@
       outline: none;
       transition: border-color 0.16s ease, background 0.16s ease;
     }
+
     input[type="date"] { width: auto; font-weight: 600; }
     input:focus, textarea:focus, select:focus { border-color: var(--forest); background: #fff; }
     textarea { resize: vertical; min-height: 64px; line-height: 1.45; }
+
     .btn {
       border: 1px solid var(--border-strong);
       background: var(--surface);
@@ -309,6 +353,7 @@
     .btn-amber { background: var(--amber); border-color: var(--amber); color: #fff; }
     .btn-danger { background: var(--danger-soft); border-color: #ebc2bf; color: var(--danger); }
     .btn-sm { padding: 6px 10px; font-size: 0.76rem; border-radius: 8px; }
+
     /* Bottom Navigation */
     .tab-bar {
       position: fixed;
@@ -328,6 +373,7 @@
       -webkit-backdrop-filter: blur(16px);
       box-shadow: 0 10px 28px rgba(24, 42, 32, 0.16);
     }
+
     .tab-btn {
       border: 0;
       background: transparent;
@@ -344,6 +390,7 @@
     }
     .tab-btn svg { width: 17px; height: 17px; }
     .tab-btn.active { background: var(--forest-soft); color: var(--forest); }
+
     /* Topic & Check-In Cards */
     .topic-card {
       background: var(--surface-soft);
@@ -353,6 +400,7 @@
       margin-bottom: 12px;
     }
     .topic-card.saved-state { border-color: #9ec5ae; background: #f8fbf9; }
+
     .topic-head {
       display: flex;
       align-items: flex-start;
@@ -362,6 +410,7 @@
     }
     .topic-name { font-size: 0.98rem; font-weight: 800; margin: 0; color: var(--text); }
     .topic-desc { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
     .score-badge {
       padding: 4px 10px;
       border-radius: 999px;
@@ -371,6 +420,7 @@
       color: var(--text-soft);
       flex-shrink: 0;
     }
+
     .scale-grid {
       display: grid;
       grid-template-columns: repeat(10, 1fr);
@@ -380,6 +430,7 @@
     @media (max-width: 460px) {
       .scale-grid { grid-template-columns: repeat(5, 1fr); gap: 6px; }
     }
+
     .scale-btn {
       border: 1px solid var(--border);
       background: #fff;
@@ -393,6 +444,7 @@
     }
     .scale-btn:active { transform: scale(0.95); }
     .scale-btn.active { color: #fff; border-color: transparent; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22); }
+
     .scale-legend {
       display: flex;
       justify-content: space-between;
@@ -400,6 +452,7 @@
       color: var(--text-muted);
       margin-bottom: 10px;
     }
+
     .card-foot {
       display: flex;
       align-items: center;
@@ -409,6 +462,7 @@
       flex-wrap: wrap;
     }
     .saved-hint { font-size: 0.73rem; color: var(--forest); font-weight: 600; }
+
     /* Tags & Sharing Pills */
     .tag {
       display: inline-flex;
@@ -426,6 +480,7 @@
     .tag.green { background: var(--forest-soft); color: var(--forest); }
     .tag.amber { background: var(--amber-soft); color: #8c5919; }
     .tag.slate { background: #e6edf0; color: var(--slate); }
+
     .share-checklist {
       display: flex;
       flex-direction: column;
@@ -435,6 +490,7 @@
       border-radius: var(--radius-sm);
       padding: 10px 12px;
     }
+
     .share-check-row {
       display: flex;
       align-items: center;
@@ -450,6 +506,7 @@
       accent-color: var(--forest);
       cursor: pointer;
     }
+
     /* Empty State */
     .empty-state {
       text-align: center;
@@ -460,6 +517,7 @@
     }
     .empty-title { font-size: 0.98rem; font-weight: 800; margin: 0 0 5px; }
     .empty-text { font-size: 0.82rem; color: var(--text-muted); margin: 0 auto 14px; max-width: 380px; line-height: 1.48; }
+
     /* Encouragement items */
     .enc-item {
       background: var(--amber-soft);
@@ -481,6 +539,7 @@
       flex-wrap: wrap;
     }
     .enc-msg { font-size: 0.88rem; color: var(--text); line-height: 1.45; margin: 0; }
+
     /* Charts */
     .seg-toggle {
       display: inline-flex;
@@ -501,6 +560,7 @@
       cursor: pointer;
     }
     .seg-btn.active { background: var(--forest); color: #fff; }
+
     .pill-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
     .filter-pill {
       display: inline-flex;
@@ -517,6 +577,7 @@
     }
     .filter-pill.active { background: #fff; color: var(--text); border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
     .color-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
     .chart-wrap {
       width: 100%;
       height: 280px;
@@ -526,6 +587,7 @@
       padding: 8px;
     }
     .chart-wrap svg { width: 100%; height: 100%; display: block; }
+
     .chart-tooltip {
       margin-top: 8px;
       font-size: 0.8rem;
@@ -540,10 +602,12 @@
       gap: 8px;
       flex-wrap: wrap;
     }
+
     .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
     .stat-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px; text-align: center; }
     .stat-val { font-size: 1.18rem; font-weight: 800; color: var(--forest); }
     .stat-lbl { font-size: 0.68rem; color: var(--text-muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
+
     /* Manage List */
     .manage-item {
       display: flex;
@@ -558,6 +622,7 @@
       flex-wrap: wrap;
     }
     .manage-item.archived { opacity: 0.65; border-style: dashed; }
+
     /* Modals */
     .modal-backdrop {
       position: fixed;
@@ -572,6 +637,7 @@
       padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
+
     .modal-card {
       width: min(100%, 490px);
       max-height: 90vh;
@@ -582,11 +648,13 @@
       padding: 18px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
     }
+
     .modal-title { font-size: 1.06rem; font-weight: 800; margin: 0 0 4px; }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 0.77rem; font-weight: 700; color: var(--text-soft); margin-bottom: 5px; }
     .help-text { font-size: 0.74rem; color: var(--text-muted); line-height: 1.45; margin-top: 4px; }
     .divider { height: 1px; background: var(--border); margin: 14px 0; }
+
     /* Toast */
     #toast {
       position: fixed;
@@ -607,6 +675,7 @@
     }
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     #toast.err { background: #8f342e; }
+
     .hidden { display: none !important; }
     .footer-note { text-align: center; font-size: 0.71rem; color: var(--text-muted); margin-top: 16px; line-height: 1.5; }
     .link-box {
@@ -623,6 +692,7 @@
 </head>
 <body>
   <div id="toast" role="status" aria-live="polite"></div>
+
   <main class="app-shell">
     <!-- Top Bar -->
     <header class="topbar">
@@ -638,6 +708,7 @@
           <div class="brand-sub">Josh &amp; Bethany &middot; Accountability</div>
         </div>
       </div>
+
       <div class="topbar-actions">
         <div class="profile-switch" role="group" aria-label="Switch profile">
           <button type="button" class="profile-btn" id="btn-prof-josh" data-profile="josh">Josh</button>
@@ -649,11 +720,13 @@
         </button>
       </div>
     </header>
+
     <!-- Vivid Compact Nature Photo Hero Banner + Daily KJV Scripture -->
     <section class="nature-hero" id="nature-hero" aria-label="Daily Nature Scene and KJV Scripture" title="Tap to expand or collapse photo">
       <div class="hero-svg-fallback" id="hero-svg-fallback" aria-hidden="true"></div>
       <img class="hero-photo" id="hero-photo" alt="" decoding="async" referrerpolicy="no-referrer" />
       <div class="hero-scrim" aria-hidden="true"></div>
+
       <div class="hero-top-controls">
         <span class="hero-badge">Daily Scripture &middot; KJV</span>
         <div class="hero-btn-group">
@@ -661,6 +734,7 @@
           <button type="button" class="hero-chip" id="btn-next-wall">Next Scene</button>
         </div>
       </div>
+
       <div class="hero-scripture">
         <p class="hero-verse" id="scripture-text"></p>
         <div class="hero-meta-row">
@@ -669,16 +743,19 @@
         </div>
       </div>
     </section>
+
     <!-- Active Views -->
     <section id="view-checkin" class="panel"></section>
     <section id="view-spouse" class="panel hidden"></section>
     <section id="view-charts" class="panel hidden"></section>
     <section id="view-topics" class="panel hidden"></section>
     <section id="view-partners" class="panel hidden"></section>
+
     <div class="footer-note">
       Standalone personal app for Josh &amp; Bethany &middot; Zero business / TRUSSTED data &middot; Updates appear quietly in-app (no email alerts).
     </div>
   </main>
+
   <!-- Bottom Tab Navigation -->
   <nav class="tab-bar" aria-label="Primary navigation">
     <button type="button" class="tab-btn active" data-tab="checkin">
@@ -702,6 +779,7 @@
       <span>Partners</span>
     </button>
   </nav>
+
   <!-- Modal: Add / Edit Topic (with Per-Topic Sharing Checkboxes) -->
   <div class="modal-backdrop" id="modal-topic" role="dialog" aria-modal="true">
     <div class="modal-card">
@@ -726,6 +804,7 @@
       </div>
     </div>
   </div>
+
   <!-- Modal: Add / Edit Accountability Partner -->
   <div class="modal-backdrop" id="modal-partner" role="dialog" aria-modal="true">
     <div class="modal-card">
@@ -746,6 +825,7 @@
       </div>
     </div>
   </div>
+
   <!-- Modal: Confirm Delete -->
   <div class="modal-backdrop" id="modal-confirm" role="dialog" aria-modal="true">
     <div class="modal-card">
@@ -757,6 +837,7 @@
       </div>
     </div>
   </div>
+
   <!-- Modal: Profile PIN Unlock -->
   <div class="modal-backdrop" id="modal-pin" role="dialog" aria-modal="true">
     <div class="modal-card">
@@ -772,6 +853,7 @@
       </div>
     </div>
   </div>
+
   <!-- Modal: Sync, PIN & Backup Setup -->
   <div class="modal-backdrop" id="modal-sync" role="dialog" aria-modal="true">
     <div class="modal-card">
@@ -782,7 +864,9 @@
         </div>
         <button type="button" class="btn btn-sm" id="btn-sync-close">Close</button>
       </div>
+
       <div class="divider"></div>
+
       <div class="field">
         <label for="sync-url-input">Google Apps Script Web App URL (<code>/exec</code>)</label>
         <input type="url" id="sync-url-input" placeholder="https://script.google.com/macros/s/.../exec" />
@@ -794,7 +878,9 @@
         <button type="button" class="btn btn-sm" id="btn-sync-clear">Disconnect</button>
       </div>
       <div id="sync-status-msg" class="help-text" style="color:var(--text-soft);"></div>
+
       <div class="divider"></div>
+
       <div class="field">
         <label id="pin-manage-label">Profile PIN</label>
         <p class="help-text" id="pin-manage-status" style="margin-bottom:8px;"></p>
@@ -809,7 +895,9 @@
           <button type="button" class="btn btn-sm hidden" id="btn-pin-remove">Remove PIN</button>
         </div>
       </div>
+
       <div class="divider"></div>
+
       <div class="field">
         <label>Local Backup (JSON)</label>
         <div class="row">
@@ -818,7 +906,9 @@
           <input type="file" id="import-file-input" accept="application/json,.json" class="hidden" />
         </div>
       </div>
+
       <div class="divider"></div>
+
       <div class="field">
         <label>Daily Nature Scene</label>
         <div class="row">
@@ -829,15 +919,18 @@
       </div>
     </div>
   </div>
+
   <script>
     (function () {
       'use strict';
+
       var STORAGE_KEY = 'steadfast_accountability_v1';
       var DEFAULT_SYNC_URL = 'https://script.google.com/macros/s/AKfycby_SCXDuuFwoYHR2xeat01Ri0QFktm4cflW7wesm2tJZVNB4YUhSSsAoSs2tIMdb6FXNQ/exec';
       var CHART_COLORS = [
         '#2f6f4f', '#c28031', '#3b738f', '#b5524b',
         '#6e8b3d', '#7b5fa3', '#2e8b82', '#c46a3e'
       ];
+
       // 32 Authentic King James Version (KJV) verses — victory over sin, deliverance, and encouragement
       var KJV_VERSES = [
         { ref: '1 Corinthians 10:13', text: 'There hath no temptation taken you but such as is common to man: but God is faithful, who will not suffer you to be tempted above that ye are able; but will with the temptation also make a way to escape, that ye may be able to bear it.' },
@@ -873,6 +966,7 @@
         { ref: '1 Peter 5:7', text: 'Casting all your care upon him; for he careth for you.' },
         { ref: 'Lamentations 3:22-23', text: 'It is of the LORD\'S mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.' }
       ];
+
       // 9 Vivid, Unmistakable Nature Scenes (verified Wikimedia Commons URLs + detailed SVG fallbacks)
       var SCENES = [
         {
@@ -921,6 +1015,7 @@
           url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Deep-forest-waterfall-stream-rock-leaves_-_West_Virginia_-_ForestWander.jpg/1280px-Deep-forest-waterfall-stream-rock-leaves_-_West_Virginia_-_ForestWander.jpg'
         }
       ];
+
       function buildSceneSvg(id) {
         if (id === 'autumn_pasture') {
           return '<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' +
@@ -1056,18 +1151,22 @@
           '<path d="M0,220 Q280,175 560,215 T800,198 L800,300 L0,300 Z" fill="#223e34"/>' +
           '</svg>';
       }
+
       function dayOfYear(date) {
         var start = new Date(date.getFullYear(), 0, 0);
         var diff = (date - start) + ((start.getTimezoneOffset() - date.getTimezoneOffset()) * 60000);
         return Math.floor(diff / 86400000);
       }
+
       function todayISO() {
         var d = new Date();
         return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
       }
+
       function uid(prefix) {
         return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
       }
+
       function sha256Fallback(ascii) {
         function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
         var mathPow = Math.pow, maxWord = mathPow(2, 32), lengthProperty = 'length';
@@ -1109,13 +1208,16 @@
         }
         return result;
       }
+
       function escapeHtml(s) {
         return String(s || '')
           .replace(/&/g, '&amp;').replace(/</g, '&lt;')
           .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       }
+
       function spouseOf(owner) { return owner === 'josh' ? 'bethany' : 'josh'; }
       function displayName(owner) { return owner === 'josh' ? 'Josh' : 'Bethany'; }
+
       function copyText(text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           return navigator.clipboard.writeText(text).catch(function () {
@@ -1125,6 +1227,7 @@
         fallbackCopy(text);
         return Promise.resolve();
       }
+
       function fallbackCopy(text) {
         var ta = document.createElement('textarea');
         ta.value = text;
@@ -1135,6 +1238,7 @@
         try { document.execCommand('copy'); } catch (ignore) {}
         document.body.removeChild(ta);
       }
+
       function defaultState() {
         return {
           activeProfile: 'josh',
@@ -1153,6 +1257,7 @@
           encouragements: []
         };
       }
+
       function loadState() {
         try {
           var raw = localStorage.getItem(STORAGE_KEY);
@@ -1181,9 +1286,11 @@
           return defaultState();
         }
       }
+
       function saveState() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (ignore) {}
       }
+
       var state = loadState();
       var ui = {
         tab: 'checkin',
@@ -1197,9 +1304,11 @@
         syncStatus: state.syncUrl ? 'ready' : 'offline',
         lastSceneId: ''
       };
+
       if (!state.profiles[state.activeProfile].pinHash) {
         ui.unlockedProfiles[state.activeProfile] = true;
       }
+
       function scoreColor(val) {
         var palette = {
           1: '#b54b45', 2: '#c05a46', 3: '#c86f46', 4: '#ce8544', 5: '#cf9a42',
@@ -1207,6 +1316,7 @@
         };
         return palette[val] || '#2f6f4f';
       }
+
       var toastTimer = null;
       function showToast(msg, isError) {
         var el = document.getElementById('toast');
@@ -1215,6 +1325,7 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(function () { el.className = ''; }, 2800);
       }
+
       /* ---------------- Vivid Hero Banner & Daily KJV ---------------- */
       function renderHero() {
         var doy = dayOfYear(new Date());
@@ -1222,6 +1333,7 @@
           ? ((state.wallpaperOverride % SCENES.length) + SCENES.length) % SCENES.length
           : doy % SCENES.length;
         var scene = SCENES[wIdx];
+
         if (ui.lastSceneId !== scene.id) {
           ui.lastSceneId = scene.id;
           document.getElementById('hero-svg-fallback').innerHTML = buildSceneSvg(scene.id);
@@ -1237,6 +1349,7 @@
           }
         }
         document.getElementById('wallpaper-label').textContent = scene.name + (state.wallpaperOverride === null ? ' \u00b7 Daily' : '');
+
         var vIdx = state.verseOverride !== null
           ? ((state.verseOverride % KJV_VERSES.length) + KJV_VERSES.length) % KJV_VERSES.length
           : doy % KJV_VERSES.length;
@@ -1244,11 +1357,13 @@
         document.getElementById('scripture-text').textContent = '\u201c' + v.text + '\u201d';
         document.getElementById('scripture-ref').textContent = v.ref + ' (KJV)';
       }
+
       function renderHeader() {
         var prof = state.activeProfile;
         document.getElementById('btn-prof-josh').classList.toggle('active', prof === 'josh');
         document.getElementById('btn-prof-bethany').classList.toggle('active', prof === 'bethany');
         document.getElementById('nav-spouse-label').textContent = displayName(spouseOf(prof));
+
         var dot = document.getElementById('sync-dot');
         var lbl = document.getElementById('sync-label');
         dot.className = 'status-dot';
@@ -1257,10 +1372,12 @@
         else if (ui.syncStatus === 'synced') { dot.classList.add('synced'); lbl.textContent = 'Synced'; }
         else if (ui.syncStatus === 'error') { dot.classList.add('error'); lbl.textContent = 'Sync Issue'; }
         else { lbl.textContent = 'Ready'; }
+
         document.querySelectorAll('.tab-btn').forEach(function (btn) {
           btn.classList.toggle('active', btn.dataset.tab === ui.tab);
         });
       }
+
       function shareLabels(topic) {
         var list = Array.isArray(topic.sharedWith) ? topic.sharedWith : [];
         if (list.length === 0) return '<span class="tag">Private</span>';
@@ -1272,6 +1389,7 @@
           return '';
         }).join('');
       }
+
       function getCheckIn(owner, topicId, date) {
         for (var i = 0; i < state.checkIns.length; i++) {
           var c = state.checkIns[i];
@@ -1279,11 +1397,13 @@
         }
         return null;
       }
+
       /* ---------------- View 1: My Check-In ---------------- */
       function renderCheckInView() {
         var container = document.getElementById('view-checkin');
         var owner = state.activeProfile;
         var activeTopics = state.topics.filter(function (t) { return t.owner === owner && !t.archived; });
+
         var html =
           '<div class="section-head">' +
             '<div>' +
@@ -1295,6 +1415,7 @@
               '<button type="button" class="btn btn-primary btn-sm" id="btn-quick-add-topic">+ Topic</button>' +
             '</div>' +
           '</div>';
+
         if (activeTopics.length === 0) {
           html +=
             '<div class="empty-state">' +
@@ -1307,6 +1428,7 @@
             var entry = getCheckIn(owner, t.id, state.selectedDate);
             var score = entry ? entry.score : 0;
             var note = entry ? entry.note : '';
+
             html += '<article class="topic-card' + (entry ? ' saved-state' : '') + '">';
             html += '<div class="topic-head">';
             html += '<div><h3 class="topic-name">' + escapeHtml(t.name) + '</h3>';
@@ -1314,6 +1436,7 @@
             html += '<div style="margin-top:4px;">' + shareLabels(t) + '</div></div>';
             html += '<span class="score-badge" style="' + (score ? ('background:' + scoreColor(score) + ';color:#fff;') : '') + '">' + (score ? (score + ' / 10') : 'Not rated') + '</span>';
             html += '</div>';
+
             html += '<div class="scale-grid">';
             for (var n = 1; n <= 10; n++) {
               var isSel = (score === n);
@@ -1332,11 +1455,13 @@
             html += '</article>';
           });
         }
+
         // Encouragements received (from spouse OR shared partners)
         var received = state.encouragements
           .filter(function (e) { return e.toOwner === owner; })
           .sort(function (a, b) { return (b.createdAt || b.date).localeCompare(a.createdAt || a.date); })
           .slice(0, 6);
+
         if (received.length > 0) {
           html += '<div class="divider"></div>';
           html += '<h3 class="section-title" style="font-size:0.95rem;margin-bottom:8px;">Recent Encouragement</h3>';
@@ -1348,7 +1473,9 @@
               '<p class="enc-msg">' + escapeHtml(enc.message) + '</p></div>';
           });
         }
+
         container.innerHTML = html;
+
         document.getElementById('checkin-date').addEventListener('change', function () {
           state.selectedDate = this.value || todayISO();
           saveState();
@@ -1358,6 +1485,7 @@
         if (addQ) addQ.addEventListener('click', function () { openTopicModal(null); });
         var addE = document.getElementById('btn-empty-add-topic');
         if (addE) addE.addEventListener('click', function () { openTopicModal(null); });
+
         container.querySelectorAll('[data-score-topic]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             var tid = this.dataset.scoreTopic;
@@ -1384,6 +1512,7 @@
           });
         });
       }
+
       /* ---------------- View 2: Spouse's View ---------------- */
       function renderSpouseView() {
         var container = document.getElementById('view-spouse');
@@ -1393,6 +1522,7 @@
         var spouseTopics = state.topics.filter(function (t) {
           return t.owner === spouse && !t.archived && (t.sharedWith || []).indexOf(me) !== -1;
         });
+
         var html =
           '<div class="section-head">' +
             '<div>' +
@@ -1401,6 +1531,7 @@
             '</div>' +
             '<input type="date" id="spouse-date" value="' + escapeHtml(state.selectedDate) + '" />' +
           '</div>';
+
         if (spouseTopics.length === 0) {
           html +=
             '<div class="empty-state">' +
@@ -1413,6 +1544,7 @@
             var latest = state.checkIns
               .filter(function (c) { return c.owner === spouse && c.topicId === t.id; })
               .sort(function (a, b) { return b.date.localeCompare(a.date); })[0];
+
             html += '<article class="topic-card' + (entry ? ' saved-state' : '') + '">';
             html += '<div class="topic-head"><div><h3 class="topic-name">' + escapeHtml(t.name) + '</h3>';
             if (t.description) html += '<div class="topic-desc">' + escapeHtml(t.description) + '</div>';
@@ -1429,6 +1561,7 @@
             html += '</article>';
           });
         }
+
         html += '<div class="divider"></div>';
         html += '<h3 class="section-title" style="font-size:0.96rem;margin-bottom:8px;">Leave Encouragement for ' + displayName(spouse) + '</h3>';
         html += '<div class="field"><label for="enc-topic-select">Topic (optional)</label><select id="enc-topic-select"><option value="">General encouragement</option>';
@@ -1438,10 +1571,12 @@
         html += '</select></div>';
         html += '<div class="field"><textarea id="enc-msg-input" placeholder="Write a word of grace, scripture, or prayer..."></textarea></div>';
         html += '<div class="row" style="justify-content:flex-end;margin-bottom:14px;"><button type="button" class="btn btn-amber btn-sm" id="btn-send-enc">Send Encouragement</button></div>';
+
         var thread = state.encouragements
           .filter(function (e) { return e.toOwner === spouse || e.toOwner === me; })
           .sort(function (a, b) { return (b.createdAt || b.date).localeCompare(a.createdAt || a.date); })
           .slice(0, 12);
+
         if (thread.length > 0) {
           html += '<h3 class="section-title" style="font-size:0.92rem;margin-bottom:8px;">Recent Notes</h3>';
           thread.forEach(function (enc) {
@@ -1453,7 +1588,9 @@
               '<p class="enc-msg">' + escapeHtml(enc.message) + '</p></div>';
           });
         }
+
         container.innerHTML = html;
+
         document.getElementById('spouse-date').addEventListener('change', function () {
           state.selectedDate = this.value || todayISO();
           saveState();
@@ -1471,6 +1608,7 @@
           });
         });
       }
+
       /* ---------------- View 3: Progress Charts (Pure Inline SVG) ---------------- */
       function renderChartsView() {
         var container = document.getElementById('view-charts');
@@ -1480,6 +1618,7 @@
           if (ui.chartScope === 'mine') return t.owner === me;
           return t.owner === me || (t.sharedWith || []).indexOf(me) !== -1;
         });
+
         if (ui.selectedTopicIds === null) {
           ui.selectedTopicIds = visibleTopics.map(function (t) { return t.id; });
         } else {
@@ -1490,6 +1629,7 @@
             ui.selectedTopicIds = visibleTopics.map(function (t) { return t.id; });
           }
         }
+
         var html =
           '<div class="section-head">' +
             '<div><h1 class="section-title">Progress Over Time</h1><div class="section-sub">Track every topic on a 0\u201310 scale by date.</div></div>' +
@@ -1506,6 +1646,7 @@
               '</select>' +
             '</div>' +
           '</div>';
+
         if (visibleTopics.length === 0) {
           html += '<div class="empty-state"><h3 class="empty-title">No topics to chart yet</h3><p class="empty-text">Add topics and log check-ins to see progress lines appear here.</p><button type="button" class="btn btn-primary" id="btn-chart-add-topic">Add Topic</button></div>';
           container.innerHTML = html;
@@ -1514,6 +1655,7 @@
           if (ab) ab.addEventListener('click', function () { openTopicModal(null); });
           return;
         }
+
         html += '<div class="pill-list">';
         visibleTopics.forEach(function (t, idx) {
           var color = CHART_COLORS[idx % CHART_COLORS.length];
@@ -1523,6 +1665,7 @@
             '<span class="color-dot" style="background:' + color + ';opacity:' + (isOn ? '1' : '0.3') + ';"></span>' + escapeHtml(lbl) + '</button>';
         });
         html += '</div>';
+
         var cutoff = null;
         if (ui.chartRange !== 'all') {
           var cd = new Date();
@@ -1532,19 +1675,23 @@
         var selSet = {};
         ui.selectedTopicIds.forEach(function (id) { selSet[id] = true; });
         var points = state.checkIns.filter(function (c) { return selSet[c.topicId] && (!cutoff || c.date >= cutoff); });
+
         if (points.length === 0) {
           html += '<div class="empty-state"><h3 class="empty-title">No check-in entries in this range</h3><p class="empty-text">Log a check-in or widen the date range to plot your progress.</p></div>';
           container.innerHTML = html;
           wireChartControls(container);
           return;
         }
+
         var dateMap = {};
         points.forEach(function (p) { dateMap[p.date] = true; });
         var dates = Object.keys(dateMap).sort();
+
         var W = 640, H = 250, padL = 34, padR = 16, padT = 16, padB = 34;
         var plotW = W - padL - padR, plotH = H - padT - padB;
         function xFor(i) { return dates.length <= 1 ? (padL + plotW / 2) : (padL + (i / (dates.length - 1)) * plotW); }
         function yFor(v) { return padT + plotH - (v / 10) * plotH; }
+
         var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Progress chart 0 to 10">';
         for (var yv = 0; yv <= 10; yv++) {
           var yy = yFor(yv).toFixed(1);
@@ -1576,14 +1723,17 @@
           });
         });
         svg += '</svg>';
+
         var sum = 0, high = 0;
         points.forEach(function (p) { sum += p.score; if (p.score > high) high = p.score; });
+
         html += '<div class="chart-wrap">' + svg + '</div>';
         html += '<div class="chart-tooltip" id="chart-tooltip">Tap or hover any dot to inspect date, score, and note.</div>';
         html += '<div class="stats-row">' +
           '<div class="stat-box"><div class="stat-val">' + (sum / points.length).toFixed(1) + '</div><div class="stat-lbl">Avg Score</div></div>' +
           '<div class="stat-box"><div class="stat-val">' + high + '</div><div class="stat-lbl">Highest</div></div>' +
           '<div class="stat-box"><div class="stat-val">' + points.length + '</div><div class="stat-lbl">Entries</div></div></div>';
+
         container.innerHTML = html;
         wireChartControls(container);
         var tip = document.getElementById('chart-tooltip');
@@ -1601,6 +1751,7 @@
           c.addEventListener('mouseenter', show);
         });
       }
+
       function wireChartControls(container) {
         container.querySelectorAll('[data-scope]').forEach(function (b) {
           b.addEventListener('click', function () { ui.chartScope = this.dataset.scope; ui.selectedTopicIds = null; renderChartsView(); });
@@ -1620,6 +1771,7 @@
           });
         });
       }
+
       /* ---------------- View 4: Manage Topics ---------------- */
       function renderTopicsView() {
         var container = document.getElementById('view-topics');
@@ -1627,6 +1779,7 @@
         var myTopics = state.topics.filter(function (t) { return t.owner === owner; });
         var visible = ui.showArchived ? myTopics : myTopics.filter(function (t) { return !t.archived; });
         var archCount = myTopics.filter(function (t) { return t.archived; }).length;
+
         var html =
           '<div class="section-head">' +
             '<div><h1 class="section-title">' + displayName(owner) + '\u2019s Topics</h1><div class="section-sub">Control topic names and exact per-topic sharing permissions.</div></div>' +
@@ -1635,6 +1788,7 @@
               '<button type="button" class="btn btn-primary btn-sm" id="btn-manage-add">+ Add Topic</button>' +
             '</div>' +
           '</div>';
+
         if (visible.length === 0) {
           html += '<div class="empty-state"><h3 class="empty-title">No topics configured yet</h3><p class="empty-text">Add your own independent topics and pick exactly who can view each one.</p><button type="button" class="btn btn-primary" id="btn-manage-empty-add">Add Topic</button></div>';
         } else {
@@ -1653,6 +1807,7 @@
               '</div></div>';
           });
         }
+
         container.innerHTML = html;
         var a1 = document.getElementById('btn-manage-add'); if (a1) a1.addEventListener('click', function () { openTopicModal(null); });
         var a2 = document.getElementById('btn-manage-empty-add'); if (a2) a2.addEventListener('click', function () { openTopicModal(null); });
@@ -1667,10 +1822,12 @@
           });
         });
       }
+
       /* ---------------- View 5: Accountability Partners Manager ---------------- */
       function renderPartnersView() {
         var container = document.getElementById('view-partners');
         var partnerLink = 'partner-view.html' + (state.syncUrl ? ('?api=' + encodeURIComponent(state.syncUrl)) : '');
+
         var html =
           '<div class="section-head">' +
             '<div>' +
@@ -1679,6 +1836,7 @@
             '</div>' +
             '<button type="button" class="btn btn-primary btn-sm" id="btn-add-partner">+ Add Partner</button>' +
           '</div>';
+
         if (state.partners.length === 0) {
           html +=
             '<div class="empty-state" style="margin-bottom:14px;">' +
@@ -1703,6 +1861,7 @@
               '</div></div>';
           });
         }
+
         html += '<div class="divider"></div>';
         html += '<div class="field"><label>Shareable Partner Viewer Link</label>' +
           '<p class="help-text" style="margin-bottom:8px;">Host <code>partner-view.html</code> (e.g., Netlify) and share this link with your partner. Their PIN unlocks only their shared topics — Bethany\u2019s data stays 100% hidden unless she explicitly shares a topic with them.</p>' +
@@ -1710,7 +1869,9 @@
           '<div class="row" style="margin-top:8px;">' +
             '<button type="button" class="btn btn-sm btn-primary" id="btn-copy-partner-link">Copy Link Query</button>' +
           '</div></div>';
+
         container.innerHTML = html;
+
         var ap1 = document.getElementById('btn-add-partner'); if (ap1) ap1.addEventListener('click', function () { openPartnerModal(null); });
         var ap2 = document.getElementById('btn-empty-add-partner'); if (ap2) ap2.addEventListener('click', function () { openPartnerModal(null); });
         document.getElementById('btn-copy-partner-link').addEventListener('click', function () {
@@ -1728,6 +1889,7 @@
           });
         });
       }
+
       /* ---------------- Remote Sync & CRUD ---------------- */
       function postRemote(payload) {
         if (!state.syncUrl) return Promise.resolve(null);
@@ -1750,6 +1912,7 @@
           })
           .catch(function () { ui.syncStatus = 'error'; renderHeader(); return null; });
       }
+
       function saveCheckInEntry(owner, topicId, date, score, note) {
         var existing = getCheckIn(owner, topicId, date);
         var now = new Date().toISOString();
@@ -1763,11 +1926,13 @@
         saveState(); renderAll(); showToast('Saved ' + score + '/10 for ' + date);
         postRemote({ action: 'save_checkin', owner: owner, pinHash: state.profiles[owner].pinHash || '', checkIn: record });
       }
+
       function deleteCheckInEntry(owner, ciId) {
         state.checkIns = state.checkIns.filter(function (c) { return c.id !== ciId; });
         saveState(); renderAll(); showToast('Entry cleared');
         postRemote({ action: 'delete_checkin', owner: owner, pinHash: state.profiles[owner].pinHash || '', checkInId: ciId });
       }
+
       function saveTopicRecord(topicId, name, description, sharedWith) {
         var owner = state.activeProfile;
         var now = new Date().toISOString();
@@ -1783,6 +1948,7 @@
         saveState(); renderAll(); showToast(topicId ? 'Topic updated' : 'Topic added');
         if (record) postRemote({ action: 'save_topic', owner: owner, pinHash: state.profiles[owner].pinHash || '', topic: record });
       }
+
       function toggleArchiveTopic(topicId) {
         var owner = state.activeProfile;
         var t = state.topics.find(function (x) { return x.id === topicId && x.owner === owner; });
@@ -1791,6 +1957,7 @@
         saveState(); renderAll(); showToast(t.archived ? 'Topic archived' : 'Topic restored');
         postRemote({ action: 'save_topic', owner: owner, pinHash: state.profiles[owner].pinHash || '', topic: t });
       }
+
       function deleteTopic(owner, topicId) {
         state.topics = state.topics.filter(function (t) { return !(t.id === topicId && t.owner === owner); });
         state.checkIns = state.checkIns.filter(function (c) { return !(c.topicId === topicId && c.owner === owner); });
@@ -1798,6 +1965,7 @@
         saveState(); renderAll(); showToast('Topic deleted');
         postRemote({ action: 'delete_topic', owner: owner, pinHash: state.profiles[owner].pinHash || '', topicId: topicId });
       }
+
       function savePartnerRecord(partnerId, name, rawPin) {
         var owner = state.activeProfile;
         var now = new Date().toISOString();
@@ -1816,6 +1984,7 @@
         saveState(); renderAll(); showToast(partnerId ? 'Partner updated' : 'Partner added');
         if (record) postRemote({ action: 'save_partner', owner: owner, pinHash: state.profiles[owner].pinHash || '', partner: record });
       }
+
       function togglePartnerActive(partnerId) {
         var owner = state.activeProfile;
         var p = state.partners.find(function (x) { return x.id === partnerId; });
@@ -1825,6 +1994,7 @@
         saveState(); renderAll(); showToast(p.active ? 'Partner activated' : 'Partner paused');
         postRemote({ action: 'save_partner', owner: owner, pinHash: state.profiles[owner].pinHash || '', partner: p });
       }
+
       function deletePartner(partnerId) {
         var owner = state.activeProfile;
         state.partners = state.partners.filter(function (p) { return p.id !== partnerId; });
@@ -1834,17 +2004,20 @@
         saveState(); renderAll(); showToast('Partner removed');
         postRemote({ action: 'delete_partner', owner: owner, pinHash: state.profiles[owner].pinHash || '', partnerId: partnerId });
       }
+
       function saveEncouragement(fromOwner, toOwner, date, topicId, message) {
         var record = { id: uid('en'), fromOwner: fromOwner, fromName: displayName(fromOwner), toOwner: toOwner, date: date, topicId: topicId, message: message, createdAt: new Date().toISOString() };
         state.encouragements.push(record);
         saveState(); renderAll(); showToast('Encouragement sent');
         postRemote({ action: 'save_encouragement', owner: fromOwner, pinHash: state.profiles[fromOwner].pinHash || '', encouragement: record });
       }
+
       function deleteEncouragement(owner, encId) {
         state.encouragements = state.encouragements.filter(function (e) { return e.id !== encId; });
         saveState(); renderAll(); showToast('Note removed');
         postRemote({ action: 'delete_encouragement', owner: owner, pinHash: state.profiles[owner].pinHash || '', encId: encId });
       }
+
       function syncFullNow(showFeedback) {
         if (!state.syncUrl) { if (showFeedback) showToast('Paste your /exec URL first.', true); return Promise.resolve(); }
         var statusEl = document.getElementById('sync-status-msg');
@@ -1873,16 +2046,19 @@
           }
         });
       }
+
       /* ---------------- Modals ---------------- */
       function openTopicModal(topicId) {
         var owner = state.activeProfile;
         var spouse = spouseOf(owner);
         var modal = document.getElementById('modal-topic');
         var existing = topicId ? state.topics.find(function (x) { return x.id === topicId && x.owner === owner; }) : null;
+
         document.getElementById('modal-topic-title').textContent = existing ? 'Edit Topic & Sharing' : ('Add Topic for ' + displayName(owner));
         document.getElementById('topic-edit-id').value = existing ? existing.id : '';
         document.getElementById('topic-name-input').value = existing ? existing.name : '';
         document.getElementById('topic-desc-input').value = existing ? (existing.description || '') : '';
+
         var currentShared = existing ? (existing.sharedWith || []) : [spouse];
         var listEl = document.getElementById('topic-share-list');
         var html = '<label class="share-check-row"><span>' + displayName(spouse) + ' (Spouse)</span>' +
@@ -1896,9 +2072,11 @@
           html += '<div class="help-text" style="margin-top:2px;">Add outside partners in the <strong>Partners</strong> tab to share individual topics with them.</div>';
         }
         listEl.innerHTML = html;
+
         modal.classList.add('open');
         setTimeout(function () { document.getElementById('topic-name-input').focus(); }, 60);
       }
+
       function openPartnerModal(partnerId) {
         var existing = partnerId ? state.partners.find(function (p) { return p.id === partnerId; }) : null;
         document.getElementById('modal-partner-title').textContent = existing ? 'Edit Accountability Partner' : 'Add Accountability Partner';
@@ -1909,16 +2087,19 @@
         document.getElementById('modal-partner').classList.add('open');
         setTimeout(function () { document.getElementById('partner-name-input').focus(); }, 60);
       }
+
       function confirmDialog(message, onConfirm) {
         document.getElementById('modal-confirm-msg').textContent = message;
         ui.confirmCallback = onConfirm;
         document.getElementById('modal-confirm').classList.add('open');
       }
+
       function openSyncModal() {
         document.getElementById('sync-url-input').value = state.syncUrl || '';
         document.getElementById('sync-status-msg').textContent = state.syncUrl
           ? ('Last synced: ' + (state.lastSyncAt ? new Date(state.lastSyncAt).toLocaleString() : 'Not yet synced'))
           : 'Currently running offline in browser storage.';
+
         var me = state.activeProfile;
         var hasPin = Boolean(state.profiles[me].pinHash);
         document.getElementById('pin-manage-label').textContent = displayName(me) + '\u2019s Profile PIN';
@@ -1929,6 +2110,7 @@
         document.getElementById('pin-new-input').value = '';
         document.getElementById('modal-sync').classList.add('open');
       }
+
       function attemptSwitchProfile(target) {
         if (target === state.activeProfile) return;
         if (!state.profiles[target].pinHash || ui.unlockedProfiles[target]) {
@@ -1940,6 +2122,7 @@
         document.getElementById('pin-unlock-input').value = '';
         document.getElementById('modal-pin').classList.add('open');
       }
+
       /* ---------------- Master Render ---------------- */
       function renderAll() {
         renderHeader();
@@ -1949,12 +2132,14 @@
         document.getElementById('view-charts').classList.toggle('hidden', ui.tab !== 'charts');
         document.getElementById('view-topics').classList.toggle('hidden', ui.tab !== 'topics');
         document.getElementById('view-partners').classList.toggle('hidden', ui.tab !== 'partners');
+
         if (ui.tab === 'checkin') renderCheckInView();
         else if (ui.tab === 'spouse') renderSpouseView();
         else if (ui.tab === 'charts') renderChartsView();
         else if (ui.tab === 'topics') renderTopicsView();
         else if (ui.tab === 'partners') renderPartnersView();
       }
+
       /* ---------------- Global Events ---------------- */
       document.getElementById('nature-hero').addEventListener('click', function (ev) {
         if (ev.target.closest('button')) return;
@@ -1972,13 +2157,16 @@
         state.wallpaperOverride = (cur + 1) % SCENES.length;
         saveState(); renderHero();
       });
+
       document.getElementById('btn-prof-josh').addEventListener('click', function () { attemptSwitchProfile('josh'); });
       document.getElementById('btn-prof-bethany').addEventListener('click', function () { attemptSwitchProfile('bethany'); });
       document.querySelectorAll('.tab-btn').forEach(function (btn) {
         btn.addEventListener('click', function () { ui.tab = this.dataset.tab; renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
       });
+
       document.getElementById('btn-open-sync').addEventListener('click', openSyncModal);
       document.getElementById('btn-sync-close').addEventListener('click', function () { document.getElementById('modal-sync').classList.remove('open'); });
+
       document.getElementById('btn-topic-cancel').addEventListener('click', function () { document.getElementById('modal-topic').classList.remove('open'); });
       document.getElementById('btn-topic-save').addEventListener('click', function () {
         var name = document.getElementById('topic-name-input').value.trim();
@@ -1990,6 +2178,7 @@
         document.getElementById('modal-topic').classList.remove('open');
         saveTopicRecord(editId || null, name, desc, sharedWith);
       });
+
       document.getElementById('btn-partner-cancel').addEventListener('click', function () { document.getElementById('modal-partner').classList.remove('open'); });
       document.getElementById('btn-partner-save').addEventListener('click', function () {
         var editId = document.getElementById('partner-edit-id').value;
@@ -2001,11 +2190,13 @@
         document.getElementById('modal-partner').classList.remove('open');
         savePartnerRecord(editId || null, name, pin);
       });
+
       document.getElementById('btn-confirm-cancel').addEventListener('click', function () { ui.confirmCallback = null; document.getElementById('modal-confirm').classList.remove('open'); });
       document.getElementById('btn-confirm-ok').addEventListener('click', function () {
         var cb = ui.confirmCallback; ui.confirmCallback = null; document.getElementById('modal-confirm').classList.remove('open');
         if (cb) cb();
       });
+
       document.getElementById('btn-pin-cancel').addEventListener('click', function () { ui.pendingProfileSwitch = null; document.getElementById('modal-pin').classList.remove('open'); });
       document.getElementById('btn-pin-submit').addEventListener('click', function () {
         var target = ui.pendingProfileSwitch; if (!target) return;
@@ -2014,6 +2205,7 @@
           saveState(); document.getElementById('modal-pin').classList.remove('open'); renderAll();
         } else { showToast('Incorrect PIN.', true); }
       });
+
       document.getElementById('btn-sync-save-test').addEventListener('click', function () {
         var url = document.getElementById('sync-url-input').value.trim();
         if (!url || url.indexOf('https://') !== 0) { showToast('Enter a valid https:// /exec URL.', true); return; }
@@ -2034,6 +2226,7 @@
         document.getElementById('sync-status-msg').textContent = 'Disconnected (offline mode).';
         renderHeader(); showToast('Disconnected');
       });
+
       document.getElementById('btn-pin-save').addEventListener('click', function () {
         var me = state.activeProfile, hasPin = Boolean(state.profiles[me].pinHash);
         var cur = document.getElementById('pin-current-input').value.trim();
@@ -2051,6 +2244,7 @@
         state.profiles[me].pinHash = ''; saveState(); openSyncModal(); showToast('PIN removed');
         postRemote({ action: 'set_pin', owner: me, currentPinHash: oldHash, newPinHash: '' });
       });
+
       document.getElementById('btn-export-json').addEventListener('click', function () {
         var blob = new Blob([JSON.stringify({ app: 'Steadfast Accountability', exportedAt: new Date().toISOString(), partners: state.partners, topics: state.topics, checkIns: state.checkIns, encouragements: state.encouragements }, null, 2)], { type: 'application/json' });
         var url = URL.createObjectURL(blob), a = document.createElement('a');
@@ -2074,6 +2268,7 @@
         };
         reader.readAsText(file); this.value = '';
       });
+
       document.getElementById('btn-wall-auto').addEventListener('click', function () { state.wallpaperOverride = null; saveState(); renderHero(); showToast('Daily scene active'); });
       document.getElementById('btn-wall-prev').addEventListener('click', function () {
         var cur = state.wallpaperOverride !== null ? state.wallpaperOverride : dayOfYear(new Date());
@@ -2083,12 +2278,21 @@
         var cur = state.wallpaperOverride !== null ? state.wallpaperOverride : dayOfYear(new Date());
         state.wallpaperOverride = (cur + 1) % SCENES.length; saveState(); renderHero();
       });
+
       document.querySelectorAll('.modal-backdrop').forEach(function (bd) {
         bd.addEventListener('click', function (ev) { if (ev.target === bd) bd.classList.remove('open'); });
       });
+
       renderAll();
       if (state.syncUrl) syncFullNow(false);
     })();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+      });
+    }
   </script>
 </body>
 </html>
