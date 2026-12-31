@@ -8,9 +8,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TRUSSTED Hours" />
   <title>TRUSSTED LLC — Contractor Hours</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='26' fill='%230d0f12'/%3E%3Crect x='6' y='6' width='116' height='116' rx='22' fill='none' stroke='%23f59e0b' stroke-width='6'/%3E%3Cpath d='M28 52 L64 26 L100 52' fill='none' stroke='%23f59e0b' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='64' y='96' text-anchor='middle' font-family='system-ui,sans-serif' font-size='52' font-weight='800' fill='%23f59e0b'%3ET%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='26' fill='%230d0f12'/%3E%3Crect x='6' y='6' width='116' height='116' rx='22' fill='none' stroke='%23f59e0b' stroke-width='6'/%3E%3Cpath d='M28 52 L64 26 L100 52' fill='none' stroke='%23f59e0b' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ctext x='64' y='96' text-anchor='middle' font-family='system-ui,sans-serif' font-size='52' font-weight='800' fill='%23f59e0b'%3ET%3C/text%3E%3C/svg%3E" />
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22TRUSSTED%20Contractor%20Hours%22%2C%22short_name%22%3A%22Hours%22%2C%22start_url%22%3A%22.%2Fcontractor-hours.html%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230d0f12%22%2C%22theme_color%22%3A%22%230d0f12%22%7D" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./contractor-icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./contractor-icon-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./contractor-apple-touch-icon.png" />
+  <link rel="manifest" href="./contractor-manifest.json" />
   <style>
     :root {
       --bg: #0d0f12;
@@ -349,6 +350,78 @@
     .modal-inline-banner.err { background: var(--red-bg); color: var(--red); border: 1px solid var(--red); }
     .modal-inline-banner.warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--amber); }
 
+
+    /* v4 Additions: Compliance badges & unpaid entry edit/delete */
+    .badge-active { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .badge-expiring { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-expired { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .badge-missing { background: rgba(156, 163, 175, 0.14); color: var(--muted); border: 1px dashed var(--border); }
+    html[data-theme="light"] .badge-active { background: #dcfce7; color: #166534; border-color: #16a34a; }
+    html[data-theme="light"] .badge-expiring { background: #fef3c7; color: #92400e; border-color: #d97706; }
+    html[data-theme="light"] .badge-expired { background: #fee2e2; color: #991b1b; border-color: #dc2626; }
+    .comp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 440px) { .comp-grid { grid-template-columns: 1fr; } }
+    .comp-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .comp-box-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .comp-link {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--amber);
+      text-decoration: none;
+    }
+    .comp-link:hover { text-decoration: underline; }
+    .entry-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      align-items: center;
+    }
+    .locked-note {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 99990;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: min(96vw, 460px);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
   </style>
 </head>
 <body>
@@ -479,7 +552,79 @@
           <div class="empty">No hours logged yet.</div>
         </div>
       </section>
+
+      <section class="card" id="complianceCard">
+        <h2>
+          <span>Compliance / Docs</span>
+          <span class="muted" style="font-size:12px;font-weight:600;">COI &amp; Workers&#39; Comp</span>
+        </h2>
+        <div class="comp-grid">
+          <div class="comp-box">
+            <div class="comp-box-title">COI (Insurance)</div>
+            <div id="compCoiStatus"><span class="badge badge-missing">Missing</span></div>
+          </div>
+          <div class="comp-box">
+            <div class="comp-box-title">Workers&#39; Comp Waiver</div>
+            <div id="compWcStatus"><span class="badge badge-missing">Missing</span></div>
+          </div>
+        </div>
+
+        <div class="inline-add" style="border-style:solid;border-color:var(--border);margin-top:0;">
+          <div style="font-size:14px;font-weight:800;margin-bottom:10px;">Upload Replacement Document</div>
+          <div class="field">
+            <label for="compDocType">Document Type</label>
+            <select id="compDocType">
+              <option value="COI">COI (Certificate of Insurance)</option>
+              <option value="WC_WAIVER">Workers&#39; Comp Waiver</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="compExpDate">Expiration Date * (required)</label>
+            <input id="compExpDate" type="date" />
+            <p class="hint">Enter the policy or waiver expiration date printed on the document.</p>
+          </div>
+          <div class="field">
+            <label for="compFileInput">File (PDF, JPG, PNG, HEIC, DOC, DOCX &mdash; max 15 MB)</label>
+            <input id="compFileInput" type="file" accept=".pdf,.jpg,.jpeg,.png,.heic,.heif,.doc,.docx" />
+          </div>
+          <div class="field">
+            <label for="compNotes">Notes (optional)</label>
+            <input id="compNotes" type="text" placeholder="Carrier or policy note" />
+          </div>
+          <button type="button" class="btn-primary" id="btnUploadCompliance" style="min-height:46px;font-size:15px;">Upload Document</button>
+        </div>
+      </section>
     </main>
+  </div>
+
+
+  <div id="ctrEditModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <strong style="font-size:16px;">Edit Unpaid Hours Entry</strong>
+        <button type="button" class="btn-secondary btn-sm" id="btnCloseCtrEdit">&times;</button>
+      </div>
+      <div class="field">
+        <label for="ctrEditDate">Date</label>
+        <input id="ctrEditDate" type="date" />
+      </div>
+      <div class="field">
+        <label for="ctrEditJob">Job</label>
+        <select id="ctrEditJob"></select>
+      </div>
+      <div class="field">
+        <label for="ctrEditHours">Hours Worked</label>
+        <input id="ctrEditHours" type="number" step="0.25" min="0.25" max="24" inputmode="decimal" />
+      </div>
+      <div class="field">
+        <label for="ctrEditDesc">What I Did Today</label>
+        <textarea id="ctrEditDesc" rows="3"></textarea>
+      </div>
+      <div class="row">
+        <button type="button" class="btn-secondary" id="btnCancelCtrEdit">Cancel</button>
+        <button type="button" class="btn-primary" id="btnSaveCtrEdit" style="min-height:44px;font-size:15px;">Save Changes</button>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -501,7 +646,9 @@
       allJobs: [],
       hours: [],
       summary: null,
-      queue: []
+      queue: [],
+      compliance: null,
+      editingEntryId: ""
     };
 
     const el = (id) => document.getElementById(id);
@@ -586,7 +733,8 @@
         contractor: state.contractor,
         activeJobs: state.activeJobs,
         allJobs: state.allJobs,
-        hours: state.hours
+        hours: state.hours,
+        compliance: state.compliance
       });
     }
 
@@ -739,9 +887,42 @@
           </div>
           <div class="entry-meta">${escapeHtml(h.date)} • <strong>${hrs.toFixed(2)} hrs</strong>${rateTxt}</div>
           <div class="entry-desc">${escapeHtml(h.description || "")}</div>
+          ${isPaid
+            ? `<div class="locked-note">Paid &amp; locked — contact Josh (Admin) for any changes.</div>`
+            : `<div class="entry-actions">
+                <button type="button" class="btn-secondary btn-sm" data-ctr-edit="${escapeHtml(h.entryId)}">Edit</button>
+                <button type="button" class="btn-danger btn-sm" data-ctr-del="${escapeHtml(h.entryId)}">Delete</button>
+              </div>`}
         `;
         list.appendChild(div);
       });
+      list.querySelectorAll("[data-ctr-edit]").forEach((btn) => {
+        btn.addEventListener("click", () => openCtrEditModal(btn.getAttribute("data-ctr-edit")));
+      });
+      list.querySelectorAll("[data-ctr-del]").forEach((btn) => {
+        btn.addEventListener("click", () => deleteUnpaidEntry(btn.getAttribute("data-ctr-del")));
+      });
+    }
+
+    function renderComplianceSlot(targetId, doc) {
+      const box = el(targetId);
+      if (!box) return;
+      const d = doc || { status: "missing", expirationDate: "", driveFileUrl: "", fileName: "" };
+      const st = String(d.status || "missing").toLowerCase();
+      let cls = "badge-missing";
+      let label = "Missing";
+      if (st === "active") { cls = "badge-active"; label = "Active"; }
+      else if (st === "expiring") { cls = "badge-expiring"; label = "Expiring ≤ 30d"; }
+      else if (st === "expired") { cls = "badge-expired"; label = "Expired"; }
+      const expHtml = d.expirationDate ? `<div class="hint" style="margin-top:6px;">Exp: <strong>${escapeHtml(d.expirationDate)}</strong></div>` : `<div class="hint" style="margin-top:6px;">No file on record yet.</div>`;
+      const linkHtml = d.driveFileUrl ? `<a class="comp-link" href="${escapeHtml(d.driveFileUrl)}" target="_blank" rel="noopener">View File &nearr;</a>` : "";
+      box.innerHTML = `<span class="badge ${cls}">${label}</span>${expHtml}${linkHtml}`;
+    }
+
+    function renderCompliance() {
+      const comp = state.compliance || {};
+      renderComplianceSlot("compCoiStatus", comp.coi);
+      renderComplianceSlot("compWcStatus", comp.wcWaiver);
     }
 
     function renderPortal() {
@@ -754,6 +935,7 @@
       renderManageJobs();
       renderQueue();
       renderHours();
+      renderCompliance();
       updateOfflineBanner();
     }
 
@@ -787,6 +969,7 @@
         state.allJobs = data.allJobs || data.activeJobs || [];
         state.hours = data.hours || [];
         state.summary = data.summary || null;
+        state.compliance = data.compliance || null;
         localStorage.setItem(STORAGE_KEYS.url, state.apiUrl);
         localStorage.setItem(STORAGE_KEYS.pin, state.pin);
         saveCache();
@@ -801,6 +984,7 @@
           state.allJobs = cached.allJobs || [];
           state.hours = cached.hours || [];
           state.summary = cached.summary || null;
+          state.compliance = cached.compliance || null;
           renderPortal();
           updateOfflineBanner();
         } else {
@@ -820,6 +1004,8 @@
         state.activeJobs = data.activeJobs || [];
         state.allJobs = data.allJobs || data.activeJobs || [];
         state.hours = data.hours || [];
+        state.summary = data.summary || state.summary;
+        state.compliance = data.compliance || state.compliance;
         saveCache();
         renderPortal();
         if (!quiet) showBanner("Hours refreshed.", "ok");
@@ -982,6 +1168,151 @@
       }
     }
 
+
+    function openCtrEditModal(entryId) {
+      const entry = (state.hours || []).find((h) => String(h.entryId) === String(entryId));
+      if (!entry) return;
+      if (String(entry.status || "unpaid").toLowerCase() === "paid") {
+        showBanner("Paid entries are locked. Contact Josh (Admin) for changes.", "warn");
+        return;
+      }
+      state.editingEntryId = entry.entryId;
+      el("ctrEditDate").value = String(entry.date || "").slice(0, 10);
+      const sel = el("ctrEditJob");
+      sel.innerHTML = (state.allJobs.length ? state.allJobs : state.activeJobs)
+        .map((j) => `<option value="${escapeHtml(j.jobId)}">${escapeHtml(j.jobName)}</option>`).join("");
+      sel.value = entry.jobId || "";
+      el("ctrEditHours").value = Number(entry.hours || 0);
+      el("ctrEditDesc").value = entry.description || "";
+      el("ctrEditModal").classList.add("open");
+    }
+
+    function closeCtrEditModal() {
+      state.editingEntryId = "";
+      el("ctrEditModal").classList.remove("open");
+    }
+
+    async function saveCtrEditEntry() {
+      if (!state.editingEntryId) return;
+      const hours = Number(el("ctrEditHours").value);
+      const description = el("ctrEditDesc").value.trim();
+      if (!isFinite(hours) || hours <= 0 || hours > 24) {
+        showBanner("Enter hours between 0.25 and 24.", "err");
+        return;
+      }
+      if (!description) {
+        showBanner("Please enter a short note about what you did.", "err");
+        return;
+      }
+      const sel = el("ctrEditJob");
+      const jobId = sel.value;
+      const jobName = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : "";
+      el("btnSaveCtrEdit").disabled = true;
+      try {
+        await apiPost({
+          action: "contractor_edit_hours",
+          pin: state.pin,
+          entry: {
+            entryId: state.editingEntryId,
+            date: el("ctrEditDate").value,
+            jobId,
+            jobName,
+            hours,
+            description
+          }
+        });
+        closeCtrEditModal();
+        showBanner("Entry updated.", "ok");
+        await refreshData(true);
+      } catch (err) {
+        showBanner(err.message || "Could not update entry.", "err");
+      } finally {
+        el("btnSaveCtrEdit").disabled = false;
+      }
+    }
+
+    async function deleteUnpaidEntry(entryId) {
+      const entry = (state.hours || []).find((h) => String(h.entryId) === String(entryId));
+      if (!entry) return;
+      if (String(entry.status || "unpaid").toLowerCase() === "paid") {
+        showBanner("Paid entries are locked. Contact Josh (Admin).", "warn");
+        return;
+      }
+      if (!confirm("Delete this unpaid hours entry?")) return;
+      try {
+        await apiPost({
+          action: "contractor_delete_hours",
+          pin: state.pin,
+          entryId: entryId
+        });
+        showBanner("Entry deleted.", "ok");
+        await refreshData(true);
+      } catch (err) {
+        showBanner(err.message || "Could not delete entry.", "err");
+      }
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => reject(new Error("Could not read file."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadComplianceDoc() {
+      const docType = el("compDocType").value;
+      const expDate = (el("compExpDate").value || "").trim();
+      const fileInput = el("compFileInput");
+      const file = fileInput.files && fileInput.files[0];
+      const notes = el("compNotes").value.trim();
+
+      if (!expDate) {
+        showBanner("Please enter the manual expiration date.", "err");
+        return;
+      }
+      if (!file) {
+        showBanner("Please choose a file to upload.", "err");
+        return;
+      }
+      if (file.size > 15 * 1024 * 1024) {
+        showBanner("File is larger than 15 MB.", "err");
+        return;
+      }
+      if (!navigator.onLine) {
+        showBanner("You need signal to upload compliance documents.", "warn");
+        return;
+      }
+
+      el("btnUploadCompliance").disabled = true;
+      showBanner("Uploading document...", "warn");
+      try {
+        const base64 = await fileToBase64(file);
+        const data = await apiPost({
+          action: "compliance_upload",
+          pin: state.pin,
+          docType,
+          expirationDate: expDate,
+          fileName: file.name,
+          mimeType: file.type || "application/octet-stream",
+          fileBase64: base64,
+          notes
+        });
+        state.compliance = data.compliance || state.compliance;
+        saveCache();
+        renderCompliance();
+        fileInput.value = "";
+        el("compNotes").value = "";
+        el("compExpDate").value = "";
+        showBanner("Document uploaded successfully!", "ok");
+      } catch (err) {
+        showBanner(err.message || "Upload failed.", "err");
+      } finally {
+        el("btnUploadCompliance").disabled = false;
+      }
+    }
+
     function signOut() {
       localStorage.removeItem(STORAGE_KEYS.pin);
       localStorage.removeItem(STORAGE_KEYS.cache);
@@ -1005,6 +1336,13 @@
     el("btnRefresh").addEventListener("click", () => refreshData(false));
     el("btnFlushQueue").addEventListener("click", () => flushQueue(false));
     el("btnSubmitHours").addEventListener("click", submitHours);
+    el("btnUploadCompliance").addEventListener("click", uploadComplianceDoc);
+    el("btnCloseCtrEdit").addEventListener("click", closeCtrEditModal);
+    el("btnCancelCtrEdit").addEventListener("click", closeCtrEditModal);
+    el("btnSaveCtrEdit").addEventListener("click", saveCtrEditEntry);
+    el("ctrEditModal").addEventListener("click", (e) => {
+      if (e.target === e.currentTarget) closeCtrEditModal();
+    });
 
     el("jobSelect").addEventListener("change", () => {
       if (el("jobSelect").value === "__NEW_JOB__") {
@@ -1079,6 +1417,12 @@
     updateOfflineBanner();
     if (state.apiUrl && state.pin) {
       signIn(true);
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./contractor-sw.js", { scope: "./contractor-hours.html" }).catch(() => {});
+      });
     }
   </script>
 </body>

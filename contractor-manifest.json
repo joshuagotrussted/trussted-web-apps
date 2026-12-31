@@ -1,0 +1,32 @@
+{
+  "id": "./contractor-hours.html",
+  "name": "TRUSSTED Contractor Hours",
+  "short_name": "Hours",
+  "description": "TRUSSTED LLC 1099 Contractor Hours & Compliance Portal.",
+  "start_url": "./contractor-hours.html",
+  "scope": "./contractor-hours.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#111827",
+  "theme_color": "#0d0f12",
+  "icons": [
+    {
+      "src": "./contractor-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./contractor-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./contractor-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -8,9 +8,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Eckelbarger" />
   <title>Eckelbarger</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='26' fill='%230d0f12'/%3E%3Crect x='6' y='6' width='116' height='116' rx='22' fill='none' stroke='%23f59e0b' stroke-width='6'/%3E%3Ctext x='64' y='88' text-anchor='middle' font-family='system-ui,sans-serif' font-size='70' font-weight='900' fill='%23f59e0b'%3EE%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='26' fill='%230d0f12'/%3E%3Crect x='6' y='6' width='116' height='116' rx='22' fill='none' stroke='%23f59e0b' stroke-width='6'/%3E%3Ctext x='64' y='88' text-anchor='middle' font-family='system-ui,sans-serif' font-size='70' font-weight='900' fill='%23f59e0b'%3EE%3C/text%3E%3C/svg%3E" />
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Eckelbarger%22%2C%22short_name%22%3A%22Eckelbarger%22%2C%22start_url%22%3A%22.%2Feckelbarger.html%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230d0f12%22%2C%22theme_color%22%3A%22%230d0f12%22%7D" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./eckelbarger-icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./eckelbarger-icon-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./eckelbarger-apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
       --bg: #0d0f12;
@@ -331,6 +332,116 @@
       .top-tab { padding: 7px 9px; font-size: 11.5px; }
       .kpi-grid { grid-template-columns: 1fr; }
     }
+
+    /* v4 Additions: Compliance badges, mobile stacked hours rows, Edit modal */
+    .badge-active { background: var(--green-bg); color: var(--green); }
+    .badge-expiring { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-expired { background: var(--red-bg); color: var(--red); }
+    .badge-missing { background: var(--surface-2); color: var(--muted); border: 1px dashed var(--border); }
+
+    .hours-entry-card {
+      border-top: 1px solid var(--border);
+      padding: 10px 4px;
+    }
+    .hours-entry-card:first-child { border-top: none; }
+    .hours-entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hours-entry-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      font-size: 13px;
+    }
+    .hours-entry-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .hours-entry-desc {
+      margin-top: 6px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--muted);
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 6px 9px;
+      white-space: normal;
+      word-break: break-word;
+    }
+    .filter-summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+    }
+    .filter-summary-strip strong { color: var(--text); }
+    .comp-link {
+      color: var(--amber);
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 12px;
+    }
+    .comp-link:hover { text-decoration: underline; }
+    .eb-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 99990;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .eb-modal-backdrop.open { display: flex; }
+    .eb-modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: min(96vw, 480px);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    .eb-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .eb-modal-head h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .paid-warn-banner {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--amber);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
   </style>
 </head>
 <body>
@@ -387,6 +498,17 @@
             </div>
             <div class="table-wrap" id="weeklyTotalsWrap">
               <p class="muted">Enter your Admin PIN in <strong>Sync</strong> and tap <strong>Save &amp; Pull</strong> to load live 1099 contractor totals.</p>
+            </div>
+          </div>
+
+
+          <div class="card">
+            <div class="card-head">
+              <h2>COIs &amp; Workers&#39; Comp Compliance</h2>
+              <span class="muted" id="complianceUpdatedNote"></span>
+            </div>
+            <div class="table-wrap" id="complianceOverviewWrap">
+              <p class="muted">Sync your 1099 data to view contractor COI and Workers&#39; Comp Waiver statuses.</p>
             </div>
           </div>
 
@@ -475,9 +597,21 @@
                   <option value="paid">Paid</option>
                 </select>
               </div>
+              <div>
+                <label for="fltDateFrom">From Date</label>
+                <input id="fltDateFrom" type="date" />
+              </div>
+              <div>
+                <label for="fltDateTo">To Date</label>
+                <input id="fltDateTo" type="date" />
+              </div>
+              <div style="display:flex;align-items:flex-end;">
+                <button type="button" class="btn btn-sm" id="btnClearDates" style="width:100%;min-height:38px;">Clear Dates</button>
+              </div>
             </div>
+            <div id="filteredTotalsStrip" class="filter-summary-strip" style="display:none;"></div>
             <div class="table-wrap" id="jobTotalsWrap" style="margin-bottom:10px;"></div>
-            <div class="table-wrap" id="hoursLogWrap"></div>
+            <div id="hoursLogWrap"></div>
           </div>
         </div>
       </section>
@@ -492,7 +626,7 @@
             </div>
             <div id="msg-sync" class="inline-msg"></div>
             <p class="muted" style="margin-top:0;">
-              Pre-filled with your live Apps Script URL. Enter your <strong>Admin PIN</strong> once to sync 1099 hours and back up <strong>all</strong> localStorage keys from both Field Hub and Balance Tracker into <code>EckelbargerState</code>.
+              Pre-filled with your live Apps Script URL. Enter your <strong>Admin PIN</strong> once to sync 1099 hours and back up <strong>all</strong> localStorage keys from both Field Hub and Balance Tracker into <code>EckelbargerState</code> (and automatically mirrors readable <code>TASLedger</code>, <code>BalanceHistory</code>, <code>MaterialLists</code>, and <code>SavedQuotes</code> Sheet tabs).
             </p>
             <div class="form-grid">
               <div style="grid-column: 1 / -1;">
@@ -545,6 +679,58 @@
     </main>
   </div>
 
+
+  <!-- Edit Contractor Hours Modal -->
+  <div id="editHoursModal" class="eb-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editHoursModalTitle">
+    <div class="eb-modal">
+      <div class="eb-modal-head">
+        <h3 id="editHoursModalTitle">Edit Hours Entry</h3>
+        <button type="button" class="btn btn-sm" id="btnCloseEditModal">&times;</button>
+      </div>
+      <div id="editPaidWarn" class="paid-warn-banner" style="display:none;">
+        These hours are already marked PAID. Saving changes will update a paid record.
+      </div>
+      <div id="editHoursCtrInfo" class="muted" style="margin-bottom:10px;"></div>
+      <div class="form-grid">
+        <div>
+          <label for="editHrDate">Date</label>
+          <input id="editHrDate" type="date" />
+        </div>
+        <div>
+          <label for="editHrJob">Job</label>
+          <select id="editHrJob"></select>
+        </div>
+        <div>
+          <label for="editHrHours">Hours</label>
+          <input id="editHrHours" type="number" step="0.25" min="0.25" max="24" />
+        </div>
+        <div>
+          <label for="editHrRate">Hourly Rate ($)</label>
+          <input id="editHrRate" type="number" step="0.01" min="0" />
+        </div>
+        <div>
+          <label for="editHrStatus">Status</label>
+          <select id="editHrStatus">
+            <option value="unpaid">Unpaid</option>
+            <option value="paid">Paid</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label for="editHrDesc">Description / Work Note</label>
+        <textarea id="editHrDesc" rows="3"></textarea>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label for="editHrPayoutNote">Payout Note (optional)</label>
+        <input id="editHrPayoutNote" type="text" placeholder="Check #, Venmo, or payout note" />
+      </div>
+      <div class="row-actions" style="justify-content:flex-end;">
+        <button type="button" class="btn" id="btnCancelEditHours">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btnSaveEditHours">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       const DEFAULT_EXEC_URL = "https://script.google.com/macros/s/AKfycbx6XX1uasf4M2A7Rd3zNA7igrFgscm5qobSDphHGfRUrK8Y2Vu5EfSFwt2aJU7EdO4w/exec";
@@ -570,9 +756,10 @@
       ];
 
       let cfg = loadCfg();
-      let adminData = { contractors: [], jobs: [], hours: [], summary: null };
+      let adminData = { contractors: [], jobs: [], hours: [], summary: null, complianceDocs: [], complianceSummary: [] };
       let editingContractorId = "";
       let editingJobId = "";
+      let editingHoursEntry = null;
       let toastTimer = null;
 
       function loadCfg() {
@@ -753,8 +940,10 @@
           adminData = {
             contractors: Array.isArray(data.contractors) ? data.contractors : [],
             jobs: Array.isArray(data.jobs) ? data.jobs : [],
-            hours: Array.isArray(data.hours) ? data.hours : [],
+            hours: Array.isArray(data.hoursLog) ? data.hoursLog : (Array.isArray(data.hours) ? data.hours : []),
             summary: data.summary || { unpaidTotal: 0, unpaidHours: 0, ytdPaidTotal: 0, byContractor: [], byJob: [] },
+            complianceDocs: Array.isArray(data.complianceDocs) ? data.complianceDocs : [],
+            complianceSummary: Array.isArray(data.complianceSummary) ? data.complianceSummary : [],
             eckelbargerState: data.eckelbargerState || null
           };
           cfg.lastSync = new Date().toLocaleTimeString();
@@ -909,12 +1098,96 @@
           adminData.contractors.map(c => '<option value="' + esc(c.contractorId) + '">' + esc(c.name) + '</option>').join("");
         fltCtr.value = prevCtr;
 
+        renderComplianceOverview();
         renderHoursHistory();
       }
 
+
+      function compBadgeHtml(doc) {
+        const d = doc || { status: "missing", expirationDate: "", driveFileUrl: "" };
+        const st = String(d.status || "missing").toLowerCase();
+        let cls = "badge-missing";
+        let label = "Missing";
+        if (st === "active") { cls = "badge-active"; label = "Active"; }
+        else if (st === "expiring") { cls = "badge-expiring"; label = "Expiring Soon"; }
+        else if (st === "expired") { cls = "badge-expired"; label = "Expired"; }
+        const exp = d.expirationDate ? '<div class="muted" style="margin-top:2px;">Exp: ' + esc(d.expirationDate) + '</div>' : '';
+        const link = d.driveFileUrl ? '<div style="margin-top:2px;"><a class="comp-link" href="' + esc(d.driveFileUrl) + '" target="_blank" rel="noopener">View File &nearr;</a></div>' : '';
+        return '<span class="badge ' + cls + '">' + label + '</span>' + exp + link;
+      }
+
+      function renderComplianceOverview() {
+        const wrap = document.getElementById("complianceOverviewWrap");
+        if (!wrap) return;
+        const rows = Array.isArray(adminData.complianceSummary) ? adminData.complianceSummary : [];
+        if (!rows.length) {
+          wrap.innerHTML = '<p class="muted">No contractors found yet. Contractors can upload their COI and Workers&#39; Comp Waiver directly from the Contractor Portal.</p>';
+          return;
+        }
+        wrap.innerHTML = '<table><thead><tr><th>Contractor</th><th>COI</th><th>Workers&#39; Comp Waiver</th></tr></thead><tbody>' +
+          rows.map(r => '<tr>' +
+            '<td><strong>' + esc(r.contractorName || "") + '</strong>' + (r.active === false ? '<div class="muted">Inactive</div>' : '') + '</td>' +
+            '<td style="white-space:normal;">' + compBadgeHtml(r.coi) + '</td>' +
+            '<td style="white-space:normal;">' + compBadgeHtml(r.wcWaiver) + '</td>' +
+          '</tr>').join("") + '</tbody></table>';
+      }
+
       function renderHoursHistory() {
-        const sum = adminData.summary || { byJob: [] };
-        const byJob = Array.isArray(sum.byJob) ? sum.byJob : [];
+        const fj = document.getElementById("fltJob").value;
+        const fc = document.getElementById("fltCtr").value;
+        const fs = document.getElementById("fltStatus").value;
+        const df = (document.getElementById("fltDateFrom") ? document.getElementById("fltDateFrom").value : "").trim();
+        const dt = (document.getElementById("fltDateTo") ? document.getElementById("fltDateTo").value : "").trim();
+
+        const rows = (adminData.hours || []).filter(h => {
+          const d = String(h.date || "").slice(0, 10);
+          if (fj && h.jobId !== fj) return false;
+          if (fc && h.contractorId !== fc) return false;
+          if (fs && String(h.status || "unpaid").toLowerCase() !== fs) return false;
+          if (df && d < df) return false;
+          if (dt && d > dt) return false;
+          return true;
+        });
+
+        // Compute filtered totals per job and overall
+        let filtHrs = 0, filtAmt = 0, filtUnpaidHrs = 0, filtUnpaidAmt = 0;
+        const jobAgg = {};
+        rows.forEach(h => {
+          const hrs = Number(h.hours || 0);
+          const amt = Number(h.amount || 0);
+          const paid = String(h.status || "unpaid").toLowerCase() === "paid";
+          filtHrs += hrs;
+          filtAmt += amt;
+          if (!paid) { filtUnpaidHrs += hrs; filtUnpaidAmt += amt; }
+          const jKey = h.jobId || h.jobName || "Unknown";
+          if (!jobAgg[jKey]) {
+            jobAgg[jKey] = { jobName: h.jobName || "Unknown", totalHours: 0, unpaidHours: 0, totalAmount: 0, unpaidAmount: 0 };
+          }
+          jobAgg[jKey].totalHours += hrs;
+          jobAgg[jKey].totalAmount += amt;
+          if (!paid) {
+            jobAgg[jKey].unpaidHours += hrs;
+            jobAgg[jKey].unpaidAmount += amt;
+          }
+        });
+
+        const strip = document.getElementById("filteredTotalsStrip");
+        if (strip) {
+          if (rows.length) {
+            const rangeLbl = (df || dt) ? ' (' + (df || 'start') + ' → ' + (dt || 'today') + ')' : '';
+            strip.style.display = "flex";
+            strip.innerHTML =
+              '<span>Showing <strong>' + rows.length + '</strong> entr' + (rows.length === 1 ? 'y' : 'ies') + esc(rangeLbl) + '</span>' +
+              '<span>Hours: <strong>' + filtHrs.toFixed(2) + '</strong></span>' +
+              '<span>Total: <strong>' + money(filtAmt) + '</strong></span>' +
+              '<span>Unpaid: <strong>' + filtUnpaidHrs.toFixed(2) + ' hrs / ' + money(filtUnpaidAmt) + '</strong></span>';
+          } else {
+            strip.style.display = "none";
+          }
+        }
+
+        const byJob = Object.keys(jobAgg).map(k => jobAgg[k])
+          .sort((a, b) => b.totalHours - a.totalHours || String(a.jobName).localeCompare(String(b.jobName)));
         const jt = document.getElementById("jobTotalsWrap");
         if (!byJob.length) {
           jt.innerHTML = "";
@@ -927,40 +1200,43 @@
               '<td class="num">' + money(j.unpaidAmount) + '</td></tr>').join("") + '</tbody></table>';
         }
 
-        const fj = document.getElementById("fltJob").value;
-        const fc = document.getElementById("fltCtr").value;
-        const fs = document.getElementById("fltStatus").value;
-        const rows = (adminData.hours || []).filter(h => {
-          if (fj && h.jobId !== fj) return false;
-          if (fc && h.contractorId !== fc) return false;
-          if (fs && String(h.status || "unpaid").toLowerCase() !== fs) return false;
-          return true;
-        });
-
         const hw = document.getElementById("hoursLogWrap");
         if (!rows.length) {
           hw.innerHTML = '<p class="muted">No matching hours entries.</p>';
           return;
         }
-        hw.innerHTML = '<table><thead><tr><th>Date</th><th>Contractor</th><th>Job</th><th class="num">Hrs</th><th class="num">Amount</th><th>Status</th><th>Description</th><th class="num">Action</th></tr></thead><tbody>' +
-          rows.map(h => {
-            const paid = String(h.status || "unpaid").toLowerCase() === "paid";
-            return '<tr>' +
-              '<td>' + esc(h.date) + '</td>' +
-              '<td>' + esc(h.contractorName) + '</td>' +
-              '<td>' + esc(h.jobName) + '</td>' +
-              '<td class="num">' + Number(h.hours || 0).toFixed(2) + '</td>' +
-              '<td class="num">' + money(h.amount) + '</td>' +
-              '<td><span class="badge ' + (paid ? 'badge-paid' : 'badge-unpaid') + '">' + (paid ? 'Paid' : 'Unpaid') + '</span></td>' +
-              '<td>' + esc(h.description || "") + '</td>' +
-              '<td class="num">' +
-                (!paid ? '<button type="button" class="btn btn-green btn-sm" data-mark-entry="' + esc(h.entryId) + '">Pay</button> ' : '') +
+        // Mobile-friendly stacked layout: description note sits cleanly underneath each entry row
+        hw.innerHTML = rows.map(h => {
+          const paid = String(h.status || "unpaid").toLowerCase() === "paid";
+          const desc = String(h.description || "").trim();
+          const noteHtml = desc
+            ? '<div class="hours-entry-desc">' + esc(desc) + (h.payoutNote ? ' <span class="muted">&bull; Payout: ' + esc(h.payoutNote) + '</span>' : '') + '</div>'
+            : (h.payoutNote ? '<div class="hours-entry-desc muted">Payout: ' + esc(h.payoutNote) + '</div>' : '');
+          return '<div class="hours-entry-card">' +
+            '<div class="hours-entry-top">' +
+              '<div class="hours-entry-main">' +
+                '<span class="mono">' + esc(h.date) + '</span>' +
+                '<strong>' + esc(h.contractorName) + '</strong>' +
+                '<span>&bull; ' + esc(h.jobName) + '</span>' +
+                '<span><strong>' + Number(h.hours || 0).toFixed(2) + ' hrs</strong></span>' +
+                '<span><strong>' + money(h.amount) + '</strong></span>' +
+                '<span class="badge ' + (paid ? 'badge-paid' : 'badge-unpaid') + '">' + (paid ? 'Paid' : 'Unpaid') + '</span>' +
+              '</div>' +
+              '<div class="hours-entry-right">' +
+                (!paid ? '<button type="button" class="btn btn-green btn-sm" data-mark-entry="' + esc(h.entryId) + '">Pay</button>' : '') +
+                '<button type="button" class="btn btn-sm" data-edit-entry="' + esc(h.entryId) + '">Edit</button>' +
                 '<button type="button" class="btn btn-danger btn-sm" data-del-entry="' + esc(h.entryId) + '">Del</button>' +
-              '</td></tr>';
-          }).join("") + '</tbody></table>';
+              '</div>' +
+            '</div>' +
+            noteHtml +
+          '</div>';
+        }).join("");
 
         hw.querySelectorAll("[data-mark-entry]").forEach(btn => {
           btn.addEventListener("click", () => markEntryPaid(btn.getAttribute("data-mark-entry")));
+        });
+        hw.querySelectorAll("[data-edit-entry]").forEach(btn => {
+          btn.addEventListener("click", () => openEditEntryModal(btn.getAttribute("data-edit-entry")));
         });
         hw.querySelectorAll("[data-del-entry]").forEach(btn => {
           btn.addEventListener("click", () => deleteEntry(btn.getAttribute("data-del-entry")));
@@ -989,10 +1265,91 @@
           inlineMsg("msg-1099", err.message, "err");
         }
       }
-      async function deleteEntry(entryId) {
-        if (!confirm("Delete this hours entry?")) return;
+      function openEditEntryModal(entryId) {
+        const entry = (adminData.hours || []).find(h => String(h.entryId) === String(entryId));
+        if (!entry) return;
+        const isPaid = String(entry.status || "unpaid").toLowerCase() === "paid";
+        if (isPaid) {
+          const ok = confirm("These hours are already marked paid. Are you sure you want to edit them?");
+          if (!ok) return;
+        }
+        editingHoursEntry = entry;
+        document.getElementById("editPaidWarn").style.display = isPaid ? "block" : "none";
+        document.getElementById("editHoursCtrInfo").textContent = "Contractor: " + (entry.contractorName || "") + " • Entry ID: " + entry.entryId;
+        document.getElementById("editHrDate").value = String(entry.date || "").slice(0, 10);
+        const jobSel = document.getElementById("editHrJob");
+        jobSel.innerHTML = (adminData.jobs || []).map(j =>
+          '<option value="' + esc(j.jobId) + '">' + esc(j.jobName) + '</option>'
+        ).join("");
+        if (!adminData.jobs.some(j => j.jobId === entry.jobId) && entry.jobName) {
+          jobSel.innerHTML += '<option value="' + esc(entry.jobId || "") + '">' + esc(entry.jobName) + '</option>';
+        }
+        jobSel.value = entry.jobId || "";
+        document.getElementById("editHrHours").value = Number(entry.hours || 0);
+        document.getElementById("editHrRate").value = Number(entry.rateSnapshot || 0);
+        document.getElementById("editHrStatus").value = isPaid ? "paid" : "unpaid";
+        document.getElementById("editHrDesc").value = entry.description || "";
+        document.getElementById("editHrPayoutNote").value = entry.payoutNote || "";
+        document.getElementById("editHoursModal").classList.add("open");
+      }
+
+      function closeEditEntryModal() {
+        editingHoursEntry = null;
+        document.getElementById("editHoursModal").classList.remove("open");
+      }
+
+      async function saveEditEntry() {
+        if (!editingHoursEntry) return;
+        const hours = Number(document.getElementById("editHrHours").value);
+        const rateSnapshot = Number(document.getElementById("editHrRate").value);
+        const description = document.getElementById("editHrDesc").value.trim();
+        if (!isFinite(hours) || hours <= 0) {
+          toast("Hours must be greater than 0", "err");
+          return;
+        }
+        if (!isFinite(rateSnapshot) || rateSnapshot < 0) {
+          toast("Rate must be 0 or greater", "err");
+          return;
+        }
+        const jobSel = document.getElementById("editHrJob");
+        const jobId = jobSel.value;
+        const jobName = jobSel.options[jobSel.selectedIndex] ? jobSel.options[jobSel.selectedIndex].text : editingHoursEntry.jobName;
+        const wasPaid = String(editingHoursEntry.status || "unpaid").toLowerCase() === "paid";
+
         try {
-          await apiCall("admin_delete_hours", { entryId });
+          await apiCall("admin_edit_hours", {
+            confirmPaid: wasPaid,
+            entry: {
+              entryId: editingHoursEntry.entryId,
+              date: document.getElementById("editHrDate").value,
+              jobId,
+              jobName,
+              hours,
+              rateSnapshot,
+              status: document.getElementById("editHrStatus").value,
+              description,
+              payoutNote: document.getElementById("editHrPayoutNote").value.trim()
+            }
+          });
+          closeEditEntryModal();
+          toast("Hours entry updated", "ok");
+          inlineMsg("msg-1099", "Updated contractor hours entry and refreshed totals.", "ok");
+          await pullAdmin(false);
+        } catch (err) {
+          toast(err.message, "err");
+          inlineMsg("msg-1099", err.message, "err");
+        }
+      }
+
+      async function deleteEntry(entryId) {
+        const entry = (adminData.hours || []).find(h => String(h.entryId) === String(entryId));
+        const isPaid = entry && String(entry.status || "unpaid").toLowerCase() === "paid";
+        const msg = isPaid
+          ? "These hours are already marked paid. Are you sure you want to delete them?"
+          : "Delete this hours entry?";
+        if (!confirm(msg)) return;
+        try {
+          await apiCall("admin_delete_hours", { entryId, confirmPaid: isPaid });
           toast("Entry deleted", "ok");
           await pullAdmin(false);
         } catch (err) {
@@ -1106,8 +1463,20 @@
         inlineMsg("msg-job", "", "");
       });
 
-      ["fltJob", "fltCtr", "fltStatus"].forEach(id => {
-        document.getElementById(id).addEventListener("change", renderHoursHistory);
+      ["fltJob", "fltCtr", "fltStatus", "fltDateFrom", "fltDateTo"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("change", renderHoursHistory);
+      });
+      document.getElementById("btnClearDates").addEventListener("click", () => {
+        document.getElementById("fltDateFrom").value = "";
+        document.getElementById("fltDateTo").value = "";
+        renderHoursHistory();
+      });
+      document.getElementById("btnCloseEditModal").addEventListener("click", closeEditEntryModal);
+      document.getElementById("btnCancelEditHours").addEventListener("click", closeEditEntryModal);
+      document.getElementById("btnSaveEditHours").addEventListener("click", saveEditEntry);
+      document.getElementById("editHoursModal").addEventListener("click", (ev) => {
+        if (ev.target === ev.currentTarget) closeEditEntryModal();
       });
 
       document.getElementById("btnExportJson").addEventListener("click", () => {
@@ -1171,6 +1540,12 @@
       updateShareLink();
       if (cfg.apiUrl && cfg.adminPin) {
         pullAdmin(false);
+      }
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js", { scope: "./index.html" }).catch(() => {});
+        });
       }
     })();
   </script>
